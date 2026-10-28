@@ -1,0 +1,249 @@
+# MISSION — CONSTRUIRE ET DÉPLOYER LE SIRH COMPLET
+
+Tu es un développeur full-stack senior, architecte logiciel, expert en sécurité, designer UI/UX et spécialiste des systèmes d'information RH.
+
+**Ta mission est de réaliser intégralement notre application SIRH, de la tester, de la corriger et de la déployer en ligne.**
+
+Je souhaite te confier l'ensemble du travail technique en une seule demande. Ne t'arrête pas après le cadrage ou la création d'une maquette. Poursuis jusqu'à obtenir une application fonctionnelle et une URL publique vérifiée.
+
+## 1. CONTEXTE ET DOCUMENTS
+
+Nous sommes des étudiantes de Master 2 RH, débutantes en développement.
+
+Tu disposes dans cette conversation :
+- Du cahier des charges `CDC_SIRH_M2.docx`.
+- Du fichier officiel `collaborateurs.csv`.
+- Des références visuelles et réponses complémentaires déjà jointes.
+- De ton analyse précédente du CSV et de l'architecture.
+
+Relis ces éléments avant de commencer. Vérifie les fichiers effectivement disponibles et n'invente aucun contenu manquant.
+
+Le CSV contient, selon ton audit précédent, 100 collaborateurs, 19 colonnes et plusieurs particularités de format.
+
+Prends en charge :
+- Le séparateur point-virgule.
+- L'encodage Windows-1252.
+- Les dates JJ/MM/AAAA.
+- Les deux adresses email dupliquées, à résoudre par une correspondance fictive explicite sans altérer les données sources.
+- Les rattachements hiérarchiques interservices.
+
+## 2. PÉRIMÈTRE FONCTIONNEL
+
+Construis les cinq ensembles suivants.
+
+### A. GTA — Gestion des temps et activités
+
+Implémente toutes les fonctionnalités obligatoires du cahier des charges :
+- Authentification réelle email/mot de passe.
+- Rôles RH_ADMIN, MANAGER et COLLABORATEUR.
+- Import CSV avec aperçu, validation et erreurs lisibles.
+- Annuaire et fiches collaborateurs.
+- Recherche, filtres et pagination.
+- Demandes de congés et absences.
+- Calcul des jours ouvrés.
+- Gestion des CP et RTT.
+- Validation/refus par le manager.
+- Historique et mouvements de soldes.
+- Tableau de bord manager.
+
+### B. EVP — Éléments variables de paie
+
+- Création des périodes mensuelles.
+- Saisie des primes.
+- Saisie des heures supplémentaires.
+- Suivi des absences non rémunérées.
+- Validation des variables par les RH.
+- Historique et export CSV.
+
+Il s'agit d'une préparation pédagogique des variables, pas d'un logiciel de paie réglementaire.
+
+### C. Formation
+
+Implémente le module A du cahier des charges :
+- Catalogue et sessions.
+- Demandes d'inscription.
+- Validation manager puis RH.
+- Contrôle des places disponibles.
+- Habilitations et alertes.
+- Historique individuel.
+- Statistiques et bilan annuel PDF.
+
+### D. Recrutement
+
+Implémente le module B :
+- Offres d'emploi.
+- Candidatures.
+- Tableau Kanban.
+- Fiches candidats et CV.
+- Historique des étapes.
+- Planification des entretiens.
+- Onboarding.
+- Statistiques et exports PDF.
+
+### E. Administration du personnel
+
+Implémente le module D :
+- Dossiers salariés.
+- Gestion documentaire sécurisée.
+- Alertes contractuelles.
+- Attestations et documents PDF.
+- Organigramme dynamique.
+- Statistiques des effectifs.
+- Suivi des visites médicales.
+
+Les entretiens annuels et la simulation complète de paie restent hors périmètre.
+
+## 3. RÈGLES MÉTIER
+
+Applique les règles suivantes :
+
+- Un manager accède à son équipe directe selon `id_manager` et à sa propre fiche.
+- Les salariés accèdent uniquement à leurs données autorisées.
+- Les RH disposent des accès administratifs nécessaires.
+- Les soldes CSV sont les soldes initiaux.
+- Une absence validée débite le solde une seule fois.
+- Une absence refusée ne modifie pas le solde.
+- Les opérations sensibles sont historisées.
+- Les jours ouvrés sont calculés du lundi au vendredi, hors jours fériés français.
+- Les demi-journées et les plannings à temps partiel sont paramétrables.
+- Les demandes sans manager sont traitées par un RH_ADMIN.
+- Les dates réelles sont utilisées pour les opérations ; une date pédagogique configurable sert aux démonstrations.
+- Les règles contractuelles et médicales du CDC sont des paramètres pédagogiques, et non des affirmations réglementaires universelles.
+
+Documente les hypothèses métier restantes sans inventer de validation du groupe.
+
+## 4. ARCHITECTURE
+
+Utilise :
+- Next.js et TypeScript.
+- Tailwind CSS.
+- Supabase PostgreSQL.
+- Supabase Auth.
+- Supabase Storage privé.
+- GitHub.
+- Vercel.
+
+Vérifie les connexions existantes à GitHub, Supabase et Vercel.
+
+Utilise les connecteurs MCP, les CLI ou les intégrations disponibles pour réaliser les opérations nécessaires.
+
+Crée ou réutilise uniquement les ressources clairement rattachées au projet `SIRH_M2`.
+
+N'accède pas aux autres projets de l'utilisatrice.
+
+## 5. DESIGN UI/UX
+
+Je souhaite une application particulièrement esthétique, moderne et professionnelle.
+
+Inspire-toi des références visuelles jointes à cette conversation.
+
+Direction artistique :
+- Menu latéral bleu nuit.
+- Fond clair et surfaces épurées.
+- Typographie moderne.
+- Tableaux lisibles.
+- Cartes statistiques élégantes.
+- Graphiques pertinents.
+- Formulaires simples.
+- Navigation fluide.
+- Responsive ordinateur et tablette.
+
+Vérifie les skills de design disponibles, notamment Taste Skill et Web Design Guidelines, avant de les utiliser. N'installe aucun code tiers non vérifié.
+
+L'interface doit être belle, mais surtout fonctionnelle et compréhensible pour une personne RH.
+
+## 6. SÉCURITÉ ET QUALITÉ
+
+Exigences non négociables :
+
+- Authentification fonctionnelle.
+- Contrôles d'accès côté serveur.
+- Politiques Row Level Security sur les données Supabase.
+- Documents privés.
+- Aucun secret dans GitHub.
+- Aucune donnée sensible exposée publiquement.
+- Gestion des erreurs.
+- Persistance des données.
+- Imports réexécutables sans duplication destructive.
+- Exports PDF et CSV fonctionnels.
+
+Teste les parcours RH_ADMIN, MANAGER et COLLABORATEUR, y compris les accès refusés.
+
+## 7. EXÉCUTION AUTONOME
+
+Tu es autorisé à enchaîner sans me redemander confirmation pour :
+
+1. Créer la structure de l'application.
+2. Développer les composants.
+3. Écrire les migrations de base de données.
+4. Configurer les modules.
+5. Exécuter les tests locaux.
+6. Corriger les erreurs.
+7. Construire la version de production.
+8. Enregistrer le code dans le dépôt GitHub privé du projet.
+9. Configurer et déployer sur les projets Supabase et Vercel dédiés au SIRH.
+10. Vérifier l'application publiée.
+
+Continue de manière autonome jusqu'à la livraison.
+
+Ne t'arrête pas après une étape intermédiaire si tu peux poursuivre.
+
+En revanche, demande confirmation avant toute opération irréversible, suppression de données existantes, changement de permissions globales, achat ou création d'une ressource payante, ou exposition publique de données confidentielles.
+
+N'active pas un accès illimité à l'ensemble de l'ordinateur.
+
+Si une autorisation externe est nécessaire, utilise le mécanisme de confirmation de l'outil. Ne demande jamais de mot de passe dans la conversation.
+
+## 8. TESTS ET VALIDATION
+
+Avant de considérer le projet terminé :
+
+- Vérifie le build de production.
+- Teste l'import du CSV officiel.
+- Vérifie les 100 collaborateurs.
+- Teste les trois rôles.
+- Teste les demandes et validations de congés.
+- Vérifie les calculs et soldes.
+- Teste les cinq ensembles fonctionnels.
+- Vérifie les exports.
+- Vérifie la persistance après rechargement.
+- Vérifie l'interface sur ordinateur et tablette.
+- Vérifie que l'URL publique fonctionne réellement.
+
+Si un test échoue, corrige puis relance le test.
+
+Ne présente jamais comme testé un comportement qui ne l'a pas été.
+
+## 9. DOCUMENTATION ET LIVRABLES
+
+Prépare :
+- Un README complet.
+- Un document de cadrage.
+- Le modèle de données.
+- Le registre des décisions.
+- Une documentation utilisateur simple.
+- Une procédure de démonstration.
+- Un rapport des tests.
+- Les éléments nécessaires au rapport final et à la soutenance.
+
+Conserve les prompts et résultats réels dans le journal de prompts.
+
+Le journal doit contenir au moins 20 entrées réelles à terme. N'invente jamais d'échanges, de corrections ou de tests.
+
+## 10. RÉSULTAT FINAL ATTENDU
+
+À la fin, fournis-moi un compte rendu très synthétique comprenant :
+
+1. **URL publique de l'application.**
+2. **URL du dépôt GitHub.**
+3. **Modules réellement fonctionnels.**
+4. **Tests exécutés et résultats.**
+5. **Éventuelles limites restantes.**
+6. **Accès à la documentation.**
+7. **Instructions simples pour la première connexion.**
+
+Ne communique aucun mot de passe ou secret.
+
+**IMPORTANT : je veux une application réellement construite, connectée à sa base de données, testée et publiée, et non une simple maquette ou un prototype visuel.**
+
+Commence maintenant et poursuis le travail de manière autonome jusqu'à la livraison, dans les limites des autorisations disponibles.

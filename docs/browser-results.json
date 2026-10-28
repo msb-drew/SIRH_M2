@@ -1,0 +1,145 @@
+{
+  "date": "2026-10-28T23:11:30.918Z",
+  "tests": [
+    {
+      "role": "RH_ADMIN",
+      "page": "tableau-de-bord",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "collaborateurs",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "gta",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "evp",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "formation",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "recrutement",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "administration",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "import-officiel-interface",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "responsive-768",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "responsive-390",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "pdf-formation",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "pdf-effectifs",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "page": "pdf-recrutement",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "page": "tableau-de-bord",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "page": "collaborateurs",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "page": "gta",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "page": "evp",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "page": "formation",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "page": "recrutement",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "page": "administration",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "page": "tableau-de-bord",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "page": "collaborateurs",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "page": "gta",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "page": "evp",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "page": "formation",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "page": "recrutement",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "page": "administration",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "page": "parametres-refuse",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-28T23:11:45.544Z",
+  "tests": [
+    {
+      "name": "EVP : période, saisie, validation et verrouillage",
+      "result": "PASS"
+    },
+    {
+      "name": "Formation : double validation et dernière place protégée",
+      "result": "PASS"
+    },
+    {
+      "name": "Formation : annulation tardive refusée",
+      "result": "PASS"
+    },
+    {
+      "name": "Formation : habilitation et validité persistantes",
+      "result": "PASS"
+    },
+    {
+      "name": "Recrutement : candidature, étapes, motif, onboarding",
+      "result": "PASS"
+    },
+    {
+      "name": "Recrutement : entretien persistant et accès privé",
+      "result": "PASS"
+    },
+    {
+      "name": "Administration : visites et confidentialité médicale",
+      "result": "PASS"
+    },
+    {
+      "name": "Documents : PDF privé, lien signé et accès interdit",
+      "result": "PASS",
+      "previousResult": "Expected values to be strictly equal:\n+ actual - expected\n\n+ StorageApiError: new row violates row-level security policy\n+     at <anonymous> (C:\\Users\\marie\\Documents\\ChatGPT\\SIRH_M2\\node_modules\\.pnpm\\@supabase+storage-js@2.118.0\\node_modules\\@supabase\\storage-js\\src\\lib\\common\\fetch.ts:80:13)\n+     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n+   __isStorageError: true,\n+   code: 'AccessDenied',\n+   namespace: 'storage',\n+   status: 400,\n+   statusCode: '403'\n+ }\n- null\n",
+      "correction": "Référence corrélée objects.name dans les politiques Storage."
+    }
+  ]
+}

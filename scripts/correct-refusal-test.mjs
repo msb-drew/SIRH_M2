@@ -1,0 +1,8 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createClient} from '@supabase/supabase-js';
+const env=Object.fromEntries(fs.readFileSync('.env.local','utf8').split(/\r?\n/).filter(Boolean).map(l=>{const i=l.indexOf('=');return[l.slice(0,i),l.slice(i+1)]}));
+const access=JSON.parse(fs.readFileSync('private/access.json','utf8')).users;
+async function client(role){const u=access.find(u=>u.role===role);const c=createClient(env.NEXT_PUBLIC_SUPABASE_URL,env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false}});const {error}=await c.auth.signInWithPassword({email:u.email,password:u.password});assert.equal(error,null);return c;}
+const c=await client('COLLABORATEUR'),m=await client('MANAGER'),rh=await client('RH_ADMIN');const {data:id,error}=await c.rpc('request_absence',{eid:1003,k:'CP',s:'2026-12-16',e:'2026-12-16',sh:'AM',eh:'AM',c:'Recette : refus sans mouvement de solde'});assert.equal(error,null);assert.ok((await m.rpc('decide_absence',{aid:id,approve:false,motif:''})).error);assert.equal((await m.rpc('decide_absence',{aid:id,approve:false,motif:'Refus de démonstration'})).error,null);assert.equal((await rh.from('balance_movements').select('id').eq('absence_id',id)).data.length,0);
+const log=JSON.parse(fs.readFileSync('docs/integration-results.json','utf8'));const previous=log.tests.find(t=>t.result==='FAIL');previous.previousResult=previous.error;delete previous.error;previous.result='PASS';previous.correction='Scénario CP au lieu de RTT : le salarié a un solde RTT initial nul.';fs.writeFileSync('docs/integration-results.json',JSON.stringify(log,null,2));console.log('PASS Refus avec motif obligatoire, aucun débit. Scénario corrigé et résultat documenté.');

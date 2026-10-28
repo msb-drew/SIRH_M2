@@ -1,0 +1,28 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { createClient } from '@supabase/supabase-js';
+const config=Object.fromEntries(fs.readFileSync('.env.local','utf8').split(/\r?\n/).filter(Boolean).map(l=>{const i=l.indexOf('=');return [l.slice(0,i),l.slice(i+1)]}));
+const access=JSON.parse(fs.readFileSync('private/access.json','utf8')).users;
+const tests=[];
+async function check(name,fn){try{await fn();tests.push({name,result:'PASS'});console.log('PASS '+name)}catch(e){tests.push({name,result:'FAIL',error:e.message});console.log('FAIL '+name+' : '+e.message)}}
+async function connect(role){const u=access.find(x=>x.role===role);const client=createClient(config.NEXT_PUBLIC_SUPABASE_URL,config.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});const {data,error}=await client.auth.signInWithPassword({email:u.email,password:u.password});assert.equal(error,null);return {client,session:data.session,user:u};}
+const rh=await connect('RH_ADMIN'),manager=await connect('MANAGER'),collab=await connect('COLLABORATEUR');
+fs.writeFileSync('private/test-sessions.json',JSON.stringify([rh,manager,collab].map(x=>({role:x.user.role,session:x.session}))));
+const anon=createClient(config.NEXT_PUBLIC_SUPABASE_URL,config.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false}});
+await check('Authentification réelle des trois rôles',async()=>assert.ok(rh.session&&manager.session&&collab.session));
+await check('Anonyme : annuaire refusé',async()=>{const {data,error}=await anon.from('employees').select('*');assert.ok(error||data.length===0)});
+await check('RH : 100 collaborateurs persistants',async()=>{const {data,error}=await rh.client.from('employees').select('id');assert.equal(error,null);assert.equal(data.length,100)});
+await check('Collaborateur : une seule fiche',async()=>{const {data}=await collab.client.from('employees').select('id');assert.deepEqual(data.map(x=>x.id),[1003])});
+await check('Manager : propre fiche et équipe directe exclusivement',async()=>{const {data,error}=await manager.client.from('employees').select('id,manager_id');assert.equal(error,null);assert.ok(data.length>1);assert.ok(data.every(e=>e.id===1006||e.manager_id===1006))});
+await check('Collaborateur : élévation du rôle refusée',async()=>{const {data}=await collab.client.from('employees').update({role:'RH_ADMIN'}).eq('id',1003).select('id');assert.equal(data?.length??0,0);const result=await collab.client.rpc('my_role');assert.equal(result.data,'COLLABORATEUR')});
+await check('Collaborateur : accès audit refusé',async()=>{const {data,error}=await collab.client.from('audit_log').select('*');assert.ok(error||data.length===0)});
+await check('Salarié : ouverture EVP interdite',async()=>{const {error}=await collab.client.from('pay_periods').insert({month:'2040-01-01'});assert.ok(error)});
+await check('Calcul SQL : jour férié exclu',async()=>{const {data,error}=await collab.client.rpc('working_days',{eid:1003,s:'2026-05-01',e:'2026-05-04',sh:'AM',eh:'PM'});assert.equal(error,null);assert.equal(Number(data),1)});
+let absenceId;const marker='Recette automatisée SIRH M2 '+Date.now();
+await check('Demande de congé persistante',async()=>{const {data,error}=await collab.client.rpc('request_absence',{eid:1003,k:'CP',s:'2026-12-14',e:'2026-12-15',sh:'AM',eh:'PM',c:marker});assert.equal(error,null);absenceId=data;const read=await collab.client.from('absences').select('days,status').eq('id',data).single();assert.equal(Number(read.data.days),2);assert.equal(read.data.status,'En attente')});
+if(absenceId){await check('Auto-validation du salarié interdite',async()=>{const {error}=await collab.client.rpc('decide_absence',{aid:absenceId,approve:true,motif:''});assert.ok(error)});await check('Manager valide et débit unique de 2 jours',async()=>{const {error}=await manager.client.rpc('decide_absence',{aid:absenceId,approve:true,motif:'Recette approuvée'});assert.equal(error,null);const {data}=await rh.client.from('balance_movements').select('amount').eq('absence_id',absenceId);assert.equal(data.length,1);assert.equal(Number(data[0].amount),-2)});await check('Seconde validation bloquée',async()=>{const {error}=await manager.client.rpc('decide_absence',{aid:absenceId,approve:true,motif:''});assert.ok(error);const {data}=await rh.client.from('balance_movements').select('id').eq('absence_id',absenceId);assert.equal(data.length,1)});}
+await check('Refus sans débit et motif obligatoire',async()=>{const {data:id,error}=await collab.client.rpc('request_absence',{eid:1003,k:'RTT',s:'2026-12-16',e:'2026-12-16',sh:'AM',eh:'AM',c:marker});assert.equal(error,null);const empty=await manager.client.rpc('decide_absence',{aid:id,approve:false,motif:''});assert.ok(empty.error);const refused=await manager.client.rpc('decide_absence',{aid:id,approve:false,motif:'Test de refus pédagogique'});assert.equal(refused.error,null);const {data}=await rh.client.from('balance_movements').select('id').eq('absence_id',id);assert.equal(data.length,0)});
+await check('Collaborateur : création formation interdite',async()=>{const {error}=await collab.client.from('courses').insert({title:'Test interdit',hours:1,cost:0,provider:'Test',domain:'Test'});assert.ok(error)});
+await check('Stockage : espace de documents privé',async()=>{const r=await fetch(config.NEXT_PUBLIC_SUPABASE_URL+'/storage/v1/object/public/sirh-documents/test.pdf');assert.ok(!r.ok)});
+fs.mkdirSync('docs',{recursive:true});fs.writeFileSync('docs/integration-results.json',JSON.stringify({date:new Date().toISOString(),tests},null,2));
+if(tests.some(x=>x.result==='FAIL'))process.exitCode=1;

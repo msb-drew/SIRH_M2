@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-28T23:08:42.417Z",
+  "tests": [
+    {
+      "name": "Authentification réelle des trois rôles",
+      "result": "PASS"
+    },
+    {
+      "name": "Anonyme : annuaire refusé",
+      "result": "PASS"
+    },
+    {
+      "name": "RH : 100 collaborateurs persistants",
+      "result": "PASS"
+    },
+    {
+      "name": "Collaborateur : une seule fiche",
+      "result": "PASS"
+    },
+    {
+      "name": "Manager : propre fiche et équipe directe exclusivement",
+      "result": "PASS"
+    },
+    {
+      "name": "Collaborateur : élévation du rôle refusée",
+      "result": "PASS"
+    },
+    {
+      "name": "Collaborateur : accès audit refusé",
+      "result": "PASS"
+    },
+    {
+      "name": "Salarié : ouverture EVP interdite",
+      "result": "PASS"
+    },
+    {
+      "name": "Calcul SQL : jour férié exclu",
+      "result": "PASS"
+    },
+    {
+      "name": "Demande de congé persistante",
+      "result": "PASS"
+    },
+    {
+      "name": "Auto-validation du salarié interdite",
+      "result": "PASS"
+    },
+    {
+      "name": "Manager valide et débit unique de 2 jours",
+      "result": "PASS"
+    },
+    {
+      "name": "Seconde validation bloquée",
+      "result": "PASS"
+    },
+    {
+      "name": "Refus sans débit et motif obligatoire",
+      "result": "PASS",
+      "previousResult": "Expected values to be strictly equal:\n+ actual - expected\n\n+ {\n+   code: 'P0001',\n+   details: null,\n+   hint: null,\n+   message: 'Solde insuffisant : 0.00 jours disponibles.'\n+ }\n- null\n",
+      "correction": "Scénario CP au lieu de RTT : le salarié a un solde RTT initial nul."
+    },
+    {
+      "name": "Collaborateur : création formation interdite",
+      "result": "PASS"
+    },
+    {
+      "name": "Stockage : espace de documents privé",
+      "result": "PASS"
+    }
+  ]
+}

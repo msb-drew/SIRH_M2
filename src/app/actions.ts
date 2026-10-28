@@ -1,0 +1,51 @@
+'use server';
+import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
+import { db } from '@/lib/supabase';
+import { identity } from '@/lib/auth';
+import { decodeCSV,inspectCSV } from '@/lib/import';
+const text=(f:FormData,k:string)=>String(f.get(k)??'').trim();
+const number=(f:FormData,k:string)=>{const v=Number(text(f,k));if(!Number.isFinite(v))throw new Error('Valeur numérique invalide : '+k);return v};
+const safePath=(s:string)=>/^\/(gta|collaborateurs|evp|formation|recrutement|administration|parametres|import|tableau-de-bord)(\/\d+)?$/.test(s)?s:'/tableau-de-bord';
+export async function login(f:FormData){
+ const client=await db();const {error}=await client.auth.signInWithPassword({email:text(f,'email'),password:String(f.get('password')??'')});
+ if(error)redirect('/connexion?erreur='+encodeURIComponent('Connexion impossible. Vérifiez vos identifiants et réessayez.'));
+ redirect('/tableau-de-bord');
+}
+export async function logout(){const client=await db();await client.auth.signOut();redirect('/connexion')}
+export async function act(f:FormData){
+ const {client,employee}=await identity();const type=text(f,'action');const back=safePath(text(f,'back'));let errorMessage='';
+ const rpc=async(name:string,args:Record<string,unknown>)=>{const {error}=await client.rpc(name,args);if(error)throw new Error(error.message)};
+ const insert=async(table:string,values:Record<string,unknown>)=>{const {error}=await client.from(table).insert(values);if(error)throw new Error(error.message)};
+ const rh=()=>{if(employee.role!=='RH_ADMIN')throw new Error('Cette opération est réservée aux RH.')};
+ try{
+ switch(type){
+ case 'absence':await rpc('request_absence',{eid:number(f,'employee_id'),k:text(f,'kind'),s:text(f,'start_date'),e:text(f,'end_date'),sh:text(f,'start_half'),eh:text(f,'end_half'),c:text(f,'comment')});break;
+ case 'absence_decision':await rpc('decide_absence',{aid:text(f,'id'),approve:text(f,'decision')==='approve',motif:text(f,'reason')});break;
+ case 'period':rh();await insert('pay_periods',{month:text(f,'month')+'-01'});break;
+ case 'variable':rh();await rpc('save_variable',{pid:text(f,'period_id'),eid:number(f,'employee_id'),b:number(f,'bonus'),l:text(f,'label'),h:number(f,'overtime'),r:number(f,'rate'),u:number(f,'unpaid_days')});break;
+ case 'period_validate':rh();await rpc('validate_period',{pid:text(f,'id')});break;
+ case 'course':rh();await insert('courses',{title:text(f,'title'),objectives:text(f,'objectives'),hours:number(f,'hours'),cost:number(f,'cost'),provider:text(f,'provider'),domain:text(f,'domain'),format:text(f,'format')});break;
+ case 'course_edit':{rh();const {error}=await client.from('courses').update({title:text(f,'title'),objectives:text(f,'objectives'),hours:number(f,'hours'),cost:number(f,'cost'),provider:text(f,'provider'),domain:text(f,'domain'),format:text(f,'format'),status:text(f,'status')}).eq('id',text(f,'id'));if(error)throw new Error(error.message);break;}
+ case 'session_edit':rh();await rpc('edit_session',{sid:text(f,'id'),session_date:text(f,'date'),places:number(f,'capacity')});break;
+ case 'job_status':{rh();const {error}=await client.from('jobs').update({status:text(f,'status')}).eq('id',text(f,'id'));if(error)throw new Error(error.message);break;}
+ case 'session':rh();await insert('sessions',{course_id:text(f,'course_id'),date:text(f,'date'),capacity:number(f,'capacity')});break;
+ case 'enroll':await rpc('enroll',{sid:text(f,'session_id'),eid:number(f,'employee_id')});break;
+ case 'enrollment_decision':await rpc('decide_enrollment',{eid:text(f,'id'),decision:text(f,'decision'),motif:text(f,'reason')});break;
+ case 'qualification':rh();await insert('qualifications',{title:text(f,'title'),validity_months:number(f,'validity_months'),service:text(f,'service')||null,poste:text(f,'poste')||null});break;
+ case 'qualification_obtained':rh();await insert('employee_qualifications',{qualification_id:text(f,'qualification_id'),employee_id:number(f,'employee_id'),obtained:text(f,'obtained')});break;
+ case 'job':rh();await insert('jobs',{title:text(f,'title'),service:text(f,'service'),contrat:text(f,'contrat'),classification:text(f,'classification'),description:text(f,'description'),skills:text(f,'skills'),manager_id:number(f,'manager_id'),published:text(f,'published')||null,closes:text(f,'closes')||null,status:text(f,'status')});break;
+ case 'candidate':{rh();const {data,error}=await client.from('candidates').insert({nom:text(f,'nom'),prenom:text(f,'prenom'),email:text(f,'email'),phone:text(f,'phone'),source:text(f,'source'),skills:text(f,'skills')}).select('id').single();if(error)throw new Error(error.message);await insert('applications',{candidate_id:data.id,job_id:text(f,'job_id')});break;}
+ case 'move':await rpc('move_application',{aid:text(f,'id'),target:text(f,'stage'),motif:text(f,'reason')});break;
+ case 'interview':await insert('interviews',{application_id:text(f,'application_id'),date:new Date(text(f,'date')+text(f,'offset')).toISOString(),duration:number(f,'duration'),kind:text(f,'kind'),interviewer_id:number(f,'interviewer_id')});break;
+ case 'onboarding':{const {error}=await client.from('onboarding').update({done:text(f,'done')==='true'}).eq('id',text(f,'id'));if(error)throw new Error(error.message);break;}
+ case 'note':await rpc('note_application',{aid:text(f,'application_id'),note:text(f,'reason')});break;
+ case 'medical':{rh();let next=text(f,'next_date');if(!next){const {data,error}=await client.from('settings').select('medical_months').eq('id',true).single();if(error)throw new Error(error.message);const date=new Date(text(f,'date')+'T12:00Z');date.setUTCMonth(date.getUTCMonth()+Number(data.medical_months));next=date.toISOString().slice(0,10);}await insert('medical_visits',{employee_id:number(f,'employee_id'),date:text(f,'date'),kind:text(f,'kind'),next_date:next});break;}
+ case 'settings':{rh();const {error}=await client.from('settings').update({demo_date:text(f,'demo_date')||null,company:text(f,'company'),trial_employee:number(f,'trial_employee'),trial_tam:number(f,'trial_tam'),trial_cadre:number(f,'trial_cadre'),medical_months:number(f,'medical_months')}).eq('id',true);if(error)throw new Error(error.message);break;}
+ case 'schedule':rh();await rpc('set_schedule',{eid:number(f,'employee_id'),plan:f.getAll('days').map(Number)});break;
+ case 'import':{rh();const file=f.get('file');if(!(file instanceof File)||file.size>2*1024*1024)throw new Error('Fichier CSV attendu, maximum 2 Mo.');const {text:csv}=decodeCSV(new Uint8Array(await file.arrayBuffer()));const result=inspectCSV(csv);if(result.errors.length)throw new Error(result.errors.slice(0,5).join(' '));if(text(f,'confirmed')!=='yes')throw new Error('Confirmez l’aperçu avant l’import.');await rpc('import_employees',{payload:result.rows});break;}
+ default:throw new Error('Opération inconnue.');
+ }
+ }catch(e){errorMessage=e instanceof Error?e.message:'Une erreur est survenue.'}
+ revalidatePath('/','layout');redirect(back+'?'+(errorMessage?'erreur='+encodeURIComponent(errorMessage):'succes=1'));
+}

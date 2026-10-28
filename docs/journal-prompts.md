@@ -1,0 +1,93 @@
+# Journal réel des prompts et itérations
+
+Période : 28–29 octobre 2026. Outil : Codex dans cette conversation. Les heures non consignées ne sont pas reconstituées. Les entrées distinguent les demandes humaines des commandes techniques de l’assistant. Elles ne prétendent pas représenter vingt échanges humains. Les étudiantes doivent ajouter leurs critiques et validations métier effectives ; elles ne sont pas inventées ici.
+
+## 1 Demande humaine initiale
+
+Objectif : analyser les sources avant de construire. Extrait exact : « Ne développe pas immédiatement l'ensemble de l'application. Commence par examiner l'environnement, le cahier des charges et le CSV, puis présente un plan d'exécution précis avec les éventuels points bloquants. Ensuite, nous autoriserons la construction. »
+
+Résultat : lecture du DOCX et audit CSV. Problèmes : encodage, séparateur et format des dates différents du CDC, deux emails partagés. Solution proposée : contrôle de l’import et correspondance de connexion distincte. Apprentissage : vérifier le fichier réel avant d’appliquer un schéma décrit dans un document.
+
+## 2 Consigne humaine de construction
+
+Prompt exact conservé dans prompts/mission-utilisatrice.txt. Objectif : construire, tester et publier les cinq ensembles. Résultat : passage du cadrage au développement autorisé. Décision : pas d’entretiens annuels ni de paie complète. La création d’une maquette seule ne satisfait pas la demande.
+
+## 3 Correction humaine du calendrier
+
+Extrait exact : « La date qui est marquée dans le document que je t'ai attaché n'est pas la bonne. » Rendu annoncé en fin de semaine. Résultat : abandon de l’échéance du 6 juillet ; démarrage le 28 octobre. Jour et heure du rendu non inventés. Apprentissage : une source de référence peut être corrigée par l’utilisatrice.
+
+## 4 Choix humain de l’organisation
+
+Réponse exacte : « Oui, utiliser msb-drew's Org si gratuit ». Résultat : devis Supabase à zéro par mois, création SIRH_M2 à Paris. Limite : aucune ressource payante autorisée. Apprentissage : le périmètre d’une connexion ne signifie pas que tous les projets sont utilisables.
+
+## 5 Itération technique sur le style
+
+Commande réelle : `node draw.mjs --app --kind admin ...` depuis le skill Taste. Résultat brut : catégorie admin non reconnue. Commande affinée : catégorie smb-admin. Résultat : style Framed sheet, seed 2033146561. Exception documentée : menu bleu nuit demandé explicitement. Apprentissage : lire les catégories proposées au lieu de supposer leur nom.
+
+## 6 Itération technique sur l’installation
+
+Commande réelle : `pnpm install`. Résultat : dépendances téléchargées, scripts esbuild en attente d’autorisation. Correction : allowBuilds esbuild dans pnpm-workspace.yaml. Autre limite observée : les liens symboliques pnpm échouent dans certains shells sandboxés ; utilisation des exécutables locaux et du mécanisme d’approbation de l’outil. Aucun accès global illimité activé.
+
+## 7 Approbation humaine de la migration
+
+Réponse exacte : « Oui, appliquer cette migration à SIRH_M2 ». Problème initial : contrôle automatique ayant refusé une migration distante sans accord sur son contenu précis. Résultat : application réussie au seul projet nommé. Apprentissage : distinguer écriture locale du SQL et modification effective des accès à une base distante.
+
+## 8 Itération technique sur le CSV
+
+Commande de recette : `node --import tsx --test tests/domain.test.ts`. Résultats : 100 salariés, 2 emails partagés, 100 alias distincts, aucun rejet du fichier officiel. Tests négatifs : colonnes manquantes et fichier invalide. Solution : aperçu client et nouveau contrôle serveur. Aucun fichier source altéré.
+
+## 9 Itération technique sur les jours travaillés
+
+Même commande de tests unitaires. Cas réels testés : week-end, 1er mai, fêtes mobiles 2026, demi-journée isolée, deux demi-journées, mercredi non travaillé et période inversée. Résultat : huit tests initiaux réussis. Apprentissage : le taux de temps partiel ne permet pas à lui seul d’inventer un planning.
+
+## 10 Retour humain sur GitHub
+
+Prompt exact : « c'est fait pour github, poursuis ». Résultat : connexion conservée. Les outils GitHub n’étaient pas exposés dans cette session ; utilisation de Git et de son gestionnaire d’identifiants existant, sans affichage du jeton. Dépôt privé SIRH_M2 vérifié. Apprentissage : connexion installée et outil disponible dans une session sont deux états distincts.
+
+## 11 Demande humaine sur les accès
+
+Extrait exact : « faudra t'il que tu me crées aussi des accès test, si oui il faudra comme id Marie Suzanne et mdp a toi de me dire ». Résultat retenu : nom Marie Suzanne, adresse fictive dédiée pour l’authentification email, trois rôles de test. Les mots de passe sont générés et conservés dans un fichier ignoré ; aucun secret n’est ajouté au journal.
+
+## 12 Approbation humaine de l’initialisation
+
+Réponse exacte : « Oui, créer ces trois accès avec ce mécanisme ». Problème : le contrôle automatique exigeait l’accord sur la fonction administrateur temporaire. Résultat : trois comptes Auth créés, puis fonction remplacée par HTTP 410 sans opérations administratives. Apprentissage : fermer le mécanisme d’initialisation après usage.
+
+## 13 Correction humaine sur le navigateur
+
+Extrait exact : « N'essaie pas d'utiliser Computer Use, c'est pas pertinent. » Résultat : arrêt du contrôle du navigateur personnel. La recette suivante utilise un navigateur headless isolé lancé par les tests du projet. Aucun autre projet personnel n’est utilisé.
+
+## 14 Itération technique sur le build
+
+Commande initiale : `next build`. Résultat : erreur interne Turbopack sur les sous-processus CSS sous Windows restreint. Commande affinée : `next build --webpack` via les outils locaux. Résultat : compilation et vérification TypeScript réussies. Apprentissage : documenter le problème d’environnement au lieu de le confondre avec une erreur métier.
+
+## 15 Itération technique sur la sécurité des rôles
+
+Commande : `node scripts/integration.mjs`. Résultats observés : trois authentifications réelles ; refus anonyme ; 100 fiches RH ; une fiche collaborateur ; uniquement équipe directe pour le manager ; élévation de rôle et audit refusés au salarié. Aucun rôle de navigateur utilisé comme preuve d’autorisation.
+
+## 16 Itération technique sur les soldes
+
+Même commande. Résultats : congé de deux jours enregistré, auto-validation refusée, validation manager avec un mouvement de -2 jours, seconde validation refusée. Les opérations de recette sont conservées et identifiées comme fictives. Apprentissage : vérifier les mouvements en base, pas seulement le texte d’un bouton.
+
+## 17 Correction du scénario de refus
+
+Problème observé : test de refus demandant un RTT à un salarié dont le solde initial RTT vaut zéro. Le blocage était correct. Commande affinée : `node scripts/correct-refusal-test.mjs`, avec une demi-journée CP. Résultat : motif vide refusé, refus motivé enregistré et aucun mouvement de solde. L’échec initial est conservé dans le rapport JSON.
+
+## 18 Itération technique sur les modules
+
+Commande : `node --import tsx scripts/modules-test.mjs`. Résultats : EVP verrouillée après validation ; double validation formation ; refus de confirmation sans place ; annulation tardive refusée ; habilitation persistante ; mouvements candidat et six tâches d’intégration ; entretien privé ; visite médicale visible uniquement aux personnes autorisées.
+
+## 19 Correction du stockage privé
+
+Même recette : upload initial refusé par RLS. Cause identifiée : dans la sous-requête, `name` désignait le libellé du document, et non l’objet Storage. Correction : référence explicite `objects.name` dans une migration ciblée. Commande affinée : `node --import tsx scripts/retest-documents.mjs`. Résultat : envoi réussi, accès salarié autorisé, manager refusé pour le document médical et URL publique refusée.
+
+## 20 Itération technique sur le navigateur de test
+
+Commande : `node scripts/ui-test.mjs`. Premier problème : attente insuffisante du chargement de l’import côté navigateur. Correction : attente réseau avant sélection du fichier. Résultat observé : 28 contrôles réussis, dont import officiel via interface et PDF. La revue des captures a ensuite révélé que deux captures responsive montraient encore le chargement : ajout d’une attente sur le titre avant les captures. Une capture de chargement n’est pas présentée comme preuve de qualité de l’écran complet.
+
+## 21 Audit technique des dépendances
+
+Commande : `pnpm audit --prod --json`. Résultat observé : zéro vulnérabilité connue dans les catégories information, faible, modérée, élevée et critique. Limite : cet audit ne démontre pas à lui seul la sécurité du code ou l’absence de vulnérabilité inconnue.
+
+## Validation métier du groupe
+
+À compléter par les étudiantes après leur utilisation réelle : choix conservés, incohérences repérées, prompts corrigés, vérification des calculs et appréciation des PDF. Aucune critique ni approbation fictive n’est attribuée au groupe. Le minimum de prompts humains exigé par l’enseignant doit être vérifié avec lui : les commandes techniques ci-dessus sont étiquetées comme telles.
