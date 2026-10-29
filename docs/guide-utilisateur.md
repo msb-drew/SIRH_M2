@@ -2,7 +2,7 @@
 
 ## Première connexion
 
-Ouvrir l’URL de production indiquée dans le README. Saisir l’adresse de connexion et le mot de passe remis séparément dans le fichier local privé private/access.json. Ne pas déposer ce fichier sur GitHub, dans un rapport ou dans le journal de prompts. Le nom du compte RH est Marie Suzanne ; la fiche de salarié reliée reste la fiche fictive officielle du matricule 1012. Deux autres comptes servent à tester les rôles manager et collaborateur.
+Ouvrir l’URL de production indiquée dans le README. Saisir Marie Suzanne pour le compte RH, ou l’adresse de connexion pour les autres comptes, puis le mot de passe remis séparément dans le fichier local privé private/access.json. Ne pas déposer ce fichier sur GitHub, dans un rapport ou dans le journal de prompts. Le nom du compte RH est Marie Suzanne ; la fiche de salarié reliée reste la fiche fictive officielle du matricule 1012. Deux autres comptes servent à tester les rôles manager et collaborateur.
 
 Les adresses de connexion sont fictives et ne reçoivent pas d’emails. Il n’y a pas d’inscription publique. Pour réinitialiser un compte de démonstration, passer par l’administratrice du projet Supabase ; ne pas demander de mot de passe dans une conversation.
 
@@ -36,7 +36,7 @@ Les RH créent une offre et sa candidature fictive. Le manager responsable consu
 
 ## Dossiers et documents
 
-Depuis Collaborateurs, ouvrir une fiche. Les RH et le manager autorisé peuvent ajouter un PDF, JPEG ou PNG de 5 Mo maximum. Un justificatif médical est réservé aux RH et au salarié. Les liens de consultation sont temporaires. Les RH génèrent les attestations via les boutons du dossier : le PDF est également archivé. Les modèles d’avenant et de convocation comportent des zones à compléter ; ils sont pédagogiques.
+Depuis Collaborateurs, ouvrir une fiche. Les RH et le manager autorisé peuvent ajouter un PDF, JPEG ou PNG de 4 Mo maximum. Un justificatif médical est réservé aux RH et au salarié. Les liens de consultation sont temporaires. Les RH génèrent les attestations via les boutons du dossier : le PDF est également archivé. Les modèles d’avenant et de convocation comportent des zones à compléter ; ils sont pédagogiques.
 
 ## Paramètres et dates
 

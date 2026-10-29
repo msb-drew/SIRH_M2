@@ -4,9 +4,9 @@ Application RH pédagogique pour 100 collaborateurs fictifs : GTA, éléments va
 
 ## Accès et état
 
-Le dépôt GitHub est privé : https://github.com/msb-drew/SIRH_M2. L’URL de production vérifiée sera inscrite dans docs/livraison.md après le déploiement. Ne pas confondre un build réussi avec une recette complète.
+Le dépôt GitHub est privé : https://github.com/msb-drew/SIRH_M2. URL de production : https://sirh-m2.vercel.app. La vérification finale est consignée dans docs/livraison.md. Ne pas confondre un build réussi avec une recette complète.
 
-Trois comptes de test sont préparés. Le compte RH porte le nom **Marie Suzanne**, avec l’adresse de connexion marie.suzanne@example.test. Le compte est rattaché au salarié fictif officiel 1012 : son identité source n’est pas modifiée. Deux comptes supplémentaires testent le manager 1006 et le collaborateur 1003. Les mots de passe sont conservés uniquement dans le fichier local ignoré private/access.json. Ils ne figurent ni dans le code, ni dans ce README. Les emails example.test sont fictifs : aucun message ne leur est envoyé.
+Trois comptes de test sont préparés. Le compte RH porte le nom **Marie Suzanne**, avec l’identifiant de connexion Marie Suzanne (ou son alias email marie.suzanne@example.test). Le compte est rattaché au salarié fictif officiel 1012 : son identité source n’est pas modifiée. Deux comptes supplémentaires testent le manager 1006 et le collaborateur 1003. Les mots de passe sont conservés uniquement dans le fichier local ignoré private/access.json. Ils ne figurent ni dans le code, ni dans ce README. Les emails example.test sont fictifs : aucun message ne leur est envoyé.
 
 ## Démarrer en local
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { holidays,workingDays } from '../src/lib/calendar';
+import { holidays,workingDays,absenceDaysInRange,wholeYears } from '../src/lib/calendar';
 import { decodeCSV,inspectCSV } from '../src/lib/import';
 test('fêtes mobiles 2026',()=>{const h=holidays(2026);for(const d of ['2026-04-06','2026-05-14','2026-05-25'])assert.ok(h.has(d))});
 test('weekends et jour férié exclus',()=>assert.equal(workingDays('2026-05-01','2026-05-04'),1));
@@ -11,3 +11,5 @@ test('temps partiel : mercredi non travaillé',()=>assert.equal(workingDays('202
 test('périodes invalides refusées',()=>{assert.throws(()=>workingDays('2026-10-30','2026-10-29'));assert.throws(()=>workingDays('2026-10-29','2026-10-29','PM','AM'))});
 test('CSV officiel : 100 salariés, 2 emails partagés, alias uniques',()=>{const bytes=fs.readFileSync('data/collaborateurs.csv');const d=decodeCSV(bytes);assert.equal(d.encoding,'Windows-1252');const r=inspectCSV(d.text);assert.deepEqual(r.errors,[]);assert.equal(r.rows.length,100);assert.equal(r.warnings.length,2);assert.equal(new Set(r.rows.map(x=>x.login_email)).size,100);assert.equal(r.delimiter,';')});
 test('CSV invalide bloqué et erreurs lisibles',()=>{const r=inspectCSV('nom;prenom\nMartin;Marie');assert.ok(r.errors.some(x=>x.includes('Colonne obligatoire')))});
+test('absence répartie entre deux mois',()=>{const a={start_date:'2026-10-29',end_date:'2026-11-03',start_half:'PM',end_half:'AM'};assert.equal(absenceDaysInRange(a,'2026-10-01','2026-10-31'),1.5);assert.equal(absenceDaysInRange(a,'2026-11-01','2026-11-30'),1.5)});
+test('âge et ancienneté aux dates anniversaires',()=>{assert.equal(wholeYears('1990-10-30','2026-10-29'),35);assert.equal(wholeYears('1990-10-30','2026-10-30'),36)});

@@ -18,3 +18,4 @@ export function absenceDaysInRange(a:{start_date:string;end_date:string;start_ha
  return workingDays(s,e,s===a.start_date?a.start_half:'AM',e===a.end_date?a.end_half:'PM',a.schedule_plan??[1,2,3,4,5]);
 }
 export function weekBounds(date:string){const d=new Date(date+'T12:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()||7)-1));const start=d.toISOString().slice(0,10);d.setUTCDate(d.getUTCDate()+6);return {start,end:d.toISOString().slice(0,10)}}
+export function wholeYears(from:string,to:string){return Number(to.slice(0,4))-Number(from.slice(0,4))-(to.slice(5)<from.slice(5)?1:0)}

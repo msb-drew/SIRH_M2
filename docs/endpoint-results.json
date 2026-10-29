@@ -1,0 +1,42 @@
+{
+  "base": "https://sirh-m2.vercel.app",
+  "date": "2026-10-29T00:20:25.796Z",
+  "tests": [
+    {
+      "name": "Attestation PDF archivée : emploi",
+      "result": "PASS"
+    },
+    {
+      "name": "Attestation PDF archivée : salaire",
+      "result": "PASS"
+    },
+    {
+      "name": "Attestation PDF archivée : avenant",
+      "result": "PASS"
+    },
+    {
+      "name": "Attestation PDF archivée : convocation",
+      "result": "PASS"
+    },
+    {
+      "name": "Upload PDF via route serveur et session RH",
+      "result": "PASS"
+    },
+    {
+      "name": "Export CSV EVP contient les variables persistées",
+      "result": "PASS"
+    },
+    {
+      "name": "Faux fichier PDF refusé par signature binaire",
+      "result": "PASS"
+    },
+    {
+      "name": "Origine externe refusée pour génération avec archivage",
+      "result": "PASS"
+    },
+    {
+      "name": "Documents générés visibles après rechargement",
+      "result": "PASS"
+    }
+  ]
+}

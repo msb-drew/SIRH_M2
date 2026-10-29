@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire('C:/Users/marie/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json');
+const {chromium}=require('playwright');const base=process.argv[2]||'http://127.0.0.1:3000';
+const browser=await chromium.launch({channel:'msedge',headless:true});const context=await browser.newContext();const page=await context.newPage();const u=JSON.parse(fs.readFileSync('private/access.json','utf8')).users[0];
+await page.goto(base+'/connexion');await page.getByLabel(/Identifiant|Adresse de connexion/i).fill(u.email);await page.getByLabel('Mot de passe',{exact:true}).fill(u.password);await page.getByRole('button',{name:'Se connecter'}).click();await page.waitForURL('**/tableau-de-bord');const tests=[];
+for(const type of ['emploi','salaire','avenant','convocation']){
+ const response=await context.request.post(base+'/api/export?kind=attestation&format=pdf&type='+type+'&id=1003',{headers:{Origin:base}});assert.equal(response.status(),200,type);const bytes=await response.body();assert.equal(bytes.subarray(0,5).toString(),'%PDF-');fs.writeFileSync('test-results/attestation-'+type+'.pdf',bytes);tests.push({name:'Attestation PDF archivée : '+type,result:'PASS'});
+}
+const response=await context.request.post(base+'/api/documents',{headers:{Origin:base},multipart:{kind:'employee',id:'1003',name:'Document fictif - recette HTTP',category:'Contrat',file:{name:'demo.pdf',mimeType:'application/pdf',buffer:fs.readFileSync('test-results/attestation-emploi.pdf')}}});assert.ok(response.ok());assert.ok(response.url().includes('succes=1'));tests.push({name:'Upload PDF via route serveur et session RH',result:'PASS'});
+const period=JSON.parse(fs.readFileSync('private/fixtures.json','utf8')).period;const csv=await context.request.get(base+'/api/export?kind=evp&period='+period);assert.equal(csv.status(),200);assert.ok((await csv.text()).includes('Prime de démonstration'));tests.push({name:'Export CSV EVP contient les variables persistées',result:'PASS'});
+const fail=await context.request.post(base+'/api/documents',{headers:{Origin:base},multipart:{kind:'employee',id:'1003',name:'Refus fichier invalide',category:'Contrat',file:{name:'fake.pdf',mimeType:'application/pdf',buffer:Buffer.from('Pas un PDF')}}});assert.ok(fail.url().includes('erreur='));tests.push({name:'Faux fichier PDF refusé par signature binaire',result:'PASS'});
+const forbidden=await context.request.post(base+'/api/export?kind=attestation&format=pdf&id=1003',{headers:{Origin:'https://example.test'}});assert.equal(forbidden.status(),403);tests.push({name:'Origine externe refusée pour génération avec archivage',result:'PASS'});
+await page.goto(base+'/collaborateurs/1003');await page.getByRole('heading',{name:'Patrick DUBOIS',exact:true}).waitFor();assert.ok((await page.locator('body').innerText()).includes('Attestation d’emploi'));tests.push({name:'Documents générés visibles après rechargement',result:'PASS'});
+fs.writeFileSync('docs/endpoint-results.json',JSON.stringify({base,date:new Date().toISOString(),tests},null,2));console.log(`${tests.length} contrôles HTTP et archivage réussis sur ${base}.`);await browser.close();
