@@ -1,5 +1,6 @@
 {
-  "date": "2026-10-29T00:14:09.982Z",
+  "date": "2026-10-29T00:34:00.480Z",
+  "base": "https://sirh-m2.vercel.app",
   "tests": [
     {
       "role": "RH_ADMIN",

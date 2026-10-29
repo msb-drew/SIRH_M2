@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-29T00:32:42.714Z",
+  "tests": [
+    {
+      "name": "Réimport : 100 fiches, soldes initiaux et alias de connexion conservés",
+      "result": "PASS"
+    },
+    {
+      "name": "Nom du manager résolu sans accès salarié à son dossier",
+      "result": "PASS"
+    },
+    {
+      "name": "Historique individuel de formation persistant",
+      "result": "PASS"
+    },
+    {
+      "name": "Fichier source inaccessible publiquement : /private/access.json",
+      "result": "PASS"
+    },
+    {
+      "name": "Fichier source inaccessible publiquement : /data/collaborateurs.csv",
+      "result": "PASS"
+    },
+    {
+      "name": "Export sans connexion redirigé vers authentification",
+      "result": "PASS"
+    }
+  ]
+}

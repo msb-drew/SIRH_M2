@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-29T00:39:06.791Z",
+  "tests": [
+    {
+      "name": "Date métier SQL identique à la date réelle de Paris",
+      "result": "PASS"
+    },
+    {
+      "name": "Annulation motivée autorisée exactement à J-7",
+      "result": "PASS"
+    },
+    {
+      "name": "Annulation refusée à J-6",
+      "result": "PASS"
+    },
+    {
+      "name": "Inscription à une formation annulée refusée",
+      "result": "PASS"
+    }
+  ]
+}
