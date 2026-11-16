@@ -1,0 +1,398 @@
+{
+  "date": "2026-11-16T21:22:12.536Z",
+  "base": "http://127.0.0.1:3001",
+  "readOnly": true,
+  "tests": [
+    {
+      "name": "connexion",
+      "width": 1440,
+      "result": "PASS"
+    },
+    {
+      "name": "connexion",
+      "width": 1024,
+      "result": "PASS"
+    },
+    {
+      "name": "connexion",
+      "width": 768,
+      "result": "PASS"
+    },
+    {
+      "name": "connexion",
+      "width": 390,
+      "result": "PASS"
+    },
+    {
+      "name": "accueil",
+      "width": 1440,
+      "result": "PASS"
+    },
+    {
+      "name": "accueil",
+      "width": 1024,
+      "result": "PASS"
+    },
+    {
+      "name": "accueil",
+      "width": 768,
+      "result": "PASS"
+    },
+    {
+      "name": "accueil",
+      "width": 390,
+      "result": "PASS"
+    },
+    {
+      "name": "collaborateurs",
+      "width": 1440,
+      "result": "PASS"
+    },
+    {
+      "name": "collaborateurs",
+      "width": 1024,
+      "result": "PASS"
+    },
+    {
+      "name": "collaborateurs",
+      "width": 768,
+      "result": "PASS"
+    },
+    {
+      "name": "collaborateurs",
+      "width": 390,
+      "result": "PASS"
+    },
+    {
+      "name": "fiche",
+      "width": 1440,
+      "result": "PASS"
+    },
+    {
+      "name": "fiche",
+      "width": 1024,
+      "result": "PASS"
+    },
+    {
+      "name": "fiche",
+      "width": 768,
+      "result": "PASS"
+    },
+    {
+      "name": "fiche",
+      "width": 390,
+      "result": "PASS"
+    },
+    {
+      "name": "gta",
+      "width": 1440,
+      "result": "PASS"
+    },
+    {
+      "name": "gta",
+      "width": 1024,
+      "result": "PASS"
+    },
+    {
+      "name": "gta",
+      "width": 768,
+      "result": "PASS"
+    },
+    {
+      "name": "gta",
+      "width": 390,
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "findings": [
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 1024,
+      "message": "63% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "connexion"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 768,
+      "message": "68% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "connexion"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 390,
+      "message": "60% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "connexion"
+    },
+    {
+      "level": "FAIL",
+      "id": "icon-chips",
+      "width": 1440,
+      "message": "12 icons sit in tinted squares or circles in 3 different colours.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "accueil"
+    },
+    {
+      "level": "FAIL",
+      "id": "icon-chips",
+      "width": 1024,
+      "message": "12 icons sit in tinted squares or circles in 3 different colours.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "accueil"
+    },
+    {
+      "level": "FAIL",
+      "id": "icon-chips",
+      "width": 768,
+      "message": "12 icons sit in tinted squares or circles in 3 different colours.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "accueil"
+    },
+    {
+      "level": "FAIL",
+      "id": "icon-chips",
+      "width": 390,
+      "message": "13 icons sit in tinted squares or circles in 3 different colours.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "accueil"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 390,
+      "message": "85% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "accueil"
+    },
+    {
+      "level": "WARN",
+      "id": "icon-chips",
+      "width": 1440,
+      "message": "17 icons sit in tinted squares or circles.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "collaborateurs"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 1440,
+      "message": "61% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "collaborateurs"
+    },
+    {
+      "level": "WARN",
+      "id": "icon-chips",
+      "width": 1024,
+      "message": "17 icons sit in tinted squares or circles.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "collaborateurs"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 1024,
+      "message": "63% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "collaborateurs"
+    },
+    {
+      "level": "WARN",
+      "id": "icon-chips",
+      "width": 768,
+      "message": "17 icons sit in tinted squares or circles.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "collaborateurs"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 768,
+      "message": "63% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "collaborateurs"
+    },
+    {
+      "level": "WARN",
+      "id": "icon-chips",
+      "width": 390,
+      "message": "18 icons sit in tinted squares or circles.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "collaborateurs"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 390,
+      "message": "72% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "collaborateurs"
+    },
+    {
+      "level": "WARN",
+      "id": "icon-chips",
+      "width": 1440,
+      "message": "3 icons sit in tinted squares or circles.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "fiche"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 1440,
+      "message": "53% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "fiche"
+    },
+    {
+      "level": "WARN",
+      "id": "ragged-row",
+      "width": 1440,
+      "message": "2 pair(s) of cards in one row end at different heights (by 51px, 51px).",
+      "fix": "Cards that share a row share a bottom edge: balance them by their content (the same number of rows, a block of similar height beside it), or stack them. In testing, ragged rows were marked down every time.",
+      "name": "fiche"
+    },
+    {
+      "level": "WARN",
+      "id": "icon-chips",
+      "width": 1024,
+      "message": "3 icons sit in tinted squares or circles.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "fiche"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 1024,
+      "message": "52% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "fiche"
+    },
+    {
+      "level": "WARN",
+      "id": "ragged-row",
+      "width": 1024,
+      "message": "1 pair(s) of cards in one row end at different heights (by 276px).",
+      "fix": "Cards that share a row share a bottom edge: balance them by their content (the same number of rows, a block of similar height beside it), or stack them. In testing, ragged rows were marked down every time.",
+      "name": "fiche"
+    },
+    {
+      "level": "WARN",
+      "id": "icon-chips",
+      "width": 768,
+      "message": "3 icons sit in tinted squares or circles.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "fiche"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 768,
+      "message": "52% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "fiche"
+    },
+    {
+      "level": "WARN",
+      "id": "ragged-row",
+      "width": 768,
+      "message": "1 pair(s) of cards in one row end at different heights (by 260px).",
+      "fix": "Cards that share a row share a bottom edge: balance them by their content (the same number of rows, a block of similar height beside it), or stack them. In testing, ragged rows were marked down every time.",
+      "name": "fiche"
+    },
+    {
+      "level": "WARN",
+      "id": "icon-chips",
+      "width": 390,
+      "message": "4 icons sit in tinted squares or circles.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "fiche"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 390,
+      "message": "83% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "fiche"
+    },
+    {
+      "level": "FAIL",
+      "id": "icon-chips",
+      "width": 1440,
+      "message": "9 icons sit in tinted squares or circles in 3 different colours.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "gta"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 1440,
+      "message": "83% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "gta"
+    },
+    {
+      "level": "WARN",
+      "id": "ragged-row",
+      "width": 1440,
+      "message": "3 pair(s) of cards in one row end at different heights (by 171px, 171px, 306px).",
+      "fix": "Cards that share a row share a bottom edge: balance them by their content (the same number of rows, a block of similar height beside it), or stack them. In testing, ragged rows were marked down every time.",
+      "name": "gta"
+    },
+    {
+      "level": "FAIL",
+      "id": "icon-chips",
+      "width": 1024,
+      "message": "9 icons sit in tinted squares or circles in 3 different colours.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "gta"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 1024,
+      "message": "83% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "gta"
+    },
+    {
+      "level": "FAIL",
+      "id": "icon-chips",
+      "width": 768,
+      "message": "9 icons sit in tinted squares or circles in 3 different colours.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "gta"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 768,
+      "message": "83% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "gta"
+    },
+    {
+      "level": "FAIL",
+      "id": "icon-chips",
+      "width": 390,
+      "message": "10 icons sit in tinted squares or circles in 3 different colours.",
+      "fix": "This is the commonest tell of a generated dashboard. Drop the tinted square: a KPI is a label and a number; an icon, if it helps, is plain and in the text colour.",
+      "name": "gta"
+    },
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 390,
+      "message": "90% of the text is under 13px.",
+      "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.",
+      "name": "gta"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-16T21:23:48.508Z",
+  "readOnly": true,
+  "tests": [
+    {
+      "name": "Annuaire : vue cartes réelle, service conservé et dossier accessible",
+      "result": "PASS"
+    },
+    {
+      "name": "Menu du compte : dossier personnel et une seule entrée active",
+      "result": "PASS"
+    },
+    {
+      "name": "Actions de la fiche : onglet contrat et documents privés accessibles",
+      "result": "PASS"
+    },
+    {
+      "name": "Planning : cliquer sur un mouvement ouvre la demande sans changer de compte",
+      "result": "PASS"
+    }
+  ]
+}

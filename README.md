@@ -6,6 +6,8 @@ Application RH pédagogique pour 100 collaborateurs fictifs : GTA, éléments va
 
 La branche `ameliorations-sirh` contient la refonte du 16 novembre 2026. Elle n’est pas publiée en production et ne remplace pas la version initiale. [Guide de test](docs/modifications/tester-la-version.md), [cadrage et limites](docs/modifications/cadrage.md), [résultats de recette](docs/modifications/recette.md), [procédure sécurisée des comptes](docs/acces-collaborateurs.md).
 
+La reprise graphique guidée par les huit images de `Modification.docx` est décrite dans le [rapport visuel](docs/modifications/refonte-visuelle.md). Télécharger puis ouvrir [le comparatif autonome des cinq pages](Comparatif_design_SIRH.html) pour consulter les captures avant/après. Les déploiements Git automatiques sont désactivés pour cette branche dans `vercel.json` ; aucune publication Vercel n’est autorisée avant validation.
+
 Pour tester sans modifier la base initiale : après le build, lancer `node scripts/start-preview.mjs`, puis ouvrir http://127.0.0.1:3001/connexion. Les écritures sont bloquées côté serveur en prévisualisation. Les comptes et mots de passe existants sont conservés. Le tag `version-initiale-avant-modifications` pointe vers `ac13cd42f39f270431b6df76fae12988e1e80a04`. Aucun merge ou déploiement de production sans accord.
 
 ## Accès et état

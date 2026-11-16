@@ -113,3 +113,21 @@ Requêtes de lecture réelles avec les trois comptes : RH 100 fiches, manager 10
 Création de la refonte sur `ameliorations-sirh` uniquement. Les sessions et droits utilisent les comptes Supabase existants. Un mode serveur de lecture seule bloque les écritures sur la base initiale pendant les essais. Tests unitaires : 20 réussis ; navigateur : 26 groupes réussis. Les scripts de navigateur ont été corrigés pour attendre les données de Next.js et lire les vrais messages du formulaire. Les réexécutions ne sont pas comptées comme de nouveaux échanges humains.
 
 La revue des captures a conduit à exclure une session annulée des formations à venir, à utiliser les vrais horodatages des demandes récentes et à agrandir les textes du planning. Les mesures Taste sont exécutées via un adaptateur Playwright après échec du lanceur CDP natif, sans modifier le skill installé. Les empreintes de 22 tables métier sont identiques avant/après les tests. Les envois e-mail et les écritures métier ne sont pas testés de bout en bout dans la prévisualisation ; cette limite est consignée. Aucune validation métier du groupe n’est inventée.
+
+## 27 Correction humaine sur la refonte visuelle
+
+L’utilisatrice constate que l’apparence reste trop proche de la version initiale. Elle demande de relire Modification.docx, de visualiser réellement toutes les images, de reprendre la composition des cinq pages, de fournir des captures avant/après et de ne rien publier sur Vercel. Les huit images sont revues. La reprise se fait uniquement sur `ameliorations-sirh` et les captures de référence avant travail correspondent au commit f84cf72.
+
+## 28 Reprise technique guidée par les maquettes
+
+Création d’un logo de personnes en SVG, d’un visuel architectural généré pour la connexion, de cartes avec icônes et d’un fond clair à courbes bleues. L’accueil est réorganisé en trois blocs ; l’annuaire propose tableaux et cartes ; les fiches disposent d’une grille de cartes et d’une colonne de situation ; la GTA dispose d’un planning central et d’une colonne d’actions. Les données et les droits existants sont réutilisés sans migration. Les chiffres des maquettes ne sont pas recopiés.
+
+## 29 Vérifications et limites de la reprise graphique
+
+Vingt tests unitaires, vingt-six groupes de recette des trois rôles, vingt vues à quatre largeurs et quatre parcours des nouveaux éléments interactifs réussissent. Les tests d’interactions sont corrigés pour attendre la navigation effective du dossier personnel avant de lire son contenu. Les avertissements Taste concernant les cartes à icônes sont conservés comme résultats bruts et justifiés par les références explicites de l’utilisatrice. Les contrôles de contraste conduisent à corriger l’aide de connexion et les dates du planning. Vingt-deux tables métier restent identiques.
+
+L’audit détecte une vulnérabilité connue de Next.js 16.4.3 ; la version de travail passe au correctif officiel 16.4.5, puis l’audit ne signale plus d’avis. Aucun déploiement de production n’est fait. Un fichier vercel.json protège la seule branche d’améliorations contre les déploiements Git automatiques. Le comparatif autonome Comparatif_design_SIRH.html présente les cinq pages avant/après cette reprise. La validation esthétique des étudiantes reste à recueillir.
+
+## 30 Question humaine sur le temps restant
+
+L’utilisatrice demande « combien de temps cela va prendre ? ». Réponse réelle : environ 5 à 10 minutes restantes, design visible et comparatifs prêts, derniers contrôles des raccourcis et de conservation des données à terminer. Cette estimation n’est pas une validation de la nouvelle interface par l’utilisatrice.

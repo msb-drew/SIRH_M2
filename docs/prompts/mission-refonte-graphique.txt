@@ -1,0 +1,23 @@
+Je constate que l'apparence visuelle de mon application SIRH est encore très proche de la version initiale.
+
+Or, dans le document `Modification.docx` que je t'ai transmis, j'ai intégré plusieurs captures d'écran et références visuelles qui doivent guider la refonte graphique.
+
+Je souhaite que tu reprennes précisément cette partie du travail.
+
+**Mes instructions :**
+
+1. Relis le document `Modification.docx` et examine réellement toutes les images intégrées. Si tu ne peux pas visualiser ces images, signale-le clairement et demande-moi de les transmettre séparément.
+2. Compare les références visuelles aux pages actuelles de mon application.
+3. Modifie réellement le design des pages concernées : connexion, Accueil, collaborateurs, fiches individuelles, Temps et absences.
+4. Reprends les principes visuels des maquettes : organisation des éléments, cartes, tableaux, couleurs, typographie, espacements, icônes et navigation.
+5. Améliore également l'ergonomie : navigation intuitive, lisibilité, actions accessibles et affichage adapté aux ordinateurs et tablettes.
+6. Conserve toutes les fonctionnalités existantes, les données Supabase et les droits utilisateurs.
+7. Vérifie que les changements visuels sont effectivement visibles dans l'application, et pas uniquement présents dans le code.
+
+**Résultat attendu :** une application sensiblement plus moderne, élégante et professionnelle, inspirée des images fournies, et non une simple modification de quelques couleurs ou boutons.
+
+Présente-moi les pages modifiées avec des captures avant/après lorsque c'est possible.
+
+Continue uniquement sur la branche `ameliorations-sirh`, sans modifier la version actuellement en production.
+
+Ne publie pas encore sur Vercel. Je souhaite d'abord vérifier le nouveau design.
