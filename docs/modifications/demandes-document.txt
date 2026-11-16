@@ -1,0 +1,103 @@
+PAGE DE CONNEXION : 
+Modification : 
+
+
+
+changer la mise en page peut-être dans ce style là : 
+
+
+
+ajout de la notion de :
+nom d’utilisateur
+Mot de passe (masqué ou pas)
+Se souvenir de moi
+Mot de passe oublié ?
+Changement de langue
+Aide
+VUE D’ENSEMBLE (À TRANSFORMER EN ACCUEIL)
+Ajout de plusieurs type de compte :
+RH-ADMIN : tous les collaborateurs doivent figurer, ce qui n’est pas le cas. Population vide.
+Manager : ce compte doit avoir une équipe a manager
+Collaborateur : son propre compte avec ses propres de demandes. Tous les collaborateurs doivent avoir accès à leur compte avec leur identifiant et mot de passe (à créer). Peut-être ajouter plus de collaborateurs et de manager qui managent des équipes
+Supprimer la notion de “Démonstration : donnée fictives et “Master 2/Ressources Humaines
+
+
+Concernant la barre latérale : peux-être la modifier en ajoutant : 
+Accueil au lieu de “vue d’ensemble” et revoir la structure de vue d’ensemble avec quelque chose de plus complet niveau visu pour le RH Admin : 
+
+ajouter aussi une notion pour les habilitations niveau formation arrivant à échéance
+COLLABORATEURS GA
+
+Quand on clique sur un collaborateur dans la GA, il y a une phrase qui porte à confusion. “Chargement de votre espace”, c’est comme si on se dirigeait vers le compte d’une personne en étant elle et non RH-Admin.
+
+
+Le nombre “solde CP et RTT initial” ne devrait pas être là.
+
+Peut-être réorganiser la fiche collaborateurs vers quelque chose de plus design et user friendly, fonctionnel et pratique. Exemple ci-dessous : 
+
+Quand on clique sur quelqu’un dans collaborateur et qu’on met son nom et qu’on fait recherche on la trouve bien. Cependant, quand on enlève le nom, le filtre reste => à modifier pour que quand on enlève le nom, le filtre s’enlève tout seul et on retrouve la liste entière des collaborateurs.
+
+TEMPS ET ABSENCES
+
+En tant que RH ADMIN, ce compte doit voir l’ensemble des congés de l’entreprise et pas les siens comme c’est actuellement le cas (comme un salarié alors que c’est un compte RH ADMIN)
+
+
+
+Ajouter un planning avec une ligne par collaborateur avec leur mouvement (cp,maladie, rtt)
+Quand on clique sur une absence d’un salarié qu’on soit redirigé vers la demande de l’absence et non la fiche collaborateur
+
+Exemple de tableau de bord : 
+
+
+
+Objectif : Refaire la page pour qu'elle soit plus moderne, ergonomique et adaptée à un compte RH Administrateur (vision globale des 100 collaborateurs et non individuelle).
+Ajouter une barre de recherche pour rechercher le collaborateur direction si on cherche une demande d’absence précise
+1. Indicateurs en haut de page
+Remplacer « Mes congés payés » et « Mes RTT » par des indicateurs collectifs :
+Nombre total de collaborateurs.
+Absences de la semaine.
+Taux d'absentéisme.
+Demandes en attente.
+Chaque indicateur doit être cliquable et renvoyer vers une page détaillée.
+2. Planning des absences (élément central)
+Ajouter un planning avec une ligne par collaborateur et une colonne par jour.
+Afficher les différents mouvements : CP, RTT, maladie, formation, etc.
+Utiliser un code couleur par motif d'absence.
+Prévoir une navigation par semaine, mois et trimestre.
+Ajouter des filtres par collaborateur, service, établissement et motif.
+Au clic sur une absence, pouvoir consulter son détail.
+Afficher l'ensemble des collaborateurs (100 personnes).
+3. Actions rapidesConserver une zone avec des raccourcis cliquables :
+Nouvelle demande d'absence pour un collaborateur.
+Demandes à valider.
+Demande de formation pour un collaborateur.
+Consultation des documents RH.
+Les raccourcis doivent rediriger vers les modules correspondants déjà existants.
+4. Absences de la semaine
+Afficher le nombre de collaborateurs absents.
+Présenter la répartition par motif (CP, RTT, maladie, autres).
+Permettre d'accéder au détail en cliquant sur la rubrique.
+5. Compteurs des salariés
+Conserver une rubrique dédiée aux compteurs.
+Afficher les soldes de tous les collaborateurs : CP, RTT et autres compteurs disponibles.
+Créer une page détaillée accessible au clic.
+Ajouter une recherche par nom et des filtres.
+Permettre de trier par nom, service, type de compteur et nombre de jours (croissant/décroissant).
+6. Demandes à valider
+Conserver cette rubrique.
+Afficher le nombre de demandes en attente.
+Présenter le collaborateur, le motif, la période et le statut.
+Permettre de valider ou refuser les demandes selon les habilitations.
+Accéder à une page détaillée au clic.
+7. Historique des absences
+Conserver l'historique existant.
+Ajouter des filtres par collaborateur, motif, période, service et statut.
+Permettre de consulter le détail de chaque absence.
+8. Design général
+Conserver la barre latérale bleu marine.
+Privilégier un design moderne, épuré et aéré.
+Utiliser des cartes avec des icônes et des couleurs pour distinguer les informations.
+Améliorer la lisibilité des tableaux et du planning.
+S'inspirer de la maquette générée précédemment.
+Important : Tous les éléments cliquables doivent réellement fonctionner et rediriger vers une page détaillée ou le module correspondant. Les données doivent être alimentées par les 100 collaborateurs présents dans la base.
+FORMATION

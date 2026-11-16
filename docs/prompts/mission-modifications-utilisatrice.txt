@@ -1,0 +1,306 @@
+# MISSION : MODIFICATIONS ET AMÉLIORATIONS DE MON APPLICATION SIRH EXISTANTE
+
+Tu es un développeur full-stack senior, expert en SIRH (Système d'Information des Ressources Humaines), en UI (interface utilisateur), en UX (expérience utilisateur) et en développement d'applications professionnelles.
+
+Je souhaite que tu modifies et améliores **mon application SIRH actuelle**, déjà développée et disposant de ses différents modules.
+
+Je joins le document « Modification.docx », qui contient les modifications fonctionnelles souhaitées et des captures d'écran servant de références visuelles.
+
+**IMPORTANT : NE RECRÉE PAS L'APPLICATION DE ZÉRO.**
+
+Travaille directement dans le projet existant. Conserve tous les modules et toutes les fonctionnalités déjà opérationnelles, notamment :
+
+- GTA (Gestion des Temps et Activités).
+- Formation.
+- Recrutement.
+- Administration du personnel.
+- EVP (Éléments Variables de Paie), s'il est déjà présent.
+- Gestion des collaborateurs.
+- Authentification et gestion des rôles.
+- Base de données Supabase.
+- Connexions GitHub et Vercel.
+
+Le document joint se termine par un titre « FORMATION » sans consignes supplémentaires. **Ignore ce titre isolé** : il ne constitue pas une demande de développement ou de transformation du module Formation.
+
+L'objectif est de moderniser les interfaces, de corriger les dysfonctionnements signalés et d'améliorer l'expérience utilisateur, sans régression.
+
+---
+
+## 0. SÉCURITÉ ET CONSERVATION DE LA VERSION INITIALE
+
+La version initiale de l'application a déjà été sauvegardée sur GitHub.
+
+Informations confirmées :
+
+- Dépôt GitHub : `msb-drew/SIRH_M2`
+- Commit de sauvegarde : `ac13cd42f39f270431b6df76fae12988e1e80a04`
+- Branche d'origine : `codex/sirh-m2`
+- Branche créée pour les modifications : `ameliorations-sirh`
+
+**Toutes les modifications doivent être réalisées uniquement sur la branche `ameliorations-sirh`.**
+
+Consignes impératives :
+
+1. Vérifie que tu travailles bien sur `ameliorations-sirh`.
+2. Ne modifie pas la branche d'origine `codex/sirh-m2`.
+3. Ne remplace pas l'application actuellement publiée sur Vercel.
+4. Ne modifie aucune donnée Supabase de manière destructive.
+5. Avant toute migration de base de données, prépare une sauvegarde adaptée et demande mon autorisation.
+6. Conserve la possibilité de revenir à la version initiale.
+7. Prépare une version de prévisualisation pour que je puisse tester les modifications avant publication.
+8. Ne fusionne aucune branche vers la branche d'origine sans mon accord.
+
+Tu peux avancer de manière autonome sur les modifications du code ne présentant pas de risque pour les données existantes.
+
+**Je souhaite conserver mon application initiale intacte tant que je n'ai pas validé la nouvelle version.**
+
+---
+
+## 1. CONSIGNES GÉNÉRALES
+
+Avant de modifier l'application :
+
+1. Analyse intégralement le projet existant.
+2. Identifie son architecture, ses pages et ses composants.
+3. Vérifie les connexions à Supabase, GitHub et Vercel.
+4. Examine la structure des données et les droits utilisateurs.
+5. Identifie les causes des problèmes mentionnés dans le document.
+6. Vérifie le point de restauration Git existant.
+7. Conserve la technologie et les fonctionnalités existantes lorsqu'elles sont adaptées.
+
+Tu dois réaliser les modifications directement dans le code, pas uniquement produire des recommandations ou des maquettes.
+
+**Règles impératives :**
+
+- Ne supprime aucune donnée enregistrée.
+- Ne réalise aucune migration destructive sans mon autorisation.
+- Ne remplace jamais une fonctionnalité réelle par une simulation.
+- Ne crée pas de statistiques fictives pour remplir les tableaux de bord.
+- Ne modifie pas les règles RH existantes sans analyser leurs conséquences.
+- Ne déploie pas en production avant ma validation.
+- Conserve un design cohérent dans toute l'application.
+
+---
+
+## 2. MODIFICATION DE LA PAGE DE CONNEXION
+
+### Objectif
+
+Moderniser la page de connexion en s'inspirant des exemples visuels du document joint.
+
+### Nouveau design
+
+Créer une page professionnelle, moderne et élégante :
+
+- Interface en deux parties : présentation de l'application à gauche, formulaire de connexion à droite.
+- Dominante bleu marine, blanc et bleu clair.
+- Logo SIRH visible.
+- Message d'accueil professionnel.
+- Formulaire clair et centré.
+- Boutons et champs modernes.
+- Adaptation aux ordinateurs et tablettes.
+
+### Fonctionnalités attendues
+
+Ajouter ou améliorer :
+
+1. **Identifiant de connexion** : conserver l'adresse e-mail professionnelle comme identifiant principal, conformément à l'authentification existante.
+2. **Mot de passe** : possibilité d'afficher ou masquer les caractères.
+3. **Se souvenir de moi** : mémorisation sécurisée de la session.
+4. **Mot de passe oublié ?** : procédure réelle de réinitialisation du mot de passe.
+5. **Changement de langue** : sélecteur fonctionnel, notamment français et anglais.
+6. **Aide** : accès à une rubrique d'assistance.
+
+Respecter l'authentification existante et les mécanismes de sécurité de Supabase.
+
+---
+
+## 3. COMPTES UTILISATEURS ET DROITS D'ACCÈS
+
+L'application doit fonctionner correctement pour trois types de comptes.
+
+### RH_ADMIN
+
+Le compte RH_ADMIN doit :
+
+- Voir tous les collaborateurs présents dans la base.
+- Consulter les dossiers salariés.
+- Voir l'ensemble des absences et demandes.
+- Accéder aux statistiques de l'entreprise.
+- Consulter les formations et habilitations.
+- Accéder aux fonctionnalités administratives autorisées.
+
+**Problème à corriger impérativement : la population est actuellement vide dans la vue RH_ADMIN.**
+
+Identifier et résoudre la cause réelle du problème : chargement des données, filtres, droits Supabase, relations entre utilisateurs et collaborateurs ou autre anomalie.
+
+### MANAGER
+
+Le manager doit :
+
+- Être associé à une équipe réelle.
+- Voir les collaborateurs dont il est le manager direct.
+- Consulter les informations autorisées de son équipe.
+- Voir et traiter les demandes d'absence relevant de sa responsabilité.
+- Ne pas accéder aux informations confidentielles des autres équipes.
+
+Utiliser la relation `id_manager` du fichier CSV pour identifier les équipes.
+
+### COLLABORATEUR
+
+Chaque collaborateur doit pouvoir disposer d'un accès personnel sécurisé.
+
+Il doit pouvoir :
+
+- Se connecter avec ses identifiants.
+- Consulter sa fiche personnelle.
+- Voir ses soldes de congés.
+- Créer ses demandes d'absence.
+- Suivre l'avancement de ses demandes.
+- Accéder aux fonctionnalités prévues pour son rôle.
+
+Prévoir une procédure sécurisée de création ou d'invitation des comptes salariés à partir des données existantes.
+
+Ne jamais stocker ou afficher les mots de passe en clair.
+
+Ne pas créer artificiellement de nouveaux collaborateurs pour compenser un problème d'import ou de droits.
+
+Vérifier que les droits sont appliqués dans l'application et au niveau de Supabase, notamment avec les politiques RLS (Row Level Security).
+
+---
+
+## 4. TRANSFORMATION DE « VUE D'ENSEMBLE » EN « ACCUEIL »
+
+### Navigation
+
+Dans la barre latérale, remplacer :
+
+**« Vue d'ensemble » → « Accueil »**
+
+Conserver les autres modules existants et leur navigation.
+
+Supprimer de l'interface principale les mentions décoratives :
+
+- « Démonstration : données fictives ».
+- « Master 2 / Ressources Humaines ».
+
+Conserver la nature pédagogique des données dans la documentation du projet.
+
+### Nouveau tableau de bord RH_ADMIN
+
+Reconcevoir la page Accueil pour disposer d'une vision RH globale de l'entreprise.
+
+S'inspirer de la maquette du document.
+
+Afficher notamment :
+
+- Nombre total de collaborateurs.
+- Demandes d'absence en attente.
+- Collaborateurs absents aujourd'hui.
+- Formations à venir.
+- Habilitations de formation arrivant à échéance.
+- Demandes RH récentes.
+- Actions rapides.
+- Répartition des effectifs par service.
+- Informations sur la présence des équipes.
+- Alertes et événements importants.
+
+### Habilitations de formation
+
+Ajouter une rubrique présentant les habilitations :
+
+- Expirées.
+- Expirant dans les 90 prochains jours.
+- Encore valides.
+
+Utiliser les données enregistrées dans le module Formation.
+
+Ne pas inventer d'habilitations ou de dates si les données sont absentes.
+
+### Interactions
+
+Chaque carte, bouton et raccourci doit être fonctionnel et rediriger vers la page correspondante.
+
+Adapter le tableau de bord au profil connecté :
+
+- RH_ADMIN : vision globale.
+- MANAGER : vision de son équipe.
+- COLLABORATEUR : vision personnelle.
+
+---
+
+## 5. REFONTE DES FICHES COLLABORATEURS
+
+### Correction du message de chargement
+
+Actuellement, lorsqu'un RH_ADMIN consulte une fiche collaborateur, le message « Chargement de votre espace » prête à confusion.
+
+Le remplacer par :
+
+**« Chargement du dossier collaborateur »**.
+
+Consulter une fiche ne doit pas changer l'identité du compte connecté.
+
+### Nouveau design
+
+Moderniser les fiches collaborateurs conformément à la référence du document.
+
+Prévoir :
+
+- En-tête avec nom, prénom, poste, service et manager.
+- Informations personnelles.
+- Informations contractuelles.
+- Situation professionnelle.
+- Rémunération, selon les droits.
+- Compétences.
+- Formations et habilitations.
+- Temps et absences.
+- Documents RH.
+- Historique.
+
+Organiser les informations avec des onglets et des cartes pour rendre la fiche plus lisible.
+
+### Soldes de congés
+
+Ne plus afficher les champs :
+
+- « Solde CP initial ».
+- « Solde RTT initial ».
+
+Afficher les compteurs actuels utiles au collaborateur et aux RH.
+
+Conserver les données initiales nécessaires aux calculs dans la base.
+
+### Correction de la recherche des collaborateurs
+
+Problème actuel : lorsqu'on recherche un salarié puis qu'on efface son nom, le filtre reste actif.
+
+Corriger ce comportement :
+
+- La saisie du nom filtre les collaborateurs.
+- Quand le champ est vidé, la recherche est automatiquement réinitialisée.
+- La liste complète des collaborateurs autorisés réapparaît.
+- Les autres filtres explicitement sélectionnés restent actifs.
+
+---
+
+## 6. REFONTE COMPLÈTE DE « TEMPS ET ABSENCES »
+
+### Objectif
+
+Créer une véritable interface de pilotage RH, plus moderne, ergonomique et adaptée aux 100 collaborateurs de l'entreprise.
+
+**Problème actuel : RH_ADMIN voit « Mes congés payés » et « Mes RTT » comme s'il s'agissait d'un simple collaborateur.**
+
+Cette page doit être adaptée aux droits de chaque profil.
+
+### A. Indicateurs en haut de page
+
+Pour RH_ADMIN, afficher :
+
+1. Nombre total de collaborateurs.
+2. Absences de la semaine.
+3. Taux d'absentéisme.
+4. Demandes en attente.
+
+Chaque indicateur doit être cliquable et ouvrir

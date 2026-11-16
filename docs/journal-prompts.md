@@ -91,3 +91,25 @@ Commande : `pnpm audit --prod --json`. Résultat observé : zéro vulnérabilit�
 ## Validation métier du groupe
 
 À compléter par les étudiantes après leur utilisation réelle : choix conservés, incohérences repérées, prompts corrigés, vérification des calculs et appréciation des PDF. Aucune critique ni approbation fictive n’est attribuée au groupe. Le minimum de prompts humains exigé par l’enseignant doit être vérifié avec lui : les commandes techniques ci-dessus sont étiquetées comme telles.
+
+## 22 Demande humaine de sauvegarde avant modifications
+
+Le 16 novembre 2026, l’utilisatrice demande un commit « VERSION INITIALE AVANT MODIFICATIONS », une branche `ameliorations-sirh`, la conservation du site en ligne et un accord avant toute migration. Résultat réel : commit `ac13cd42f39f270431b6df76fae12988e1e80a04`, tag `version-initiale-avant-modifications`, branche de sauvegarde et branche de travail publiées sur GitHub. La branche d’origine reste `codex/sirh-m2` ; aucune branche `main` n’existait. Aucun code applicatif modifié pendant cette préparation.
+
+## 23 Demande humaine de refonte de l’existant
+
+Prompt exact conservé dans `docs/prompts/mission-modifications-utilisatrice.txt`. Il demande de conserver l’existant et les modules, de moderniser la connexion, l’accueil, les fiches et la GTA, et d’ignorer le titre FORMATION isolé du Word. Le texte collé se termine au milieu d’une phrase ; le Word a été examiné intégralement avec ses huit images. Son texte extrait est dans `docs/modifications/demandes-document.txt`. Les captures servent uniquement de références visuelles.
+
+## 24 Diagnostic technique des droits et des données
+
+Requêtes de lecture réelles avec les trois comptes : RH 100 fiches, manager 1006 trois fiches dont deux subordonnés directs, salarié 1003 sa seule fiche. La population RH vide n’est pas reproduite. Aucune migration ni correction imaginaire des politiques RLS. La recherche restait active parce que l’ancien formulaire conservait le paramètre URL tant qu’il n’était pas soumis ; la nouvelle saisie réactive met ce paramètre à jour et conserve les autres filtres appliqués.
+
+## 25 Réponse humaine sur la connexion Vercel
+
+À la demande de renouvellement d’accès du connecteur à l’équipe, l’utilisatrice répond « Je le ferai plus tard ». Développement et recette locale poursuivis ; aucune prévisualisation publique ni publication de production revendiquée. Le site initial n’a pas été remplacé.
+
+## 26 Itérations techniques et vérifications de la refonte
+
+Création de la refonte sur `ameliorations-sirh` uniquement. Les sessions et droits utilisent les comptes Supabase existants. Un mode serveur de lecture seule bloque les écritures sur la base initiale pendant les essais. Tests unitaires : 20 réussis ; navigateur : 26 groupes réussis. Les scripts de navigateur ont été corrigés pour attendre les données de Next.js et lire les vrais messages du formulaire. Les réexécutions ne sont pas comptées comme de nouveaux échanges humains.
+
+La revue des captures a conduit à exclure une session annulée des formations à venir, à utiliser les vrais horodatages des demandes récentes et à agrandir les textes du planning. Les mesures Taste sont exécutées via un adaptateur Playwright après échec du lanceur CDP natif, sans modifier le skill installé. Les empreintes de 22 tables métier sont identiques avant/après les tests. Les envois e-mail et les écritures métier ne sont pas testés de bout en bout dans la prévisualisation ; cette limite est consignée. Aucune validation métier du groupe n’est inventée.

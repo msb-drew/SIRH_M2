@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-16T19:34:25.738Z",
+  "base": "http://127.0.0.1:3001",
+  "readOnly": true,
+  "tests": [
+    {
+      "name": "Connexion bilingue, aide et affichage du mot de passe",
+      "result": "PASS"
+    },
+    {
+      "name": "Réinitialisation protégée sans jeton ni modification du compte initial",
+      "result": "PASS"
+    },
+    {
+      "name": "RH_ADMIN authentification réelle et session navigateur",
+      "result": "PASS"
+    },
+    {
+      "name": "RH_ADMIN accueil alimenté et navigation conservée",
+      "result": "PASS"
+    },
+    {
+      "name": "RH_ADMIN annuaire et périmètre 100",
+      "result": "PASS"
+    },
+    {
+      "name": "Recherche réactive, effacement et filtre service conservé",
+      "result": "PASS"
+    },
+    {
+      "name": "RH planning complet, semaine mois trimestre et filtres",
+      "result": "PASS"
+    },
+    {
+      "name": "Demandes détaillées, compteurs triables et historique filtrable",
+      "result": "PASS"
+    },
+    {
+      "name": "RH accès des 100 dossiers existants, sans création artificielle",
+      "result": "PASS"
+    },
+    {
+      "name": "RH_ADMIN fiche à six onglets, soldes actuels et identité conservée",
+      "result": "PASS"
+    },
+    {
+      "name": "Formulaires de mutation et documents bloqués en prévisualisation",
+      "result": "PASS"
+    },
+    {
+      "name": "Exports PDF et CSV en lecture seule",
+      "result": "PASS"
+    },
+    {
+      "name": "Ordinateur tablette et mobile sans débordement global",
+      "result": "PASS"
+    },
+    {
+      "name": "MANAGER authentification réelle et session persistante",
+      "result": "PASS"
+    },
+    {
+      "name": "MANAGER accueil alimenté et navigation conservée",
+      "result": "PASS"
+    },
+    {
+      "name": "MANAGER annuaire et périmètre 3",
+      "result": "PASS"
+    },
+    {
+      "name": "MANAGER interdiction des pages RH et dossiers étrangers",
+      "result": "PASS"
+    },
+    {
+      "name": "MANAGER planning limité au périmètre autorisé",
+      "result": "PASS"
+    },
+    {
+      "name": "MANAGER fiche à six onglets, soldes actuels et identité conservée",
+      "result": "PASS"
+    },
+    {
+      "name": "COLLABORATEUR authentification réelle et session navigateur",
+      "result": "PASS"
+    },
+    {
+      "name": "COLLABORATEUR accueil alimenté et navigation conservée",
+      "result": "PASS"
+    },
+    {
+      "name": "COLLABORATEUR annuaire et périmètre 1",
+      "result": "PASS"
+    },
+    {
+      "name": "COLLABORATEUR interdiction des pages RH et dossiers étrangers",
+      "result": "PASS"
+    },
+    {
+      "name": "COLLABORATEUR planning limité au périmètre autorisé",
+      "result": "PASS"
+    },
+    {
+      "name": "COLLABORATEUR fiche à six onglets, soldes actuels et identité conservée",
+      "result": "PASS"
+    },
+    {
+      "name": "Aucune erreur JavaScript navigateur",
+      "result": "PASS"
+    }
+  ]
+}

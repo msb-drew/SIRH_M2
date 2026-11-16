@@ -8,6 +8,7 @@ export async function loadData(){
  const labelsResult=await labelsPromise;if(labelsResult.error)throw new Error(labelsResult.error.message);const managerNames=new Map<number,string>((labelsResult.data??[]).map((x:{employee_id:number;manager_name:string})=>[x.employee_id,x.manager_name]));
  const data=Object.fromEntries(results) as Record<typeof tables[number],Row[]>;
  const employees=data.employees as Employee[];const by=new Map(employees.map(e=>[e.id,e]));
+ if(employee.role==='RH_ADMIN'&&!employees.length)throw new Error('La population RH n’a pas pu être chargée. Réessayez ou vérifiez les accès ; aucun collaborateur supplémentaire ne doit être créé.');
  const balance=(id:number,kind:string)=>Number(by.get(id)?.[kind==='CP'?'cp_initial':'rtt_initial']??0)+data.balance_movements.filter(m=>m.employee_id===id&&m.kind===kind).reduce((s,m)=>s+Number(m.amount),0);
  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'});const current=data.settings[0]?.demo_date||today;
  return {...data,managerNames,employees,employee,user,by,balance,today,current,rh:employee.role==='RH_ADMIN',manager:employee.role==='MANAGER'};

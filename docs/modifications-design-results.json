@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-16T19:43:05.773Z",
+  "engine": "Taste Skill probes and rules via Playwright adapter; native CDP launcher failed",
+  "viewports": [
+    {
+      "name": "accueil",
+      "width": 1440,
+      "findings": []
+    },
+    {
+      "name": "accueil",
+      "width": 768,
+      "findings": []
+    },
+    {
+      "name": "accueil",
+      "width": 390,
+      "findings": []
+    },
+    {
+      "name": "gta",
+      "width": 1440,
+      "findings": []
+    },
+    {
+      "name": "gta",
+      "width": 768,
+      "findings": []
+    },
+    {
+      "name": "gta",
+      "width": 390,
+      "findings": []
+    },
+    {
+      "name": "dossier",
+      "width": 1440,
+      "findings": []
+    },
+    {
+      "name": "dossier",
+      "width": 768,
+      "findings": []
+    },
+    {
+      "name": "dossier",
+      "width": 390,
+      "findings": []
+    }
+  ],
+  "findings": []
+}

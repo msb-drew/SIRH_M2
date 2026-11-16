@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-16T19:44:30.876Z",
+  "tests": [
+    {
+      "name": "connexion",
+      "width": 1440,
+      "result": "PASS"
+    },
+    {
+      "name": "connexion",
+      "width": 768,
+      "result": "PASS"
+    },
+    {
+      "name": "connexion",
+      "width": 390,
+      "result": "PASS"
+    },
+    {
+      "name": "accueil",
+      "width": 1440,
+      "result": "PASS"
+    },
+    {
+      "name": "accueil",
+      "width": 768,
+      "result": "PASS"
+    },
+    {
+      "name": "accueil",
+      "width": 390,
+      "result": "PASS"
+    },
+    {
+      "name": "gta",
+      "width": 1440,
+      "result": "PASS"
+    },
+    {
+      "name": "gta",
+      "width": 768,
+      "result": "PASS"
+    },
+    {
+      "name": "gta",
+      "width": 390,
+      "result": "PASS"
+    },
+    {
+      "name": "dossier",
+      "width": 1440,
+      "result": "PASS"
+    },
+    {
+      "name": "dossier",
+      "width": 768,
+      "result": "PASS"
+    },
+    {
+      "name": "dossier",
+      "width": 390,
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "before": "2026-11-16T19:19:50.957Z",
+  "after": "2026-11-16T19:35:22.282Z",
+  "result": "PASS",
+  "tables": {
+    "employees": {
+      "count": 100,
+      "sha256": "33ef67ac45688e06faa174e1104f0d2b80beda17098f70c883005ab40615bbb0"
+    },
+    "accounts": {
+      "count": 3,
+      "sha256": "17b724479c404d5124042f8cb47991074c34c9c3b96c12f99350f645577b9689"
+    },
+    "settings": {
+      "count": 1,
+      "sha256": "275f3c49ce2f5bbecd95dda8a5d6d4d0ae3a5fa4ab580ca5c228244d24c92e16"
+    },
+    "absences": {
+      "count": 3,
+      "sha256": "1e1aff42a1d626e90d68a32ee6d997734828607c548968fac942be5ab146a49c"
+    },
+    "balance_movements": {
+      "count": 2,
+      "sha256": "b950cf6f87f162676c049cb17cbdfc1a3b48efc09b2a9267dbf93b1434e383dc"
+    },
+    "pay_periods": {
+      "count": 1,
+      "sha256": "eeb82aeb0a57184699e9fb782f701af51b11903c16432f17006676a626334ddb"
+    },
+    "pay_variables": {
+      "count": 1,
+      "sha256": "7c6ad8d073b434b45e603456d652d2eb393b91ee28252ca323f832a5d60e8e82"
+    },
+    "courses": {
+      "count": 2,
+      "sha256": "be018b9fee3a3b0a5b3776677055cbb070dac2fc6d4f1314bdec5fb781f4fcb3"
+    },
+    "sessions": {
+      "count": 6,
+      "sha256": "71b58378fb6ef8f03070dea98a4ab7cf9477eccedb81a347ddaa4b384644c627"
+    },
+    "enrollments": {
+      "count": 6,
+      "sha256": "e1134b785ad1333dd68f75bfa6b8fc0666a5ba6d0284e1a23cadb61eaf674899"
+    },
+    "qualifications": {
+      "count": 1,
+      "sha256": "6f9107a8d0f660571eaf886082e931d1ba84edcc0eb8076220d14b988c865267"
+    },
+    "employee_qualifications": {
+      "count": 1,
+      "sha256": "c0d9086b19404014157f011a950acc7cf1f06966cac6a5fd661a69b7898d0c72"
+    },
+    "jobs": {
+      "count": 1,
+      "sha256": "e7075e5d622120c8a634ac0e37608ce73374cf39874adf05a19e039cf9d967a4"
+    },
+    "candidates": {
+      "count": 1,
+      "sha256": "04b8af6300f39f1c03c5ad3acc9baa9b2c9903254ecb1cabf936a596ea883fa3"
+    },
+    "applications": {
+      "count": 1,
+      "sha256": "9ff46d3d73dc62532fa20939a616c962aa1b2c25fddeebe687a1bf418b184bc4"
+    },
+    "application_events": {
+      "count": 4,
+      "sha256": "d2136afc4d1e6c628996039a091d774681b3795aaee594f9102b351bc90eb9cf"
+    },
+    "interviews": {
+      "count": 1,
+      "sha256": "79b476d0bb4afc6abd1c039e168a3e9f12c69db708c3b29244dadebc1ee8713d"
+    },
+    "onboarding": {
+      "count": 6,
+      "sha256": "f8055c81148abb33f1c73ec72cce1fb99017f5760414d16708c628e31ea515a6"
+    },
+    "documents": {
+      "count": 11,
+      "sha256": "03e003e115daa16b06357d1417762f984b645bb3f5c9cb2ba29c8a5ea300091a"
+    },
+    "medical_visits": {
+      "count": 1,
+      "sha256": "3bc33873fbb303522f760c5fa50f88b9b48012240aedbb70a3f67fb5a84600a0"
+    },
+    "audit_log": {
+      "count": 658,
+      "sha256": "4bec413d3eb64808a2b6b5596bf6c3b101f563e3ef1228589197f89735c5c8cf"
+    },
+    "imports": {
+      "count": 5,
+      "sha256": "5fbb21b6e55a40643a401ffe1ba005762cfa525ea6c459278ff51eb36d8561da"
+    }
+  },
+  "note": "Empreintes et effectifs identiques sur 22 tables publiques ; aucune migration ni écriture métier. Les sessions Auth créées pour les connexions ne sont pas des données métier."
+}

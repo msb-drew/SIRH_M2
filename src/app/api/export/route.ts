@@ -1,3 +1,4 @@
+import { isReadOnlyPreview } from '@/lib/preview';
 import { NextRequest } from 'next/server';
 import { loadData } from '@/lib/data';
 import { identity } from '@/lib/auth';
@@ -24,4 +25,4 @@ async function generate(req:NextRequest){const d=await loadData();const p=req.ne
 }
 
 export async function GET(req:NextRequest){if(req.nextUrl.searchParams.get("kind")==="attestation")return new Response("Utilisez le formulaire de generation",{status:405});return generate(req)}
-export async function POST(req:NextRequest){if(req.headers.get("origin")!==req.nextUrl.origin)return new Response("Origine refusee",{status:403});return generate(req)}
+export async function POST(req:NextRequest){if(isReadOnlyPreview())return new Response('Prévisualisation en lecture seule : données initiales préservées.',{status:403});if(req.headers.get("origin")!==req.nextUrl.origin)return new Response("Origine refusee",{status:403});return generate(req)}

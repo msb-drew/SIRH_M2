@@ -1,20 +1,24 @@
 'use server';
+import { isReadOnlyPreview } from '@/lib/preview';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/supabase';
 import { identity } from '@/lib/auth';
+import { cookies } from 'next/headers';
 import { decodeCSV,inspectCSV } from '@/lib/import';
 const text=(f:FormData,k:string)=>String(f.get(k)??'').trim();
 const number=(f:FormData,k:string)=>{const v=Number(text(f,k));if(!Number.isFinite(v))throw new Error('Valeur numérique invalide : '+k);return v};
 const safePath=(s:string)=>/^\/(gta|collaborateurs|evp|formation|recrutement|administration|parametres|import|tableau-de-bord)(\/\d+)?$/.test(s)?s:'/tableau-de-bord';
 export async function login(f:FormData){
+ const jar=await cookies();jar.set('sirh-remember',f.get('remember')==='yes'?'yes':'no',{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',...(f.get('remember')==='yes'?{maxAge:60*60*24*30}:{})});
  const client=await db();const {error}=await client.auth.signInWithPassword({email:text(f,'email').replace(/\s+/g,' ').toLowerCase()==='marie suzanne'?'marie.suzanne@example.test':text(f,'email'),password:String(f.get('password')??'')});
- if(error)redirect('/connexion?erreur='+encodeURIComponent('Connexion impossible. Vérifiez vos identifiants et réessayez.'));
+ if(error)redirect('/connexion?lang='+(f.get('lang')==='en'?'en':'fr')+'&erreur='+encodeURIComponent(f.get('lang')==='en'?'Unable to sign in. Check your credentials and try again.':'Connexion impossible. Vérifiez vos identifiants et réessayez.'));
  redirect('/tableau-de-bord');
 }
-export async function logout(){const client=await db();await client.auth.signOut();redirect('/connexion')}
+export async function logout(){const client=await db();await client.auth.signOut();const jar=await cookies();jar.delete('sirh-remember');jar.delete('sirh-recovery');redirect('/connexion')}
 export async function act(f:FormData){
  const {client,employee}=await identity();const type=text(f,'action');const back=safePath(text(f,'back'));let errorMessage='';
+ if(isReadOnlyPreview())redirect(back+'?erreur='+encodeURIComponent('Prévisualisation en lecture seule : les données de la version initiale sont préservées.'));
  const rpc=async(name:string,args:Record<string,unknown>)=>{const {error}=await client.rpc(name,args);if(error)throw new Error(error.message)};
  const insert=async(table:string,values:Record<string,unknown>)=>{const {error}=await client.from(table).insert(values);if(error)throw new Error(error.message)};
  const rh=()=>{if(employee.role!=='RH_ADMIN')throw new Error('Cette opération est réservée aux RH.')};
