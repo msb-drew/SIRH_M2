@@ -131,3 +131,7 @@ L’audit détecte une vulnérabilité connue de Next.js 16.4.3 ; la version de 
 ## 30 Question humaine sur le temps restant
 
 L’utilisatrice demande « combien de temps cela va prendre ? ». Réponse réelle : environ 5 à 10 minutes restantes, design visible et comparatifs prêts, derniers contrôles des raccourcis et de conservation des données à terminer. Cette estimation n’est pas une validation de la nouvelle interface par l’utilisatrice.
+
+## 31 Prévisualisation et environnement de test pour les collègues
+
+L’utilisatrice approuve les modifications puis autorise une Preview, sans remplacement de la production. Elle demande ensuite une base Supabase séparée et trois comptes distincts, sans mot de passe dans la conversation. Les références GitHub sont contrôlées : amélioration à 25b915b, origine à e0eb1ed, sauvegarde initiale ac13cd4. Malgré les confirmations humaines des consentements Vercel puis des deux connexions, Vercel retourne toujours 403 et aucun outil Supabase n'est disponible ; la CLI Supabase n'est pas authentifiée. Aucun environnement distant ni compte nouveau n'est créé. Préparation hors ligne de six migrations et du seed pédagogique de 100 collaborateurs, ajout d'un garde-fou autorisant les écritures Preview seulement sur un projet distinct explicitement configuré. Les 21 tests unitaires et le contrôle TypeScript passent. Les tests distants des nouveaux comptes et des RLS restent à exécuter. Voir docs/modifications/acces-tests-collegues.md.
