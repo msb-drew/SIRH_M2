@@ -8,7 +8,7 @@ export function SectionTitle({icon:Icon,children}:{icon:LucideIcon;children:Reac
 export function QuickActionItems({documents}:{documents:string}){return <div className="quick-actions">{[
  {href:'/gta?vue=nouvelle',title:'Nouvelle demande d’absence',sub:'Pour un collaborateur',Icon:CalendarPlus},
  {href:'/gta?vue=demandes',title:'Demandes à valider',sub:'Consulter les demandes',Icon:ListChecks},
- {href:'/formation#inscription',title:'Demander une formation',sub:'Développer les compétences',Icon:GraduationCap},
+ {href:'/formation?vue=gestion',title:'Demander une formation',sub:'Développer les compétences',Icon:GraduationCap},
  {href:documents,title:'Consulter les documents RH',sub:'Dossiers et attestations',Icon:FolderClosed}
  ].map(({href,title,sub,Icon})=><Link href={href} key={href}><span className="action-icon"><Icon size={22} aria-hidden="true"/></span><span className="action-copy"><strong>{title}</strong><small>{sub}</small></span><ArrowRight size={16} className="action-arrow" aria-hidden="true"/></Link>)}</div>}
 export function RingBreakdown({rows,total,label}:{rows:{label:string;value:number}[];total:number;label:string}){

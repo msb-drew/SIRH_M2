@@ -8,3 +8,7 @@ private/
 *.log
 
 *.tsbuildinfo
+supabase/.temp/
+COMPTES_TEST_SIRH.csv
+.next-v3/
+.next-v3-dev/
