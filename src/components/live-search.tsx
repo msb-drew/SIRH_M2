@@ -1,4 +1,6 @@
 'use client';
+import {T} from '@/components/i18n';
+
 import { useEffect, useState, useTransition } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 export function LiveSearch({label='Rechercher un collaborateur',placeholder='Nom, prénom ou matricule'}:{label?:string;placeholder?:string}) {
@@ -6,5 +8,5 @@ export function LiveSearch({label='Rechercher un collaborateur',placeholder='Nom
  const [value,setValue]=useState(query),[pending,startTransition]=useTransition();
  useEffect(()=>setValue(query),[query]);
  useEffect(()=>{if(value===query)return;const timer=setTimeout(()=>{const next=new URLSearchParams(params.toString());if(value.trim())next.set('q',value);else next.delete('q');next.delete('page');startTransition(()=>router.replace(path+'?'+next.toString(),{scroll:false}));},250);return()=>clearTimeout(timer);},[value,query,params,path,router]);
- return <label className="live-search">{label}<input name="q" type="search" value={value} onChange={e=>setValue(e.target.value)} placeholder={placeholder} autoComplete="off" aria-busy={pending}/><span className="sr-only" role="status">{pending?'Mise à jour de la liste':''}</span></label>;
+ return <label className="live-search">{label}<input name="q" type="search" value={value} onChange={e=>setValue(e.target.value)} placeholder={placeholder} autoComplete="off" aria-busy={pending}/><span className="sr-only" role="status">{pending?<T k={"Mise à jour de la liste"}/>:''}</span></label>;
 }

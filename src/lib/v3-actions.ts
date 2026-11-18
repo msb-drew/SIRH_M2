@@ -1,4 +1,4 @@
-import {retentionDeadline} from './recruitment-v3';
+import {retentionDeadline} from './recruitment-v3';import {actifEnabled} from './actif';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Employee} from './types';import {v3Enabled} from './v3';
 const value=(f:FormData,key:string)=>String(f.get(key)??'').trim();
@@ -15,7 +15,7 @@ export async function handleV3Action(client:SupabaseClient,employee:Employee,f:F
   if(!value(f,'title')||!value(f,'reason'))throw new Error('Poste et motif obligatoires');
   await insert('job_requests',{manager_id:employee.id,title:value(f,'title').slice(0,200),service:value(f,'service'),reason:value(f,'reason').slice(0,3000),budget:positive(f,'budget'),positions:positive(f,'positions')});break;
  case 'v3_job_decision':rh();await rpc('decide_job_request',{request_id:value(f,'id'),approved:value(f,'decision')==='approve',motif:value(f,'reason')});break;
- case 'v3_job_details':{rh();const r=await client.from('jobs').update({positions:positive(f,'positions'),channel:value(f,'channel'),budget:positive(f,'budget'),published:value(f,'published')||null,closes:value(f,'closes')||null}).eq('id',value(f,'id'));if(r.error)throw new Error(r.error.message);break;}
+ case 'v3_job_details':{rh();const r=await client.from('jobs').update({...actifEnabled()?{location:value(f,'location').slice(0,200)}:{},positions:positive(f,'positions'),channel:value(f,'channel'),budget:positive(f,'budget'),published:value(f,'published')||null,closes:value(f,'closes')||null}).eq('id',value(f,'id'));if(r.error)throw new Error(r.error.message);break;}
  case 'v3_interview_report':{const r=await client.from('interviews').update({report:value(f,'report').slice(0,10000)}).eq('id',value(f,'id'));if(r.error)throw new Error(r.error.message);break;}
  case 'v3_interview_edit':{const date=new Date(value(f,'date')+value(f,'offset'));if(!Number.isFinite(+date))throw new Error('Date invalide');const r=await client.from('interviews').update({date:date.toISOString(),duration:positive(f,'duration'),kind:value(f,'kind'),interviewer_id:positive(f,'interviewer_id')}).eq('id',value(f,'id'));if(r.error)throw new Error(r.error.message);break;}
  case 'v3_email_draft':await insert('message_history',{candidate_id:value(f,'candidate_id'),application_id:value(f,'application_id')||null,template:value(f,'template'),subject:value(f,'subject').slice(0,250),body:value(f,'body').slice(0,10000),status:'Brouillon'});break;

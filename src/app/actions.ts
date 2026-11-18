@@ -8,7 +8,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/supabase';
 import { identity } from '@/lib/auth';
-import { cookies } from 'next/headers';
+import { cookies } from 'next/headers';import {isLocale} from '@/lib/i18n';
 import { decodeCSV,inspectCSV } from '@/lib/import';
 const text=(f:FormData,k:string)=>String(f.get(k)??'').trim();
 const number=(f:FormData,k:string)=>{const v=Number(text(f,k));if(!Number.isFinite(v))throw new Error('Valeur numérique invalide : '+k);return v};
@@ -16,10 +16,11 @@ export async function login(f:FormData){
  const jar=await cookies();jar.set('sirh-remember',f.get('remember')==='yes'?'yes':'no',{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',...(f.get('remember')==='yes'?{maxAge:60*60*24*30}:{})});
  const client=await db();const {error}=await client.auth.signInWithPassword({email:text(f,'email').replace(/\s+/g,' ').toLowerCase()==='marie suzanne'?(v3Enabled()?'v3.1012@example.test':'marie.suzanne@example.test'):text(f,'email'),password:String(f.get('password')??'')});
  if(error)redirect('/connexion?lang='+(f.get('lang')==='en'?'en':'fr')+'&erreur='+encodeURIComponent(f.get('lang')==='en'?'Unable to sign in. Check your credentials and try again.':'Connexion impossible. Vérifiez vos identifiants et réessayez.'));
+ if(actifEnabled()){const {data:{user}}=await client.auth.getUser();if(user){const pref=await client.from('actif_user_preferences').select('locale').eq('user_id',user.id).maybeSingle();const chosen=jar.get('noria-locale')?.value;if(isLocale(chosen)){await client.rpc('actif_set_locale',{p_locale:chosen});}else if(isLocale(pref.data?.locale))jar.set('noria-locale',pref.data.locale,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',maxAge:31536000});}}
  if(v3Enabled()){const {data:roles,error:profilesError}=await client.rpc('available_profiles');if(profilesError)redirect('/connexion?erreur=Lecture%20des%20profils%20impossible');if(roles?.length>1)redirect('/choisir-profil');}
  redirect('/tableau-de-bord');
 }
-export async function logout(){const client=await db();await client.auth.signOut();const jar=await cookies();jar.delete('sirh-remember');jar.delete('sirh-recovery');redirect('/connexion')}
+export async function logout(){const client=await db();await client.auth.signOut({scope:'local'});const jar=await cookies();jar.delete('sirh-remember');jar.delete('sirh-recovery');redirect('/connexion')}
 export async function act(f:FormData){
  const {client,employee}=await identity();const type=text(f,'action');const back=safeActionReturn(text(f,'back'));let errorMessage='';
  if(isReadOnlyPreview())redirect(actionResultURL(back,'Prévisualisation en lecture seule : les données de la version initiale sont préservées.'));
@@ -51,7 +52,7 @@ export async function act(f:FormData){
  case 'onboarding':{const {error}=await client.from('onboarding').update({done:text(f,'done')==='true'}).eq('id',text(f,'id'));if(error)throw new Error(error.message);break;}
  case 'note':await rpc('note_application',{aid:text(f,'application_id'),note:text(f,'reason')});break;
  case 'medical':{rh();let next=text(f,'next_date');if(!next){const {data,error}=await client.from('settings').select('medical_months').eq('id',true).single();if(error)throw new Error(error.message);const date=new Date(text(f,'date')+'T12:00Z');date.setUTCMonth(date.getUTCMonth()+Number(data.medical_months));next=date.toISOString().slice(0,10);}await insert('medical_visits',{employee_id:number(f,'employee_id'),date:text(f,'date'),kind:text(f,'kind'),next_date:next});break;}
- case 'settings':{rh();const {error}=await client.from('settings').update({demo_date:text(f,'demo_date')||null,company:text(f,'company'),trial_employee:number(f,'trial_employee'),trial_tam:number(f,'trial_tam'),trial_cadre:number(f,'trial_cadre'),medical_months:number(f,'medical_months')}).eq('id',true);if(error)throw new Error(error.message);break;}
+ case 'settings':{rh();const {error}=await client.from('settings').update({...(actifEnabled()?{}:{demo_date:text(f,'demo_date')||null}),company:text(f,'company'),trial_employee:number(f,'trial_employee'),trial_tam:number(f,'trial_tam'),trial_cadre:number(f,'trial_cadre'),medical_months:number(f,'medical_months')}).eq('id',true);if(error)throw new Error(error.message);break;}
  case 'schedule':rh();await rpc('set_schedule',{eid:number(f,'employee_id'),plan:f.getAll('days').map(Number)});break;
  case 'import':{rh();const file=f.get('file');if(!(file instanceof File)||file.size>2*1024*1024)throw new Error('Fichier CSV attendu, maximum 2 Mo.');const {text:csv}=decodeCSV(new Uint8Array(await file.arrayBuffer()));const result=inspectCSV(csv);if(result.errors.length)throw new Error(result.errors.slice(0,5).join(' '));if(text(f,'confirmed')!=='yes')throw new Error('Confirmez l’aperçu avant l’import.');await rpc('import_employees',{payload:result.rows});break;}
  default:throw new Error('Opération inconnue.');

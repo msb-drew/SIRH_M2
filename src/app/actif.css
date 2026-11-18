@@ -39,3 +39,35 @@
 @media(max-width:450px){.actif .personal-actions{grid-template-columns:1fr}}
 @media(max-width:680px){.actif .role-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}.actif .role-overview>a:nth-child(2){border:0}.actif .refonte-shell .canvas{padding:18px 14px}.actif .profile-switch{font-size:11px;padding:8px}.actif .personal-greeting{padding:24px}.actif .noria-profile-page{padding:24px}.actif .noria-profile-page>h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.actif *{transition:none!important}.actif .personal-action:active{transform:none}}
+
+/* Language selector, direction and guided assistant. */
+.actif .noria-language{margin:0;flex:none}.actif .noria-language select{min-height:36px;width:108px;padding:6px 8px;font-size:12px;border:1px solid var(--noria-line);border-radius:10px;background:#fff;color:var(--noria-ink)}
+.actif[dir=rtl] .refonte-sidebar{left:auto;right:0;border-right:0;border-left:1px solid var(--noria-line);transform:translateX(100%)}
+.actif[dir=rtl] .refonte-frame[data-menu-open=true] .refonte-sidebar{transform:translateX(0)}
+.actif[dir=rtl] .refonte-frame[data-menu-open=true] .refonte-content{margin-left:0;margin-right:264px}
+.actif[dir=rtl] .refonte-content{transition:margin-right .2s ease}.actif[dir=rtl] .hr-facts div{text-align:start}
+.actif[dir=rtl] .refonte-account>div{right:auto;left:0}
+.actif :is(input[type=email],input[type=number],input[type=date],input[type=datetime-local]){direction:ltr;text-align:start}
+.noria-assistant{position:fixed;inset-inline-end:22px;bottom:20px;z-index:50}
+.noria-assistant-launch{display:flex;align-items:center;gap:9px;min-height:48px;padding:11px 17px;background:#6038b0;color:white;border:0;border-radius:24px;box-shadow:0 4px 18px #35205b30}
+.noria-assistant-panel{width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 104px);display:flex;flex-direction:column;border-radius:20px;border:1px solid #dfd6f1;box-shadow:0 8px 40px #35205b2b;background:white;overflow:hidden;color:#27204c}
+.noria-assistant-panel header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:#eee7fa;gap:12px}.noria-assistant-panel header button{border:0;background:transparent;min-height:36px;min-width:36px;display:grid;place-items:center;color:#372652}
+.noria-assistant-disclosure{font-size:11px;line-height:1.5;color:#625b74;padding:12px 18px;margin:0;border-bottom:1px solid #eee8f5}
+.noria-assistant-conversation{overflow:auto;overscroll-behavior:contain;padding:16px 18px;font-size:13px;line-height:1.65;min-height:100px;max-height:34dvh;overflow-wrap:anywhere}.noria-assistant-conversation p{margin:0 0 12px}.noria-assistant-question{background:#eee7fa;border-radius:12px;padding:10px 12px;margin-inline-start:24px!important}.noria-assistant-answer a{display:block;padding:4px 0;color:#6038b0;text-decoration:underline;text-underline-offset:3px}
+.noria-assistant-suggestions{padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #eee8f5}.noria-assistant-suggestions button{font-size:11px;border:1px solid #e4dcef;background:#faf8ff;color:#4f367d;border-radius:14px;min-height:34px;padding:5px 10px}
+.noria-assistant-panel form{padding:12px;display:flex;gap:8px;border-top:1px solid #eee8f5}.noria-assistant-panel form input{flex:1;min-width:0;min-height:42px;border:1px solid #d8cee8;border-radius:10px;padding:9px;font-size:13px}.noria-assistant-panel form button{border:0;background:#6038b0;color:white;border-radius:10px;min-width:42px;display:grid;place-items:center}.noria-assistant button:disabled{opacity:.55;cursor:wait}
+.noria-assistant :focus-visible{outline:3px solid #8964ca;outline-offset:3px}
+@media(max-width:1300px){.actif .refonte-global-search{max-width:260px}.actif .refonte-topbar{gap:12px}.actif .refonte-scope{display:none}}
+@media(max-width:1100px){.actif[dir=rtl] .refonte-frame[data-menu-open=true] .refonte-content{margin-right:0}}
+@media(max-width:680px){.actif .noria-language select{width:88px}.actif .profile-switch{display:none}.noria-assistant{bottom:12px;inset-inline-end:12px}.noria-assistant-launch span{display:none}.noria-assistant-launch{padding:12px}.noria-assistant-panel{max-height:calc(100dvh - 84px)}}
+@media(prefers-reduced-motion:reduce){.actif[dir=rtl] .refonte-content{transition:none}}
+
+.actif .personal-greeting{position:relative;isolation:isolate;overflow:hidden}.noria-home-art{width:240px;height:auto;position:absolute;inset-inline-end:130px;bottom:-8px;z-index:-1;pointer-events:none}.actif .personal-greeting>div{max-width:calc(100% - 370px)}.actif .personal-greeting>a{position:relative;z-index:1;background:#fbf8ff}.actif .personal-greeting h1{line-height:1.18;text-wrap:balance}.actif .personal-greeting span{display:block;line-height:1.5}.actif[dir=rtl] .lucide-arrow-right,.actif[dir=rtl] .lucide-chevron-right{transform:rotate(180deg)}
+@media(max-width:800px){.noria-home-art{width:185px;inset-inline-end:110px;opacity:.7}.actif .personal-greeting>div{max-width:calc(100% - 290px)}}
+@media(max-width:620px){.noria-home-art{display:none}.actif .personal-greeting>div{max-width:100%}.actif .personal-greeting{align-items:flex-start;gap:16px;flex-direction:column}}
+@media(max-width:480px){.actif .refonte-topbar{padding-inline:10px;gap:8px}.actif .refonte-topbar .brand{font-size:14px;gap:0;min-width:0}.actif .refonte-topbar .brand svg{display:none}.actif .noria-language select{width:76px;padding-inline:5px}.actif .refonte-menu-toggle,.actif .refonte-account summary{padding:6px}.actif .refonte-bell{padding:5px}}
+/* Explicit contrast over the inherited button palette. */
+.actif .noria-assistant-launch,.actif .noria-assistant-panel form button{color:#fff;background:#6038b0}
+.actif .noria-assistant-launch span,.actif .noria-assistant-launch svg,.actif .noria-assistant-panel form button svg{color:inherit}
+.actif .noria-assistant-panel header button{color:#372652}
+.actif .noria-assistant-suggestions button{color:#4f367d}

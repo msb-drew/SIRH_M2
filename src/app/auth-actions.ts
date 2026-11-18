@@ -22,5 +22,5 @@ export async function changePassword(f:FormData) {
  const password=String(f.get('password')??'');
  if(password.length<12||password.length>128||password!==f.get('confirmation'))redirect('/nouveau-mot-de-passe?erreur='+encodeURIComponent('Les deux mots de passe doivent être identiques et contenir entre 12 et 128 caractères.'));
  const {error}=await client.auth.updateUser({password});if(error)redirect('/nouveau-mot-de-passe?erreur='+encodeURIComponent('Le mot de passe n’a pas pu être modifié. Réessayez avec un nouveau lien.'));
- jar.delete('sirh-recovery');await client.auth.signOut();redirect('/connexion?succes=1');
+ jar.delete('sirh-recovery');await client.auth.signOut({scope:'local'});redirect('/connexion?succes=1');
 }

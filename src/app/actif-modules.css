@@ -43,3 +43,7 @@
 .actif .actif-timeline li span{font-size:.85rem;color:var(--muted,#625c7b);margin-top:4px}
 @media(max-width:1100px){.actif .actif-jobs-layout{grid-template-columns:210px minmax(0,1fr)}.actif .actif-job{align-items:flex-start;flex-direction:column}.actif .actif-job-actions{display:flex;flex-wrap:wrap;min-width:0}}
 @media(max-width:700px){.actif .actif-jobs-layout{grid-template-columns:1fr}.actif .actif-jobs-filters{position:static}}
+
+.actif .actif-home-alerts{margin-top:20px}.actif .actif-home-alert-links{display:flex;flex-wrap:wrap;gap:12px}.actif .actif-home-alert-links a{display:flex;align-items:center;gap:14px;padding:14px;background:#f4effc;border-radius:14px;flex:1 1 220px;font-size:13px}.actif .actif-home-alert-links strong{font-size:24px}
+
+.actif .noria-news-highlights{margin-top:20px}.actif .noria-news-highlights .personal-row{align-items:center}.actif .noria-news-highlights strong{font-size:14px}
