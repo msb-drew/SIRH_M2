@@ -1,4 +1,5 @@
 'use server';
+import {actifEnabled} from '@/lib/actif';
 import {handleV3Action} from '@/lib/v3-actions';
 import {safeActionReturn,actionResultURL} from '@/lib/action-return';
 import {v3Enabled} from '@/lib/v3';
@@ -26,6 +27,7 @@ export async function act(f:FormData){
  const insert=async(table:string,values:Record<string,unknown>)=>{const {error}=await client.from(table).insert(values);if(error)throw new Error(error.message)};
  const rh=()=>{if(employee.role!=='RH_ADMIN')throw new Error('Cette opération est réservée aux RH.')};
  try{
+ if(actifEnabled()&&['period','variable','period_validate','v3_prepare_payroll'].includes(type))throw new Error('Le module EVP a été retiré de cette version. Les données existantes sont conservées.');
  if(type.startsWith('v3_'))await handleV3Action(client,employee,f);else switch(type){
  case 'absence':await rpc('request_absence',{eid:number(f,'employee_id'),k:text(f,'kind'),s:text(f,'start_date'),e:text(f,'end_date'),sh:text(f,'start_half'),eh:text(f,'end_half'),c:text(f,'comment')});break;
  case 'absence_decision':await rpc('decide_absence',{aid:text(f,'id'),approve:text(f,'decision')==='approve',motif:text(f,'reason')});break;

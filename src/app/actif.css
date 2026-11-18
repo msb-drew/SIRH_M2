@@ -1,0 +1,41 @@
+/* ACTIF / Noria RH. Palette and soft surfaces requested explicitly by the user.
+   Keep the existing 264px sidebar and a 16px two-column grid: 2*((W-16)/2)+16=W. */
+.actif{--noria-ink:#27204c;--noria-muted:#605b77;--noria-accent:#6940c6;--noria-ground:#f4f2fc;--noria-line:#e8e2f6}
+.actif body,.actif .refonte-frame,.actif .refonte-shell{background:var(--noria-ground);color:var(--noria-ink)}
+.actif .refonte-shell :is(h1,h2,h3),.actif .personal-row{color:var(--noria-ink)}
+.actif .refonte-topbar{background:#fbfaff;border-color:var(--noria-line)}
+.actif .refonte-sidebar{background:#fcfbff;border-color:var(--noria-line)}
+.actif .refonte-shell .panel{border:0;border-radius:20px;box-shadow:0 2px 7px #3923730d;background:#fff}
+.actif .refonte-shell .canvas{padding:24px 28px 40px}
+.actif .personal-greeting{background:#e8dcfb;border-radius:24px;min-height:156px;padding:24px 28px;margin-bottom:16px}
+.actif .personal-greeting h1{color:#2c185b;font-size:30px}
+.actif .personal-greeting span{color:#544575}.actif .personal-greeting>a{border-radius:14px}
+.actif .personal-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.actif .role-home .personal-greeting{min-height:132px}
+.actif .personal-action{background:#fff;border-radius:18px;box-shadow:0 2px 6px #3923730b;min-height:90px}
+.actif .personal-action>svg{color:var(--noria-accent)}
+.actif .personal-action.lavender{background:#f0eaff}.actif .personal-action.blue{background:#ecedff}.actif .personal-action.green{background:#e4f3ef}.actif .personal-action.peach{background:#f9eee8}
+.actif .personal-grid{gap:16px}.actif .personal-grid .panel{padding:22px}.actif .personal-grid .panel-heading{margin-bottom:12px}
+.actif .personal-grid .panel-heading h2>svg{color:var(--noria-accent)}
+.actif .personal-balance{background:#faf7ff!important}.actif .personal-help{background:#eae4f9;border-radius:18px}
+.actif .personal-row{border-color:#eee9f8}.actif .personal-greeting p,.actif .personal-action small{color:var(--noria-muted)}
+.actif .role-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:20px;background:#fff;margin-bottom:20px;padding:18px 8px}
+.actif .role-overview>a{padding:0 18px;display:grid;gap:7px;border-inline-end:1px solid var(--noria-line)}
+.actif .role-overview>a:last-child{border:0}.actif .role-overview span{font-size:13px;color:var(--noria-muted)}
+.actif .role-overview strong{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}.actif .role-overview small{font-size:12px;color:var(--noria-muted)}
+.actif .role-quick-title{font-size:17px;margin:0 0 12px}
+.actif .profile-switch{font-size:12px;color:#543293;white-space:nowrap;padding:9px 12px;border-radius:12px;background:#f0eafa}
+.actif .refonte-shell :focus-visible{outline-color:#6940c6}.actif .refonte-group[aria-current=page],.actif .refonte-subnav [aria-current=page]{background:#eee7fa;color:#482489}
+.actif .refonte-shell button:not(.refonte-group):not(.refonte-menu-toggle):not(.password-toggle){transition:background-color 120ms,transform 120ms}
+.actif .personal-action:hover,.actif .role-overview>a:hover{outline:2px solid #c9b6eb;outline-offset:2px}
+.actif .personal-action:active{transform:translateY(1px)}
+.actif .noria-profile-page{max-width:1080px;margin:64px auto;padding:32px;text-align:start}
+.actif .noria-profile-page>.brand{display:flex;align-items:center;gap:12px;color:#432584;font-size:24px;font-weight:700;margin-bottom:40px}
+.actif .noria-profile-page>.brand svg{width:40px;height:40px}.actif .noria-profile-page>h1{font-size:30px;max-width:700px;line-height:1.25;margin-bottom:14px}
+.actif .noria-profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:32px}
+.actif .noria-profile-grid form{min-width:0}.actif .noria-profile-grid button{height:100%;min-height:240px;width:100%;display:flex;align-items:start;flex-direction:column;gap:18px;border:1px solid #d9cdef;padding:28px;border-radius:22px;background:#fff;color:#2c2148;text-align:start;box-shadow:0 3px 10px #3923730a}
+.actif .noria-profile-grid button>svg{color:#6940c6}.actif .noria-profile-grid strong{font-size:21px}.actif .noria-profile-grid span{font-size:14px;line-height:1.7;color:#605b77}.actif .noria-profile-grid small{margin-top:auto;color:#5b339e;display:flex;align-items:center;gap:12px}
+@media(max-width:1100px){.actif .personal-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.actif .refonte-shell .canvas{padding:24px}.actif .profile-switch{margin-inline-start:auto}.actif .refonte-account summary span{display:none}.actif .noria-profile-grid{grid-template-columns:1fr}.actif .noria-profile-page{margin:24px auto}}
+@media(max-width:450px){.actif .personal-actions{grid-template-columns:1fr}}
+@media(max-width:680px){.actif .role-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}.actif .role-overview>a:nth-child(2){border:0}.actif .refonte-shell .canvas{padding:18px 14px}.actif .profile-switch{font-size:11px;padding:8px}.actif .personal-greeting{padding:24px}.actif .noria-profile-page{padding:24px}.actif .noria-profile-page>h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.actif *{transition:none!important}.actif .personal-action:active{transform:none}}

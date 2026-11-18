@@ -15,3 +15,5 @@ COMPTES_TEST_SIRH.csv
 .next-finalisation/
 .next-finalisation-dev/
 .next-finalisation-release/
+.next-actif/
+.next-actif-dev/
