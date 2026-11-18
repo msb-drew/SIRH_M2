@@ -12,3 +12,6 @@ supabase/.temp/
 COMPTES_TEST_SIRH.csv
 .next-v3/
 .next-v3-dev/
+.next-finalisation/
+.next-finalisation-dev/
+.next-finalisation-release/

@@ -1,0 +1,1 @@
+export function viewSearch(params:Record<string,string>,overrides:Record<string,string>={}){const q=new URLSearchParams({...params,...overrides});for(const key of ['dedicated','path','individuel','vue','erreur','succes'])q.delete(key);return q}

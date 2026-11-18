@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-18",
+  "branch": "ameliorations-sirh",
+  "testProject": "edlhjlnxtmagrsogoppa",
+  "productionWrites": false,
+  "unitTests": {
+    "passed": 36,
+    "failed": 0
+  },
+  "optimizedBuild": "PASS",
+  "reports": [
+    {
+      "report": "route-results",
+      "at": "2026-11-18T10:30:47.533Z",
+      "passed": 147,
+      "failed": 0
+    },
+    {
+      "report": "hr-workflow-results",
+      "at": "2026-11-18T10:21:47.642Z",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "report": "backend-results",
+      "at": "2026-11-18T10:11:35.684Z",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "report": "hr-file-results",
+      "at": "2026-11-18T10:23:05.341Z",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "report": "export-results",
+      "at": "2026-11-18T10:12:41.935Z",
+      "passed": 31,
+      "failed": 0
+    },
+    {
+      "report": "import-results",
+      "at": "2026-11-18T11:09:44.466Z",
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "limits": [
+    "Les contrôles HTTP ne remplacent pas une validation humaine.",
+    "Les refus Next.js diffusés sont vérifiés par leur signal serveur, pas uniquement par le statut HTTP.",
+    "Les rapports détaillés et identifiants de recette restent en local privé."
+  ]
+}

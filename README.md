@@ -2,11 +2,17 @@
 
 Application RH pédagogique pour 100 collaborateurs fictifs : GTA, éléments variables de paie, Formation, Recrutement et Administration du personnel.
 
-## Version améliorée en cours de validation
+## Finalisation du 18 novembre 2026
+
+La branche `ameliorations-sirh` reprend les ajouts V3 et ajoute les pages séparées, le menu coulissant, l’accueil personnel, les demandes RH privées et la saisie EVP par collaborateur. La base de démonstration est séparée de la production. [Parcours de test](docs/finalisation/guide-test.md), [recette réellement exécutée et limites](docs/finalisation/recette.md), [résultats techniques](docs/finalisation/resultats-techniques.json), [journal de prompts](docs/finalisation/journal-prompts.md).
+
+Les migrations des demandes RH ont été approuvées et appliquées au seul projet de démonstration. Ne pas les réappliquer à la production. Le nouvel environnement Vercel est limité à **Preview / ameliorations-sirh** ; l’application initiale n’est pas remplacée. L’interface reste à examiner par l’équipe.
+
+## Historique : refonte V2 du 16 novembre
 
 La branche `ameliorations-sirh` contient la refonte du 16 novembre 2026. Elle n’est pas publiée en production et ne remplace pas la version initiale. [Guide de test](docs/modifications/tester-la-version.md), [cadrage et limites](docs/modifications/cadrage.md), [résultats de recette](docs/modifications/recette.md), [procédure sécurisée des comptes](docs/acces-collaborateurs.md).
 
-La reprise graphique guidée par les huit images de `Modification.docx` est décrite dans le [rapport visuel](docs/modifications/refonte-visuelle.md). Télécharger puis ouvrir [le comparatif autonome des cinq pages](Comparatif_design_SIRH.html) pour consulter les captures avant/après. Les déploiements Git automatiques sont désactivés pour cette branche dans `vercel.json` ; aucune publication Vercel n’est autorisée avant validation.
+La reprise graphique guidée par les huit images de `Modification.docx` est décrite dans le [rapport visuel](docs/modifications/refonte-visuelle.md). Télécharger puis ouvrir [le comparatif autonome des cinq pages](Comparatif_design_SIRH.html) pour consulter les captures avant/après. Les déploiements Git automatiques sont désactivés pour cette branche dans `vercel.json` ; les publications manuelles ultérieurement autorisées sont limitées à Preview ; aucun déploiement de production sans accord.
 
 Pour tester sans modifier la base initiale : après le build, lancer `node scripts/start-preview.mjs`, puis ouvrir http://127.0.0.1:3001/connexion. Les écritures sont bloquées côté serveur en prévisualisation. Les comptes et mots de passe existants sont conservés. Le tag `version-initiale-avant-modifications` pointe vers `ac13cd42f39f270431b6df76fae12988e1e80a04`. Aucun merge ou déploiement de production sans accord.
 
