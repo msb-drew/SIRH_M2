@@ -1,5 +1,7 @@
 # Tester la finalisation
 
+Lien de la nouvelle version : https://sirh-m2-f1jwltd50-msb-drew-team.vercel.app/connexion — accessible sans compte Vercel, connexion SIRH obligatoire. Déploiement Preview vérifié le 18 novembre 2026 ; compte rendu dans `livraison.md`.
+
 1. Ouvrir l’URL **Preview** communiquée lors de la livraison. La production initiale reste à son adresse habituelle.
 2. Utiliser un compte SIRH de démonstration déjà remis. Ne pas utiliser son compte personnel Vercel pour se connecter au SIRH. Les identifiants et mots de passe individuels restent dans le fichier local privé prévu à cet effet.
 3. Si plusieurs profils sont attribués au compte, choisir l’espace RH, manager ou personnel proposé.

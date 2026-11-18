@@ -4,6 +4,8 @@ Application RH pédagogique pour 100 collaborateurs fictifs : GTA, éléments va
 
 ## Finalisation du 18 novembre 2026
 
+**Preview prête pour les tests : https://sirh-m2-f1jwltd50-msb-drew-team.vercel.app/connexion**. Connexion SIRH obligatoire ; aucun compte Vercel nécessaire. Cette démonstration contient 1 000 collaborateurs fictifs. [Livraison, version exacte et vérifications](docs/finalisation/livraison.md).
+
 La branche `ameliorations-sirh` reprend les ajouts V3 et ajoute les pages séparées, le menu coulissant, l’accueil personnel, les demandes RH privées et la saisie EVP par collaborateur. La base de démonstration est séparée de la production. [Parcours de test](docs/finalisation/guide-test.md), [recette réellement exécutée et limites](docs/finalisation/recette.md), [résultats techniques](docs/finalisation/resultats-techniques.json), [journal de prompts](docs/finalisation/journal-prompts.md).
 
 Les migrations des demandes RH ont été approuvées et appliquées au seul projet de démonstration. Ne pas les réappliquer à la production. Le nouvel environnement Vercel est limité à **Preview / ameliorations-sirh** ; l’application initiale n’est pas remplacée. L’interface reste à examiner par l’équipe.

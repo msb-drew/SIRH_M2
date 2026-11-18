@@ -1,5 +1,7 @@
 # Journal de prompts — finalisation du 18 novembre 2026
 
+Livraison : déploiement Preview `e182f2b` sur le projet Vercel existant. L’utilisatrice a approuvé l’exception limitée au domaine `sirh-m2-f1jwltd50-msb-drew-team.vercel.app`. Exception appliquée, partage V2 conservé, accès HTTP anonyme 200 et trois connexions SIRH vérifiés ; production inchangée. Le détail figure dans `livraison.md`.
+
 ## Demande
 
 Finaliser le périmètre GTA, Formation, Recrutement, Administration et EVP sans recréer le SIRH, conserver tous les ajouts V3, simplifier la navigation avec de vraies pages, créer un menu vertical coulissant et un accueil chaleureux dans la palette de la capture fournie. Ajouter quatre catégories de demandes RH, documents privés, traitement et notifications persistantes. Travailler uniquement sur `ameliorations-sirh` et préserver la production.
