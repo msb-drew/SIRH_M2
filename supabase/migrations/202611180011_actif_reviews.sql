@@ -48,7 +48,7 @@ begin
  end loop;
  update actif_objectives set active=false,updated_at=now() where review_id=r.id and not(id=any(seen)) and active;
  if p_submit then
-  if n not between 3 and 5 or total<>100 or p_overall is null or p_overall not between 1 and 5 or length(trim(p_summary))=0 then raise exception 'Pour soumettre : bilan, évaluation globale et 3 à 5 objectifs dont les poids totalisent 100 %';end if;
+  if n not between 3 and 5 or total<>100 or p_overall is null or p_overall not between 1 and 5 or length(trim(p_summary))=0 then raise exception 'Pour soumettre : bilan, évaluation globale et 3 à 5 objectifs dont les poids totalisent 100 %%';end if;
   select coalesce(e.details->>'competences_cles','') into raw_skills from employees e where e.id=r.employee_id;
   if exists(select 1 from unnest(regexp_split_to_array(raw_skills,'[;,|]')) s where length(trim(s))>0 and not exists(select 1 from jsonb_array_elements(p_competencies) c where lower(trim(c->>'name'))=lower(trim(s)))) then raise exception 'Évaluez toutes les compétences du dossier collaborateur';end if;
  end if;

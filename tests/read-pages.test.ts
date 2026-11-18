@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readPages} from '../src/lib/read-pages';
+test('Charge aussi la ligne qui suit une page Supabase complète',async()=>{const rows=[{id:1},{id:2},{id:3}],calls:number[][]=[];const actual=await readPages(async(from,to)=>{calls.push([from,to]);return {data:rows.slice(from,to+1),error:null}},2);assert.deepEqual(actual,rows);assert.deepEqual(calls,[[0,1],[2,3]]);});
+test('Une erreur de page ne devient jamais un résultat tronqué',async()=>{await assert.rejects(readPages(async()=>({data:null,error:{message:'Lecture refusée'}})),/Lecture refusée/);});

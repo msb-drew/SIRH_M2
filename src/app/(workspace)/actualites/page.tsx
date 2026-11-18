@@ -1,0 +1,3 @@
+import {notFound} from 'next/navigation';import {identity} from '@/lib/auth';import {requireActif,loadActif} from '@/lib/actif-data';import {ActifHeading,ActifNotice} from '@/components/actif-common';import {NewsList,NewsEditor} from '@/components/news';
+export const metadata={title:'Actualités RH'};
+export default async function Page({searchParams}:{searchParams:Promise<Record<string,string>>}){requireActif();const [{employee},a,p]=await Promise.all([identity(),loadActif('news'),searchParams]);const rh=employee.role==='RH_ADMIN';if(p.modifier&&!rh)notFound();return <><ActifHeading title="Actualités RH"/><ActifNotice p={p}/>{p.modifier==='nouveau'?<NewsEditor/>:<NewsList items={a.actif_news} rh={rh} p={p}/>}</>;}

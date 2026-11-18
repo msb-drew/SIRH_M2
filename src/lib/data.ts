@@ -1,3 +1,5 @@
+import {actifEnabled} from './actif';
+import {readPages} from './read-pages';
 import {v3Enabled,v3Tables} from './v3';
 import { identity } from './auth';
 import type { Row,Employee } from './types';
@@ -5,18 +7,18 @@ import {dataTables,tablesFor} from './data-scope';
 export async function loadData(section?:string,employeeId?:number,tab?:string){
  const {client,employee,user}=await identity();
  const tables=tablesFor(section,tab);
- const extraResults=v3Enabled()?Promise.all(v3Tables.filter(t=>!section||section==='tableau-de-bord'||(section==='recrutement'?['job_requests','candidate_retention','message_history','referrals'].includes(t):section==='gta'?['planning_events','meal_allocations','absence_corrections','payroll_items','payroll_transmissions','notifications'].includes(t):false)).map(async table=>{let query=client.from(table).select('*');if(employeeId!==undefined&&['planning_events','meal_allocations','absence_corrections','payroll_items'].includes(table))query=query.eq('employee_id',employeeId);const {data,error}=await query;if(error)throw new Error(error.message);return [table,data??[]] as const;})):Promise.resolve([]);
+ const extraResults=v3Enabled()?Promise.all(v3Tables.filter(t=>!section||section==='tableau-de-bord'||(section==='recrutement'?['job_requests','candidate_retention','message_history','referrals'].includes(t):section==='gta'?['planning_events','meal_allocations','absence_corrections','payroll_items','payroll_transmissions','notifications'].includes(t):false)).map(async table=>{const data=await readPages((from,to)=>{let query=client.from(table).select('*').order('id');if(employeeId!==undefined&&['planning_events','meal_allocations','absence_corrections','payroll_items'].includes(table))query=query.eq('employee_id',employeeId);return query.range(from,to)});return [table,data] as const;})):Promise.resolve([]);
  const placesPromise=v3Enabled()&&(section==='formation'||section==='dossier')?client.rpc('session_places'):Promise.resolve({data:[],error:null});
- const labelsPromise=client.rpc("manager_labels");
- const results=await Promise.all(tables.map(async table=>{let query=table==='employees'&&v3Enabled()?client.rpc('employee_snapshot'):client.from(table).select('*');if(employeeId!==undefined){if(table==='employees')query=query.eq('id',employeeId);else if(['absences','balance_movements','enrollments','employee_qualifications','documents','medical_visits'].includes(table))query=query.eq('employee_id',employeeId);}const {data,error}=await query;if(error)throw new Error(`Lecture ${table} : ${error.message}`);return [table,data??[]] as const}));
- const labelsResult=await labelsPromise;if(labelsResult.error)throw new Error(labelsResult.error.message);const managerNames=new Map<number,string>((labelsResult.data??[]).map((x:{employee_id:number;manager_name:string})=>[x.employee_id,x.manager_name]));
+ const labelsPromise=readPages((from,to)=>client.rpc("manager_labels").order("employee_id").range(from,to));
+ const results=await Promise.all(tables.map(async table=>{const data=await readPages((from,to)=>{let query=table==='employees'&&v3Enabled()?client.rpc('employee_snapshot'):client.from(table).select('*');if(employeeId!==undefined){if(table==='employees')query=query.eq('id',employeeId);else if(['absences','balance_movements','enrollments','employee_qualifications','documents','medical_visits'].includes(table))query=query.eq('employee_id',employeeId);}return query.order('id').range(from,to)});return [table,data] as const}));
+ const labelsResult=await labelsPromise;const managerNames=new Map<number,string>(labelsResult.map(x=>[x.employee_id,x.manager_name]));
  const data=Object.fromEntries(dataTables.map(table=>[table,results.find(([name])=>name===table)?.[1]??[]])) as Record<typeof dataTables[number],Row[]>;
  const employees=data.employees as Employee[];const by=new Map(employees.map(e=>[e.id,e]));
  if(employee.role==='RH_ADMIN'&&!employees.length)throw new Error('La population RH n’a pas pu être chargée. Réessayez ou vérifiez les accès ; aucun collaborateur supplémentaire ne doit être créé.');
  const balance=(id:number,kind:string)=>Number(by.get(id)?.[kind==='CP'?'cp_initial':'rtt_initial']??0)+data.balance_movements.filter(m=>m.employee_id===id&&m.kind===kind).reduce((s,m)=>s+Number(m.amount),0);
- const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'});const current=data.settings[0]?.demo_date||today;
+ const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'});const demoClock=!actifEnabled()&&!!data.settings[0]?.demo_date;const current=demoClock?data.settings[0].demo_date:today;
  const extras=await extraResults;const places=await placesPromise;if(places.error)throw new Error(places.error.message);const sessionPlaces=new Map<string,number>((places.data??[]).map((s:{session_id:string;available:number})=>[s.session_id,Number(s.available)]));
  const v3Data=Object.fromEntries(v3Tables.map(t=>[t,extras.find(([n])=>n===t)?.[1]??[]])) as Record<typeof v3Tables[number],Row[]>;
- return {...data,...v3Data,v3:v3Enabled(),sessionPlaces,managerNames,employees,employee,user,by,balance,today,current,rh:employee.role==='RH_ADMIN',manager:employee.role==='MANAGER'};
+ return {...data,...v3Data,v3:v3Enabled(),sessionPlaces,managerNames,employees,employee,user,by,balance,today,current,demoClock,rh:employee.role==='RH_ADMIN',manager:employee.role==='MANAGER'};
 }
 export type Data=Awaited<ReturnType<typeof loadData>>;

@@ -1,7 +1,16 @@
-import {notFound} from 'next/navigation';
+import {notFound,redirect} from 'next/navigation';
 import Link from 'next/link';
 import {loadData} from '@/lib/data';
 import {TrainingV3} from '@/components/training-v3';
+import {actifEnabled} from '@/lib/actif';import {loadActif} from '@/lib/actif-data';import {ActifNotice} from '@/components/actif-common';
+import {personalTrainingViews,TrainingNavigation,ActifTraining,TrainingBudget} from '@/components/actif-training';
 const views:Record<string,string>={'mes-formations':'Mes formations',catalogue:'Catalogue de formations',sessions:'Sessions de formation',inscriptions:'Inscriptions en formation',habilitations:'Habilitations',bilan:'Bilan formation',gestion:'Gestion du catalogue'};
-export async function generateMetadata({params}:{params:Promise<{view:string}>}){return {title:views[(await params).view]||'Formation'}}
-export default async function Page({params,searchParams}:{params:Promise<{view:string}>;searchParams:Promise<Record<string,string>>}){const [{view},p]=await Promise.all([params,searchParams]);if(!views[view])notFound();let d=await loadData('formation');if(view==='gestion'&&!d.rh||view==='bilan'&&!d.rh&&!d.manager)notFound();if(view==='mes-formations')d={...d,employees:[d.employee],enrollments:d.enrollments.filter(e=>e.employee_id===d.employee.id)};return <><header className="hr-heading"><Link href="/tableau-de-bord">← Accueil</Link><h1>{views[view]}</h1></header>{p.erreur&&<p className="notice error" role="alert">{p.erreur}</p>}{p.succes&&<p className="notice" role="status">L’opération a été enregistrée.</p>}<TrainingV3 d={d} p={{...p,...(view==='bilan'?{annee:p.annee||d.current.slice(0,4)}:{}),vue:view,dedicated:'1'}}/></>}
+export async function generateMetadata({params}:{params:Promise<{view:string}>}){const {view}=await params;return {title:views[view]||personalTrainingViews[view]||'Formation'}}
+export default async function Page({params,searchParams}:{params:Promise<{view:string}>;searchParams:Promise<Record<string,string>>}){
+ const [{view},p]=await Promise.all([params,searchParams]);
+ if(actifEnabled()&&view==='mes-formations')redirect('/formation/a-venir');
+ if(actifEnabled()&&personalTrainingViews[view]){const [d,a]=await Promise.all([loadData('formation'),loadActif('training')]);return <><header className="hr-heading"><Link href="/tableau-de-bord">← Accueil</Link><h1>{personalTrainingViews[view]}</h1></header><TrainingNavigation view={view}/><ActifNotice p={p}/><ActifTraining d={d} a={a} view={view}/></>;}
+ if(!views[view])notFound();let d=await loadData('formation');if(view==='gestion'&&!d.rh||view==='bilan'&&!d.rh&&!d.manager)notFound();if(view==='mes-formations')d={...d,employees:[d.employee],enrollments:d.enrollments.filter(e=>e.employee_id===d.employee.id)};
+ const budget=actifEnabled()&&view==='bilan'?await loadActif('training'):null;
+ return <><header className="hr-heading"><Link href="/tableau-de-bord">← Accueil</Link><h1>{views[view]}</h1></header><ActifNotice p={p}/>{budget&&<TrainingBudget d={d} a={budget} year={p.annee||d.current.slice(0,4)}/>}<TrainingV3 d={d} p={{...p,...(view==='bilan'?{annee:p.annee||d.current.slice(0,4)}:{}),vue:view,dedicated:'1'}}/></>;
+}

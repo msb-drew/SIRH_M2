@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {absenceStatistics} from '../src/lib/people-view';
+test('Les rapports annuels comptent aussi les absences après le centième jour de la période',()=>{const people=[{id:1,schedule:[1,2,3,4,5]}],absences=[{employee_id:1,status:'Validée',start_date:'2026-12-01',end_date:'2026-12-01',start_half:'AM',end_half:'PM',schedule_plan:[1,2,3,4,5]}];const r=absenceStatistics(people as never,absences,'2026-01-01','2026-12-31');assert.equal(r.days,1);assert.equal(r.people,1);assert.ok(r.denominator>200);});

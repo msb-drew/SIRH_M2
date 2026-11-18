@@ -1,0 +1,3 @@
+import {notFound} from 'next/navigation';import {requireActif} from '@/lib/actif-data';import {loadData} from '@/lib/data';import {ActifHeading,ActifNotice} from '@/components/actif-common';import {EmployeeCreate} from '@/components/employee-create';
+export const metadata={title:'Ajouter un collaborateur'};
+export default async function Page({searchParams}:{searchParams:Promise<Record<string,string>>}){requireActif();const [d,p]=await Promise.all([loadData('collaborateurs'),searchParams]);if(!d.rh)notFound();return <><ActifHeading title="Ajouter un collaborateur" back="/collaborateurs"/><ActifNotice p={p}/><EmployeeCreate d={d}/></>;}

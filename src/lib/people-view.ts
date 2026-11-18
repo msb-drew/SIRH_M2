@@ -12,7 +12,7 @@ export function calendarWindow(date:string, mode:string) {
  }
  return weekBounds(safe);
 }
-export function dateList(start:string,end:string) {const dates:string[]=[];for(let d=start;d<=end&&dates.length<100;d=shiftDay(d,1))dates.push(d);return dates;}
+export function dateList(start:string,end:string,maxDays=100) {const dates:string[]=[];for(let d=start;d<=end&&dates.length<maxDays;d=shiftDay(d,1))dates.push(d);return dates;}
 export function isWorking(date:string,schedule:number[]=[1,2,3,4,5]) {return schedule.includes(new Date(date+'T12:00Z').getUTCDay()||7)&&!holidays(Number(date.slice(0,4))).has(date);}
 export function absenceOnDay(a:Row,date:string) {return a.status==='Validée'&&a.start_date<=date&&a.end_date>=date&&isWorking(date,a.schedule_plan);}
 export function absenceStatistics(employees:Employee[],absences:Row[],start:string,end:string) {
@@ -20,12 +20,12 @@ export function absenceStatistics(employees:Employee[],absences:Row[],start:stri
  const denominator=employees.reduce((sum,e)=>sum+workingDays(start,end,'AM','PM',e.schedule),0);
  // Count unique half-days, even if historical rows overlap.
  const slots=new Set<string>();
- for(const a of approved)for(const date of dateList(start,end)){
+ for(const a of approved)for(const date of dateList(start,end,731)){
   const n=absenceDaysInRange(a as Parameters<typeof absenceDaysInRange>[0],date,date);
   if(n){const startPM=date===a.start_date&&a.start_half==='PM',endAM=date===a.end_date&&a.end_half==='AM';if(!startPM)slots.add(a.employee_id+':'+date+':AM');if(!endAM)slots.add(a.employee_id+':'+date+':PM');}
  }
  const days=slots.size/2;
- return {people:new Set(approved.filter(a=>dateList(start,end).some(date=>absenceDaysInRange(a as Parameters<typeof absenceDaysInRange>[0],date,date)>0)).map(a=>a.employee_id)).size,days,denominator,rate:denominator?100*days/denominator:0};
+ return {people:new Set(approved.filter(a=>dateList(start,end,731).some(date=>absenceDaysInRange(a as Parameters<typeof absenceDaysInRange>[0],date,date)>0)).map(a=>a.employee_id)).size,days,denominator,rate:denominator?100*days/denominator:0};
 }
 export function qualificationRows(d:{qualifications:Row[];employee_qualifications:Row[];employees:Employee[];current:string}) {
  return d.qualifications.flatMap(q=>d.employees.filter(e=>(!q.service||q.service===e.service)&&(!q.poste||q.poste===e.poste)).map(e=>{
