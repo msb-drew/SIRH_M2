@@ -42,6 +42,7 @@
   "exclude": [
     "node_modules",
     "private",
-    "test-results"
+    "test-results",
+    "supabase/functions"
   ]
 }
