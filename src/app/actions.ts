@@ -1,4 +1,7 @@
 'use server';
+import {handleV3Action} from '@/lib/v3-actions';
+import {safeActionReturn,actionResultURL} from '@/lib/action-return';
+import {v3Enabled} from '@/lib/v3';
 import { isReadOnlyPreview } from '@/lib/preview';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -8,22 +11,22 @@ import { cookies } from 'next/headers';
 import { decodeCSV,inspectCSV } from '@/lib/import';
 const text=(f:FormData,k:string)=>String(f.get(k)??'').trim();
 const number=(f:FormData,k:string)=>{const v=Number(text(f,k));if(!Number.isFinite(v))throw new Error('Valeur numérique invalide : '+k);return v};
-const safePath=(s:string)=>/^\/(gta|collaborateurs|evp|formation|recrutement|administration|parametres|import|tableau-de-bord)(\/\d+)?$/.test(s)?s:'/tableau-de-bord';
 export async function login(f:FormData){
  const jar=await cookies();jar.set('sirh-remember',f.get('remember')==='yes'?'yes':'no',{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',...(f.get('remember')==='yes'?{maxAge:60*60*24*30}:{})});
- const client=await db();const {error}=await client.auth.signInWithPassword({email:text(f,'email').replace(/\s+/g,' ').toLowerCase()==='marie suzanne'?'marie.suzanne@example.test':text(f,'email'),password:String(f.get('password')??'')});
+ const client=await db();const {error}=await client.auth.signInWithPassword({email:text(f,'email').replace(/\s+/g,' ').toLowerCase()==='marie suzanne'?(v3Enabled()?'v3.1012@example.test':'marie.suzanne@example.test'):text(f,'email'),password:String(f.get('password')??'')});
  if(error)redirect('/connexion?lang='+(f.get('lang')==='en'?'en':'fr')+'&erreur='+encodeURIComponent(f.get('lang')==='en'?'Unable to sign in. Check your credentials and try again.':'Connexion impossible. Vérifiez vos identifiants et réessayez.'));
+ if(v3Enabled()){const {data:roles,error:profilesError}=await client.rpc('available_profiles');if(profilesError)redirect('/connexion?erreur=Lecture%20des%20profils%20impossible');if(roles?.length>1)redirect('/choisir-profil');}
  redirect('/tableau-de-bord');
 }
 export async function logout(){const client=await db();await client.auth.signOut();const jar=await cookies();jar.delete('sirh-remember');jar.delete('sirh-recovery');redirect('/connexion')}
 export async function act(f:FormData){
- const {client,employee}=await identity();const type=text(f,'action');const back=safePath(text(f,'back'));let errorMessage='';
- if(isReadOnlyPreview())redirect(back+'?erreur='+encodeURIComponent('Prévisualisation en lecture seule : les données de la version initiale sont préservées.'));
+ const {client,employee}=await identity();const type=text(f,'action');const back=safeActionReturn(text(f,'back'));let errorMessage='';
+ if(isReadOnlyPreview())redirect(actionResultURL(back,'Prévisualisation en lecture seule : les données de la version initiale sont préservées.'));
  const rpc=async(name:string,args:Record<string,unknown>)=>{const {error}=await client.rpc(name,args);if(error)throw new Error(error.message)};
  const insert=async(table:string,values:Record<string,unknown>)=>{const {error}=await client.from(table).insert(values);if(error)throw new Error(error.message)};
  const rh=()=>{if(employee.role!=='RH_ADMIN')throw new Error('Cette opération est réservée aux RH.')};
  try{
- switch(type){
+ if(type.startsWith('v3_'))await handleV3Action(client,employee,f);else switch(type){
  case 'absence':await rpc('request_absence',{eid:number(f,'employee_id'),k:text(f,'kind'),s:text(f,'start_date'),e:text(f,'end_date'),sh:text(f,'start_half'),eh:text(f,'end_half'),c:text(f,'comment')});break;
  case 'absence_decision':await rpc('decide_absence',{aid:text(f,'id'),approve:text(f,'decision')==='approve',motif:text(f,'reason')});break;
  case 'period':rh();await insert('pay_periods',{month:text(f,'month')+'-01'});break;
@@ -52,5 +55,5 @@ export async function act(f:FormData){
  default:throw new Error('Opération inconnue.');
  }
  }catch(e){errorMessage=e instanceof Error?e.message:'Une erreur est survenue.'}
- revalidatePath('/','layout');redirect(back+'?'+(errorMessage?'erreur='+encodeURIComponent(errorMessage):'succes=1'));
+ revalidatePath('/','layout');redirect(actionResultURL(back,errorMessage));
 }
