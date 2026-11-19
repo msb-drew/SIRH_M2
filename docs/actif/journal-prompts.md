@@ -80,3 +80,7 @@ Les corrections PDF ont été sauvegardées dans 5d9f0fa, puis les traductions m
 Dans Vercel, Create Deployment a résolu la branche ameliorations-sirh, le commit 2491db3 et la cible Preview avant validation. Le déploiement Es2iVJzyJZjtiS8r6B64xdoJfGti est Ready en 1 min 5 s, URL sirh-m2-i0668ppk3-msb-drew-team.vercel.app. Les trois rôles existants ont réellement été connectés et quinze contrôles de pages/droits ont réussi en ligne. La déconnexion locale de session a été vérifiée.
 
 Le test externe sans cookie Vercel redirige encore en 302 vers le SSO. Le formulaire d’exception a été rempli pour cette seule URL ; aucun clic de confirmation sans accord personnel. La demande précise a été présentée une fois, en expliquant la règle de l’outil de navigation applicable à une modification de protection d’accès. La production, les anciennes exceptions et le partage V2 restent inchangés.
+
+## Accord de partage exécuté
+
+Réponse exacte reçue : « Oui, ouvrir uniquement cette Preview ». Le domaine i0668ppk3 a été confirmé dans les deux champs du formulaire Vercel, puis ajouté à la liste des exceptions. La liste conserve les deux anciennes exceptions ow2r7ak23 et f1jwltd50 ; le partage V2 reste présent. Une capture de résultat est conservée en privé. La partie navigateur a été clôturée après observation du résultat. Le test HTTP externe sans cookie retrouve /connexion en 200 avec Noria RH, et /tableau-de-bord en 307 vers /connexion SIRH, sans SSO Vercel. Aucune modification du code applicatif, de la base ou de la production dans cette étape.
