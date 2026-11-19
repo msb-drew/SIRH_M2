@@ -100,3 +100,5 @@ Pour cette version, activer `SIRH_ACTIF_ENABLED=true` uniquement avec `NEXT_PUBL
 Le compte fictif Alex Noria (99001) a trois profils ; les 1 000 comptes pédagogiques antérieurs restent inchangés. Les nouvelles invitations sont individuelles, sans mot de passe commun : leur destinataire choisit son mot de passe. Les fichiers de comptes et d’activation sont dans le dossier local `private`, exclu de Git.
 
 Le module EVP est masqué et ses actions bloquées dans ACTIF, tout en conservant son code et ses données pour une restauration. Aucun déploiement de production n’est autorisé par cette procédure. Conserver la branche d’origine et le commit initial avant tout retour de version ; un retour du code ne doit jamais déclencher une suppression des données de la démonstration.
+
+Preview ACTIF construite et testée : [ouvrir Noria RH](https://sirh-m2-i0668ppk3-msb-drew-team.vercel.app/connexion). Code publié : 2491db3, environnement Preview. La protection Vercel reste en place tant que l’exception dédiée demandée n’est pas confirmée ; ne pas annoncer un accès sans compte Vercel avant le contrôle anonyme final.

@@ -1,6 +1,6 @@
 # Noria RH — rapport ACTIF de réalisation et de recette
 
-État arrêté pendant la finalisation des 18–19 novembre 2026. Ce rapport distingue la réalisation technique, la recette exécutée et la validation métier qui appartient aux étudiantes. La publication Preview et son URL seront ajoutées après vérification du déploiement.
+État arrêté pendant la finalisation des 18–19 novembre 2026. Ce rapport distingue la réalisation technique, la recette exécutée et la validation métier qui appartient aux étudiantes. La publication Preview a réussi ; son URL et l’état réel du partage figurent dans la section de livraison.
 
 ## Préservation des versions et des données
 
@@ -64,3 +64,17 @@ Le compte supplémentaire 99901 a fait l’objet d’un accord individuel distin
 Les dernières corrections et la publication seront identifiées dans la section de livraison après leurs vérifications. Les fichiers privés, invitations, mots de passe et clés restent exclus du dépôt. La validation métier humaine du groupe n’est jamais attribuée par l’agent.
 
 Contrôles finaux avant publication : 50 tests unitaires réussis, zéro échec ; TypeScript réussi ; contrôle de traduction statique sans clé manquante dans le périmètre inventorié (ce contrôle ne remplace pas la relecture linguistique) ; recherche de secrets sans anomalie. Quatre contrôles HTTP ont aussi réussi : origines externes refusées pour l’assistant et les invitations (403), export anonyme redirigé vers la connexion (307), page de connexion de production disponible (200) et conservant l’identité SIRH M2.
+
+## Livraison Preview vérifiée le 19 novembre 2026
+
+URL : https://sirh-m2-i0668ppk3-msb-drew-team.vercel.app/connexion
+
+Projet Vercel existant sirh-m2, équipe msb-drew-team, déploiement dpl_Es2iVJzyJZjtiS8r6B64xdoJfGti. État Ready, environnement Preview, construction Vercel réussie en 1 min 5 s. Code déployé : 2491db3c0e68cddbd492ae8bc635af8d5f65edd0 de ameliorations-sirh. Aucun nouveau projet, aucune promotion Production et aucune fusion. Les commits 5d9f0fa et 2491db3 complètent les corrections PDF et traductions/rapport.
+
+Les connexions réelles RH_ADMIN (1012), MANAGER (1006) et COLLABORATEUR (1003), ainsi que la déconnexion, ont été vérifiées sur cette URL. Quinze contrôles en ligne ont réussi : annuaire, planning, catalogue, recrutement, documents, pilotage, reporting, validations du manager, fiches et parcours personnels, refus des dossiers hors équipe, du dossier d’un autre salarié et du reporting RH en collaborateur. Le runtime affiche Noria RH, dont l’activation est strictement limitée à l’URL Supabase de démonstration, et retrouve les 1 005 dossiers avec le profil RH.
+
+**Partage externe en attente de l’accord précis demandé :** une requête sans cookie Vercel reçoit encore une redirection 302 vers Vercel SSO. L’administratrice connectée à Vercel peut ouvrir la Preview ; l’accès autonome des collègues n’est pas encore déclaré opérationnel. Le formulaire d’exception est préparé pour le seul domaine i0668ppk3 ; sa confirmation n’a pas été exécutée. La connexion SIRH doit rester obligatoire. Les deux anciennes exceptions et l’unique lien de partage V2 sont conservés ; aucun abonnement n’a été activé.
+
+Les fichiers individuels d’activation des deux nouveaux comptes autorisés sont préparés dans private/actif, sans mot de passe choisi par l’agent. Ils sont à usage unique et expirables ; ne pas diffuser ces fichiers ni les déposer sur GitHub. Les 1 000 comptes antérieurs sont inchangés.
+
+Une sauvegarde applicative après recette a été vérifiée : 1 005 salariés, 1 002 rattachements, 36 formations, 6 559 683 octets ; SHA-256 c761fc76423ee15e22067d22498ea0de5a47b78c91c6af1e5f3428f107be0761. Elle est conservée uniquement dans le dossier privé. Les dernières modifications de documentation postérieures au déploiement ne modifient pas le code applicatif publié.

@@ -72,3 +72,11 @@ L’organigramme a été filtré sur DEMO_NORIA : replier Alex masque Camille, p
 Vercel a été vérifié en lecture : la production est toujours le déploiement initial 58RW9HchfR1AAgDyfrP7Q6Qgd4AA, source 4379c01. Le paramètre non secret SIRH_ACTIF_ENABLED=true a été ajouté exclusivement à Preview et ameliorations-sirh, sans sélectionner Production. La relecture des valeurs déjà présentes exigeait une vérification email supplémentaire ; aucune valeur privée n’a été exposée. Les garde-fous de code imposent de toute façon la base de démonstration exacte. Aucune nouvelle Preview ACTIF n’est encore déclarée publiée à ce stade.
 
 Apprentissage : une page chargée, un message de succès, une autorisation et une validation métier sont des preuves différentes. Les contrôles API, les fichiers réellement rendus et les refus d’accès complètent la recette visuelle ; un délai ou un échec de l’outil de navigation n’est pas automatiquement un échec de l’application.
+
+## Publication Preview du 19 novembre
+
+Les corrections PDF ont été sauvegardées dans 5d9f0fa, puis les traductions métier et le rapport dans 2491db3. Push effectué sur ameliorations-sirh uniquement ; lecture distante confirmant cette branche et codex/sirh-m2 inchangée à e0eb1ed. La compilation finale locale a réussi, après relance en sortie directe du lanceur qui se bloquait avec une redirection de journal.
+
+Dans Vercel, Create Deployment a résolu la branche ameliorations-sirh, le commit 2491db3 et la cible Preview avant validation. Le déploiement Es2iVJzyJZjtiS8r6B64xdoJfGti est Ready en 1 min 5 s, URL sirh-m2-i0668ppk3-msb-drew-team.vercel.app. Les trois rôles existants ont réellement été connectés et quinze contrôles de pages/droits ont réussi en ligne. La déconnexion locale de session a été vérifiée.
+
+Le test externe sans cookie Vercel redirige encore en 302 vers le SSO. Le formulaire d’exception a été rempli pour cette seule URL ; aucun clic de confirmation sans accord personnel. La demande précise a été présentée une fois, en expliquant la règle de l’outil de navigation applicable à une modification de protection d’accès. La production, les anciennes exceptions et le partage V2 restent inchangés.
