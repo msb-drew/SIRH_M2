@@ -90,3 +90,13 @@ La préparation EVP ne calcule pas de bulletin, de cotisations ou de net. Les pa
 - [Rapport de tests](docs/recette.md)
 
 Les documents n’attribuent aucune validation métier au groupe sans retour explicite des étudiantes.
+
+## Noria RH — version ACTIF
+
+La refonte est développée uniquement sur `ameliorations-sirh`, avec le nom provisoire Noria RH. Le [rapport ACTIF](docs/actif/rapport-final.md) détaille les réalisations, les tests exécutés et les limites. Le [journal des itérations](docs/actif/journal-prompts.md) et le [prompt source exact](docs/actif/prompt-source.txt) préparent le journal universitaire.
+
+Pour cette version, activer `SIRH_ACTIF_ENABLED=true` uniquement avec `NEXT_PUBLIC_SUPABASE_URL=https://edlhjlnxtmagrsogoppa.supabase.co`. Les autres paramètres V3, demandes RH et écritures de test restent nécessaires. Configurer les variables Vercel en **Preview**, pour `ameliorations-sirh` uniquement. Aucun secret administratif dans Next.js ou Git ; la clé de service de la fonction d’invitation reste dans Supabase. Un export ou une capture de données de recette ne doit pas contenir de mot de passe ni de lien d’activation public.
+
+Le compte fictif Alex Noria (99001) a trois profils ; les 1 000 comptes pédagogiques antérieurs restent inchangés. Les nouvelles invitations sont individuelles, sans mot de passe commun : leur destinataire choisit son mot de passe. Les fichiers de comptes et d’activation sont dans le dossier local `private`, exclu de Git.
+
+Le module EVP est masqué et ses actions bloquées dans ACTIF, tout en conservant son code et ses données pour une restauration. Aucun déploiement de production n’est autorisé par cette procédure. Conserver la branche d’origine et le commit initial avant tout retour de version ; un retour du code ne doit jamais déclencher une suppression des données de la démonstration.

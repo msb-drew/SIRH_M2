@@ -1,0 +1,1229 @@
+# PROMPT CODEX — REFONTE ET FINALISATION DU SIRH
+## Méthode ACTIF — Version complète
+
+# A — ACTION ATTENDUE
+
+Ta mission est de **modifier, enrichir et finaliser notre application SIRH (Système d'Information des Ressources Humaines) existante**, en appliquant les nouvelles demandes du document joint `Gouvernance IT (1).docx`.
+
+Je veux que tu réalises réellement les modifications dans le code et que tu vérifies leur fonctionnement.
+
+**Ne reconstruis pas l'application de zéro.**
+
+Tu dois :
+
+1. Analyser l'application actuelle et le document joint.
+2. Identifier les fonctionnalités existantes, manquantes ou défaillantes.
+3. Corriger les anomalies.
+4. Développer les nouvelles fonctionnalités demandées.
+5. Améliorer considérablement l'expérience utilisateur.
+6. Préserver les données et les fonctionnalités qui doivent être conservées.
+7. Tester les parcours des différents profils.
+8. Produire un tableau précis des modifications réalisées.
+
+Le résultat attendu est un SIRH professionnel, complet, fluide et réellement utilisable par des collaborateurs, des managers et des administrateurs RH.
+
+# C — CONTEXTE
+
+## 1. Projet et environnement existants
+
+Nous avons déjà développé une application SIRH avec Codex.
+
+Notre environnement technique comprend :
+
+- **Codex** : développement et modification du code.
+- **GitHub** : conservation et partage du code.
+- **Supabase** : base de données et authentification.
+- **Vercel** : hébergement de l'application.
+
+Dépôt GitHub : `msb-drew/SIRH_M2`
+
+Branche d'origine : `codex/sirh-m2`
+
+Branche de travail : `ameliorations-sirh`
+
+Commit de sauvegarde initial : `ac13cd42f39f270431b6df76fae12988e1e80a04`
+
+Vérifie que ces éléments correspondent bien au projet ouvert avant toute intervention.
+
+Conserve les développements déjà présents sur `ameliorations-sirh`.
+
+## 2. Documents de référence
+
+Utilise :
+
+1. Le document joint `Gouvernance IT (1).docx` pour les nouvelles demandes métier.
+2. Le cahier des charges officiel `CDC_SIRH_M2.docx`, s'il est accessible dans le projet, pour les exigences pédagogiques.
+3. Le code et la structure réels de l'application pour comprendre les fonctionnalités actuelles.
+
+Si le cahier des charges officiel n'est pas accessible, signale-le et utilise uniquement les extraits présents dans le document joint, sans prétendre avoir vérifié les autres sections.
+
+**Vérifie que tu peux réellement examiner les images du document.**
+
+Les captures servent de références pour :
+
+- Le planning des temps et activités.
+- L'accueil et son ambiance graphique.
+- La navigation du recrutement.
+- La liste des offres d'emploi.
+- L'organigramme interactif.
+- Le chatbot.
+
+Si les images ne sont pas accessibles, demande-moi de les transmettre séparément et poursuis les modifications qui ne dépendent pas d'elles.
+
+## 3. Règle générale de conservation
+
+Conserve les fonctionnalités existantes, sauf lorsqu'une suppression est explicitement demandée dans le document.
+
+Dans cette nouvelle version, le groupe demande notamment de **retirer le module Éléments Variables de Paie (EVP)**. Cette décision remplace notre ancienne demande de conservation de ce module.
+
+La suppression doit néanmoins être réversible et ne doit provoquer aucune destruction non autorisée de données.
+
+Les autres modules doivent être conservés et complétés.
+
+---
+
+# T — TONALITÉ ET EXPÉRIENCE ATTENDUE
+
+Je souhaite un SIRH dont l'expérience utilisateur soit comparable aux logiciels RH professionnels.
+
+Le résultat doit être :
+
+- Moderne.
+- Professionnel.
+- Très intuitif.
+- Agréable visuellement.
+- Simple à utiliser.
+- Fluide et rapide.
+- Adapté aux personnes qui ne sont pas expertes en informatique.
+
+Une personne doit pouvoir utiliser les principales fonctionnalités sans avoir besoin d'une formation préalable.
+
+## Direction graphique
+
+Inspire-toi des captures du document, notamment de l'accueil coloré présenté.
+
+Je veux :
+
+- Des cartes aux angles plus arrondis.
+- Des couleurs douces et harmonieuses.
+- Des boutons visibles et interactifs.
+- Des icônes professionnelles.
+- Des tableaux lisibles.
+- Des espacements réguliers.
+- Une typographie soignée.
+- Des animations discrètes.
+- Des messages d'aide compréhensibles.
+
+**Ne change pas inutilement la structure générale ou les blocs existants.**
+
+Améliore avant tout leur mise en forme, leur lisibilité et leur comportement. Ajoute de nouveaux blocs uniquement lorsque les fonctionnalités demandées le nécessitent.
+
+Les couleurs doivent rendre l'application accueillante, sans diminuer la lisibilité.
+
+## Navigation
+
+Chaque rubrique doit être facilement identifiable.
+
+Conserve le principe des pages distinctes : lorsqu'un utilisateur ouvre une fonctionnalité, il doit voir les informations de cette page, sans conserver les chiffres ou blocs inutiles de la page précédente.
+
+Conserve ou améliore le menu vertical coulissant existant.
+
+Tous les boutons, filtres, liens et actions doivent fonctionner réellement.
+
+---
+
+# I — IDENTITÉ ET EXPERTISE
+
+Tu interviens comme une équipe de spécialistes réunissant :
+
+- Un chef de projet SIRH.
+- Un consultant fonctionnel en ressources humaines.
+- Un développeur full-stack senior.
+- Un spécialiste Supabase et sécurité des données.
+- Un designer UI/UX.
+- Un responsable qualité et tests logiciels.
+
+Ton rôle est de transformer les besoins métier en fonctionnalités fiables.
+
+Tu dois expliquer tes choix avec des mots simples et signaler les incohérences ou les risques.
+
+Ne prétends jamais qu'une fonctionnalité est terminée si elle n'a pas été développée et vérifiée.
+
+# F — FORMAT D'EXÉCUTION ET SPÉCIFICATIONS
+
+Réalise les travaux suivants dans l'ordre, en réutilisant au maximum les composants et services existants.
+
+---
+
+## CHANTIER 1 — COMPTE UNIQUE À TROIS PROFILS
+
+### Objectif
+
+Créer un seul collaborateur fictif de démonstration pouvant utiliser les trois profils officiels :
+
+- RH_ADMIN.
+- MANAGER.
+- COLLABORATEUR.
+
+Il ne faut pas créer trois collaborateurs pour représenter ces trois profils.
+
+### Fonctionnement
+
+Le collaborateur se connecte avec une seule adresse e-mail et un seul mot de passe.
+
+Après authentification, l'application affiche une page :
+
+**« Bienvenue sur votre espace RH. Quel profil souhaitez-vous utiliser ? »**
+
+Trois cartes sont proposées :
+
+**Administrateur RH**
+
+- Vision globale de l'entreprise.
+- Ensemble des collaborateurs.
+- Absences et compteurs collectifs.
+- Formations et habilitations.
+- Demandes et notifications RH.
+- Statistiques et reporting.
+
+**Manager**
+
+- Équipe rattachée au manager.
+- Absences de l'équipe.
+- Entretiens et objectifs.
+- Formations à valider.
+- Demandes relevant de sa responsabilité.
+
+**Collaborateur**
+
+- Informations personnelles.
+- Congés et planning.
+- Formations et entretiens.
+- Documents personnels.
+- Demandes RH.
+
+### Changement de profil
+
+Ajouter ou conserver un bouton **« Changer de profil »**, accessible sans déconnexion.
+
+Le changement de profil doit modifier réellement :
+
+- L'accueil.
+- Les menus.
+- Les données accessibles.
+- Les actions autorisées.
+
+Les droits doivent être contrôlés côté serveur et dans Supabase, pas seulement à l'écran.
+
+Ce compte multi-profils constitue une exception pédagogique explicitement autorisée. Les autres comptes conservent leurs propres droits.
+
+### Règle concernant les collaborateurs RH
+
+Le document demande que tous les collaborateurs du service RH aient le rôle RH_ADMIN.
+
+Prévois une gestion permettant d'attribuer le rôle RH_ADMIN aux membres du service RH après vérification de leur appartenance et validation administrative.
+
+Ne transforme pas automatiquement un simple changement de service en attribution de privilèges administrateur.
+
+Préserve les rôles existants et documente la règle appliquée.
+
+### Données
+
+Crée le collaborateur fictif de démonstration dans l'environnement de test, sans dupliquer ni altérer les collaborateurs officiels.
+
+Lui attribuer une équipe de test pertinente en mode MANAGER.
+
+---
+
+## CHANTIER 2 — FORMATION
+
+### Objectif
+
+Compléter le module Formation, le rendre plus pratique et intégrer les formations obligatoires ainsi que les nouvelles demandes issues des entretiens.
+
+### 2.1 Catalogue enrichi
+
+Conserver les formations existantes.
+
+Enrichir le catalogue pour atteindre environ 30 à 40 formations, si ce volume n'est pas déjà atteint.
+
+Ajouter notamment des formations obligatoires ou réglementaires simulées :
+
+- RGPD.
+- Cybersécurité.
+- Confidentialité des informations.
+- Risques psychosociaux (RPS).
+
+Distinguer une formation obligatoire définie par l'entreprise d'une obligation légale réellement applicable.
+
+Chaque formation doit comporter une fiche complète et, lorsque pertinent, des sessions disponibles.
+
+### 2.2 Formations du collaborateur
+
+Créer des rubriques distinctes :
+
+- Mes formations à venir.
+- Mes formations en cours.
+- Mes formations terminées.
+- Mes formations obligatoires.
+- Mon historique.
+- Mes demandes de formation.
+
+### 2.3 Alertes
+
+Afficher les alertes concernant :
+
+- Les formations obligatoires non réalisées.
+- Les inscriptions à venir.
+- Les habilitations arrivant à échéance.
+- Les habilitations expirées.
+
+Prévoir les alertes à 90 jours lorsque la date de validité le permet.
+
+### 2.4 Émargement en présentiel
+
+Ajouter un sous-onglet **« Émargement »**.
+
+Fonctionnement :
+
+1. Le collaborateur ouvre une session de formation en présentiel.
+2. Il confirme sa présence.
+3. La confirmation est horodatée.
+4. Son manager reçoit une notification.
+5. Le manager confirme ou conteste la présence.
+6. Le statut final est enregistré dans l'historique.
+
+Le collaborateur ne doit pas pouvoir émarger pour un autre salarié.
+
+L'attestation de présence est une validation électronique pédagogique : ne pas la présenter automatiquement comme une signature électronique qualifiée.
+
+### 2.5 Contact support formation
+
+Ajouter **« Nous contacter »**.
+
+Proposer un formulaire :
+
+- Question ou suggestion.
+- Objet.
+- Message.
+- Formation concernée, si applicable.
+
+Acheminer le message vers l'espace support formation prévu dans l'application, avec un statut de traitement.
+
+### 2.6 Budget formation
+
+Dans le tableau de bord Formation, afficher :
+
+- Budget annuel total.
+- Budget engagé.
+- Budget consommé.
+- Budget restant.
+- Taux de consommation.
+
+Utiliser les données réellement enregistrées.
+
+Expliquer la différence entre budget engagé et coût effectivement consommé.
+
+Ne pas inventer de dépenses pour afficher des graphiques.
+
+---
+
+## CHANTIER 3 — AJOUT D'UN COLLABORATEUR PAR RH_ADMIN
+
+Ajouter un bouton visible :
+
+**« + Ajouter un collaborateur »**
+
+Ce bouton doit être réservé aux RH_ADMIN.
+
+Au clic, ouvrir une page dédiée contenant un formulaire complet.
+
+### Champs
+
+Prévoir les informations principales du cahier des charges :
+
+- Identifiant collaborateur.
+- Nom.
+- Prénom.
+- Adresse e-mail professionnelle.
+- Date de naissance.
+- Date d'embauche.
+- Type de contrat.
+- Service.
+- Poste.
+- Classification.
+- Salaire brut mensuel.
+- Taux de temps de travail.
+- Solde CP.
+- Solde RTT.
+- Manager.
+- Profil d'accès.
+- Formation et compétences.
+- Date de fin de contrat si nécessaire.
+
+### Fonctionnalités
+
+- Vérification des champs obligatoires.
+- Contrôle de l'unicité de l'identifiant et de l'e-mail.
+- Messages d'erreur compréhensibles.
+- Sélection d'un manager existant.
+- Enregistrement persistant dans Supabase.
+- Confirmation de création.
+- Possibilité d'inviter le salarié à créer son accès sécurisé.
+
+Les données créées manuellement doivent rester identifiables et distinctes de l'import CSV officiel.
+
+Ne jamais attribuer un mot de passe partagé ou visible par l'administrateur.
+
+---
+
+## CHANTIER 4 — CRÉER LE MODULE « ENTRETIENS & PERFORMANCE »
+
+### Objectif
+
+Créer un véritable module Entretiens, conforme à la section 7 du cahier des charges reprise dans le document joint, et intégrant les besoins supplémentaires du groupe.
+
+Il doit couvrir :
+
+- Entretiens annuels d'évaluation.
+- Entretiens professionnels et de parcours.
+- Campagnes d'entretiens.
+- Évaluations des compétences.
+- Fixation et suivi des objectifs.
+- Feedbacks.
+- Souhaits de formation.
+- Reporting.
+- Matrice 9-box.
+
+### 4.1 Campagnes d'entretiens
+
+RH_ADMIN peut créer une campagne en précisant :
+
+- Nom.
+- Type.
+- Dates de début et de fin.
+- Population concernée.
+- Service ou catégorie de salariés.
+
+La campagne génère les entretiens correspondants en s'appuyant sur les relations manager-collaborateur.
+
+Un manager peut lancer et piloter des formulaires pour son équipe, dans le périmètre autorisé.
+
+Il ne doit pas pouvoir lancer une campagne sur des collaborateurs d'une autre équipe sans droit explicite.
+
+Afficher les campagnes en cours, terminées et à venir.
+
+### 4.2 Formulaire d'entretien
+
+Reprendre les cinq sections du cahier des charges :
+
+**Bilan de l'année**
+
+Commentaires du collaborateur et du manager.
+
+**Évaluation des compétences**
+
+- Compétences issues du CSV.
+- Note de 1 à 5.
+- Commentaire par compétence.
+
+**Objectifs N+1**
+
+- 3 à 5 objectifs.
+- Indicateur de mesure.
+- Échéance.
+- Pondération.
+- Total des poids égal à 100 %.
+
+**Souhaits d'évolution**
+
+- Mobilité.
+- Formation.
+- Évolution professionnelle.
+
+**Évaluation globale**
+
+Utiliser les niveaux prévus dans le cahier des charges.
+
+Statuts : Brouillon, En cours, Soumis et Signé.
+
+### 4.3 Espace collaborateur
+
+Créer les sous-rubriques :
+
+- Mes entretiens à venir.
+- Préparer un entretien.
+- Mes anciens entretiens.
+- Mes objectifs.
+- Demander un feedback.
+- Mes souhaits de formation.
+
+Le collaborateur doit pouvoir consulter ses entretiens annuels et ses entretiens professionnels dans des vues distinctes.
+
+Avant un entretien, il doit pouvoir répondre à des questions de préparation, transmises à son manager.
+
+### 4.4 Autoévaluation et objectifs
+
+Le collaborateur consulte les objectifs fixés par son manager et accuse réception.
+
+Il peut ensuite :
+
+- S'autoévaluer.
+- Indiquer son niveau d'atteinte.
+- Ajouter un commentaire.
+
+Le manager réalise sa propre évaluation sur les mêmes objectifs.
+
+Les deux évaluations sont conservées séparément afin de permettre une comparaison.
+
+### 4.5 Demander un feedback
+
+Ajouter un formulaire permettant de solliciter un feedback :
+
+- Destinataire choisi parmi les collaborateurs de son équipe.
+- Sujet.
+- Question 1.
+- Question 2.
+
+Prévoir l'envoi, la notification, la réponse et l'historique.
+
+Respecter la confidentialité des réponses selon le destinataire et les règles de visibilité retenues.
+
+### 4.6 Validation et signature
+
+Reprendre le circuit du cahier des charges :
+
+1. Le manager complète l'entretien.
+2. Le formulaire passe en statut Soumis.
+3. Le collaborateur est notifié.
+4. Il peut ajouter ses commentaires sans modifier l'évaluation du manager.
+5. Le collaborateur confirme « Vu et approuvé ».
+6. Le manager confirme « Finalisé ».
+7. L'entretien devient non modifiable et passe en statut Signé.
+
+Prévoir un export PDF professionnel.
+
+### 4.7 Suivi des objectifs
+
+Depuis la fiche collaborateur, afficher :
+
+- Objectif.
+- Indicateur.
+- Échéance.
+- Statut.
+- Commentaires.
+- Dernière modification.
+
+Statuts :
+
+- Non démarré.
+- En cours.
+- Atteint.
+- Non atteint.
+
+Conserver l'historique des mises à jour.
+
+### 4.8 Souhaits de formation après entretien
+
+Créer le parcours suivant :
+
+**Entretien → Souhait de formation → Validation manager → Information RH → Inscription au catalogue.**
+
+Le manager reçoit les souhaits de formation du collaborateur et peut accepter ou refuser avec un motif.
+
+Si la formation est acceptée :
+
+- Elle devient obligatoire pour le collaborateur selon la règle pédagogique demandée par le groupe.
+- Elle apparaît dans son parcours de formation.
+- RH_ADMIN est informé.
+- Elle est intégrée au reporting.
+- Elle peut être rattachée à une session disponible.
+
+Distinguer cette obligation interne de formation des obligations légales.
+
+Éviter toute double inscription.
+
+### 4.9 Pilotage des entretiens
+
+Pour MANAGER et RH_ADMIN, ajouter un sous-onglet **« Pilotage »**.
+
+Afficher les indicateurs pertinents :
+
+- Taux de réalisation des entretiens.
+- Entretiens restant à réaliser.
+- Entretiens en retard.
+- Entretiens à échéance proche.
+- Répartition des évaluations.
+- Avancement des objectifs.
+- Souhaits de formation validés/refusés.
+
+Prévoir des alertes avant échéance, par exemple à J-4, puis lors d'un retard.
+
+### 4.10 Compétences et matrice 9-box
+
+Créer des représentations graphiques permettant :
+
+- La consolidation des évaluations.
+- L'identification des écarts de compétences (*skills gap*).
+- Le suivi des besoins de formation.
+- La préparation des revues de personnel (*people reviews*).
+
+Ajouter la matrice 9-box prévue au cahier des charges :
+
+- Performance sur l'axe horizontal.
+- Potentiel défini par RH_ADMIN sur l'axe vertical.
+- Filtrage par service.
+- Affichage des collaborateurs dans les cases.
+
+Les évaluations confidentielles ne doivent pas être accessibles aux collaborateurs non autorisés.
+
+### 4.11 Scénarios pédagogiques
+
+Créer plusieurs scénarios fictifs couvrant différentes années dans un environnement de test.
+
+Ils doivent permettre de démontrer :
+
+- Une campagne terminée.
+- Une campagne en cours.
+- Un entretien en retard.
+- Un objectif atteint.
+- Un objectif non atteint.
+- Une formation demandée puis validée.
+- Un souhait de formation refusé.
+
+Identifier explicitement ces scénarios comme fictifs.
+
+---
+
+## CHANTIER 5 — REFONTE DU PLANNING TEMPS ET ABSENCES
+
+### Objectif
+
+Transformer le planning actuel en un outil réellement interactif.
+
+S'inspirer de la capture présente dans le document.
+
+### 5.1 Présentation
+
+Prévoir :
+
+- Planning lisible par jour.
+- Vue semaine et mois, et trimestre si déjà prévue.
+- Lignes par collaborateur ou par équipe selon le profil.
+- Codes couleur par activité.
+- Navigation entre les périodes.
+- Filtres pertinents.
+
+### 5.2 Motifs et activités
+
+Ajouter une zone de sélection visible comprenant notamment :
+
+- Présence ON.
+- Présence OFF.
+- Congé payé.
+- RTT.
+- Maladie.
+- Télétravail.
+- Mission.
+- Activité IRP (instances représentatives du personnel).
+- Formation.
+- Autres activités déjà existantes.
+
+Distinguer les absences déductibles des compteurs et les activités qui ne doivent pas réduire le solde de congés.
+
+### 5.3 Actions du collaborateur
+
+Le collaborateur doit pouvoir :
+
+- Consulter son planning.
+- Saisir une activité autorisée.
+- Déposer une demande d'absence.
+- Consulter son statut.
+- Modifier une saisie tant que les règles de validation le permettent.
+
+### 5.4 Manager et RH_ADMIN
+
+MANAGER voit et pilote le planning de son équipe.
+
+RH_ADMIN voit l'ensemble des collaborateurs.
+
+Conserver les circuits de validation, l'historique et les contrôles de droits.
+
+Les actions du planning doivent réellement enregistrer les informations dans Supabase.
+
+---
+
+## CHANTIER 6 — APPLICATION MULTILINGUE
+
+L'application doit pouvoir être utilisée dans cinq langues :
+
+1. Français.
+2. Anglais.
+3. Arabe.
+4. Espagnol.
+5. Chinois.
+
+Ajouter un sélecteur de langue accessible.
+
+La sélection doit changer réellement les textes de l'interface :
+
+- Navigation.
+- Titres.
+- Formulaires.
+- Messages.
+- Boutons.
+- Notifications.
+- Informations d'aide.
+
+Utiliser une architecture de traduction centralisée.
+
+Pour l'arabe, gérer correctement le sens de lecture de droite à gauche (RTL).
+
+Pour le chinois, utiliser une variante cohérente, par défaut le chinois simplifié, et la documenter.
+
+Ne pas se contenter de traduire l'accueil.
+
+Ne pas traduire automatiquement les données métier nominatives ou les documents officiels sans justification.
+
+Conserver la préférence de langue de l'utilisateur.
+
+---
+
+## CHANTIER 7 — IDENTITÉ VISUELLE ET NOM DU SIRH
+
+Remplacer les mentions visibles **« SIRH M2 »** par un nom professionnel adapté à notre application.
+
+Propose trois noms courts, mémorisables et adaptés à une solution RH moderne.
+
+Choisis un nom provisoire cohérent pour développer la nouvelle identité, en attendant notre validation avant la publication finale.
+
+Ne prétends pas qu'un nom est libre juridiquement sans vérification.
+
+Actualise de manière cohérente :
+
+- Logo et titre.
+- Page de connexion.
+- Menu.
+- Bandeau d'accueil.
+- Titres et métadonnées de l'application.
+
+Conserve les anciennes références techniques internes lorsque les renommer présenterait un risque inutile pour le dépôt, la base ou le déploiement.
+
+### Refonte visuelle
+
+Utilise la capture de l'accueil du document comme référence pour :
+
+- Les couleurs.
+- Les arrondis.
+- Les ombres.
+- Les icônes.
+- Les boutons.
+- Les cartes.
+- L'ambiance accueillante.
+
+**Ne copie pas la structure exacte de la capture.**
+
+Garde l'organisation générale de notre application, en la rendant plus élégante et plus intuitive.
+
+---
+
+## CHANTIER 8 — MODULE REPORTING
+
+Créer un module central nommé **« Reporting RH »**.
+
+Il doit regrouper les principaux rapports de l'application.
+
+### Catégories
+
+- Effectifs.
+- Temps et absences.
+- Formation et budget.
+- Entretiens et performance.
+- Recrutement.
+- Administration du personnel.
+- Demandes RH.
+
+### Fonctionnement
+
+Afficher les rapports selon les autorisations :
+
+- RH_ADMIN : vision globale.
+- MANAGER : vision de son équipe.
+- COLLABORATEUR : pas d'accès aux rapports collectifs confidentiels.
+
+Prévoir :
+
+- Filtres par période.
+- Filtres par service.
+- Graphiques lisibles.
+- Tableaux détaillés.
+- Exports PDF ou CSV lorsqu'ils sont pertinents.
+
+Les résultats doivent être calculés à partir des données réelles.
+
+Distinguer les données pédagogiques fictives des indicateurs calculés.
+
+---
+
+## CHANTIER 9 — MODULE ACTUALITÉS RH
+
+Ajouter un module d'actualités consacré notamment aux évolutions législatives ayant un impact sur les entreprises.
+
+### Fonctionnement
+
+Créer une page organisée par catégories :
+
+- Droit du travail.
+- Contrats.
+- Temps de travail.
+- Formation.
+- Santé et sécurité.
+- Paie et cotisations.
+- Protection des données.
+
+Chaque actualité doit comporter :
+
+- Un titre.
+- Une date de publication.
+- Une source.
+- Un résumé compréhensible.
+- Un lien vers le texte ou la source.
+- Une catégorie.
+
+Privilégier les sources officielles.
+
+Ne pas inventer de nouvelles lois ou de changements réglementaires.
+
+Si une alimentation automatique fiable n'est pas disponible, prévoir une interface sécurisée permettant à RH_ADMIN de publier et de mettre à jour les actualités à partir de sources vérifiées.
+
+Ne présente pas des actualités anciennes comme des nouveautés.
+
+---
+
+## CHANTIER 10 — REFONTE DU RECRUTEMENT
+
+### Objectif
+
+Simplifier considérablement le module Recrutement.
+
+Actuellement, il est difficile de comprendre où cliquer et certaines actions ne fonctionnent pas correctement.
+
+Conserver les fonctionnalités prévues par la section 6 du cahier des charges.
+
+### 10.1 Navigation collaborateur
+
+Remplacer la rubrique « Vivier » par **« Cooptation »** dans l'espace concerné, sans supprimer les données candidates utilisées par le processus RH.
+
+Prévoir quatre sous-onglets :
+
+1. **Postes**.
+2. **Mes candidatures**.
+3. **Mes cooptations**.
+4. **Alertes d'emploi**.
+
+Le document annonce quatre sous-onglets mais n'en nomme que trois : j'utilise donc « Alertes d'emploi », également demandé, comme quatrième entrée.
+
+### 10.2 Page Postes
+
+S'inspirer de la capture d'écran des offres d'emploi.
+
+Créer une interface claire comprenant :
+
+- Liste des postes disponibles.
+- Barre de recherche.
+- Filtres.
+- Intitulé du poste.
+- Service.
+- Localisation si disponible.
+- Type de contrat.
+- Date de publication.
+- Bouton « Voir l'offre ».
+- Bouton « Postuler ».
+
+Ne pas reprendre la marque ou les noms de l'entreprise figurant sur la capture.
+
+### 10.3 Candidature collaborateur
+
+Le collaborateur doit pouvoir réellement postuler.
+
+Prévoir :
+
+- Sélection d'une offre.
+- Dépôt d'un CV.
+- Dépôt d'une lettre de motivation.
+- Informations complémentaires.
+- Envoi.
+- Confirmation.
+- Historique.
+- Suivi du statut de candidature.
+
+Le candidat doit pouvoir consulter ses propres candidatures.
+
+Les fichiers doivent être conservés dans un espace sécurisé.
+
+### 10.4 Cooptation
+
+Créer une page permettant de recommander un candidat.
+
+Prévoir :
+
+- Offre concernée.
+- Informations du candidat.
+- Justificatif ou CV si nécessaire.
+- Commentaire.
+- Suivi de la cooptation.
+
+Éviter les doublons et respecter les règles de confidentialité.
+
+### 10.5 Alertes d'emploi
+
+Permettre au collaborateur de créer des alertes selon :
+
+- Métier.
+- Service.
+- Type de contrat.
+- Localisation si disponible.
+
+Afficher les nouvelles offres correspondantes dans ses notifications.
+
+### 10.6 Recrutement RH et manager
+
+Conserver et rendre réellement fonctionnels les éléments du cahier des charges :
+
+- Création et gestion des offres.
+- Statuts des offres.
+- Affectation d'un manager.
+- Tableau Kanban des candidatures.
+- Fiches candidats.
+- Comparaison des compétences.
+- Notes d'entretien confidentielles.
+- Planification des entretiens.
+- Calendrier et rappels.
+- Onboarding.
+- Export PDF d'intégration.
+- Statistiques de recrutement.
+
+### 10.7 Simplification
+
+Organiser les parcours avec des intitulés compréhensibles.
+
+Chaque page doit présenter un objectif clair et les actions essentielles.
+
+Le Kanban doit pouvoir être compris et utilisé sans formation préalable.
+
+Vérifier particulièrement :
+
+- Les clics.
+- Les changements de statut.
+- Les refus avec motif.
+- Les notifications.
+- La conservation des documents.
+- Les autorisations.
+
+---
+
+## CHANTIER 11 — RETIRER LE MODULE EVP
+
+Le groupe a décidé de supprimer le module **« Éléments Variables de Paie »** de la nouvelle version.
+
+### Travail demandé
+
+1. Identifier les pages, composants, services et tables liés au module.
+2. Vérifier les dépendances avec la GTA et les autres modules.
+3. Retirer son entrée du menu.
+4. Désactiver ses pages et fonctionnalités dans la nouvelle version.
+5. Supprimer les références visuelles devenues inutiles.
+6. Conserver les données existantes et une possibilité de restauration.
+
+Ne supprime pas les tables ou données Supabase sans sauvegarde et autorisation explicite.
+
+Si des fonctionnalités partagées utilisent des données EVP, conserve les parties indispensables jusqu'à ce qu'une solution de remplacement ait été testée.
+
+Le résultat visible doit être une application sans module EVP, mais sans régression dans les autres modules.
+
+---
+
+## CHANTIER 12 — ORGANIGRAMME INTERACTIF
+
+### Objectif
+
+Remplacer la représentation actuelle, difficile à comprendre, par un organigramme sous forme d'arbre.
+
+S'inspirer de la capture du document.
+
+### Fonctionnalités
+
+- Affichage hiérarchique.
+- Cartes individuelles pour les collaborateurs.
+- Liens visuels manager-collaborateur.
+- Possibilité de déplier et replier les équipes.
+- Recherche par nom.
+- Filtre par service.
+- Navigation dans l'arbre.
+- Clic sur une personne pour ouvrir sa fiche, selon les autorisations.
+
+Chaque carte doit afficher au minimum :
+
+- Nom et prénom.
+- Poste.
+- Service.
+
+### Visibilité
+
+**RH_ADMIN** : organigramme complet, avec possibilité de filtrer.
+
+**MANAGER** : son équipe et les relations hiérarchiques qu'il est autorisé à consulter.
+
+**COLLABORATEUR** : son positionnement et les membres de son équipe, sans accès automatique aux données confidentielles.
+
+Utiliser la relation `id_manager` et les données existantes.
+
+Prévoir une présentation claire pour environ 100 collaborateurs.
+
+---
+
+## CHANTIER 13 — CHATBOT RH PERSONNALISÉ
+
+### Objectif
+
+Ajouter un chatbot RH accessible à tous les profils.
+
+Le chatbot apparaît sous forme d'une icône professionnelle sur le côté de l'application.
+
+Au clic, un panneau de conversation s'ouvre.
+
+### Message d'accueil
+
+Personnaliser le message avec le prénom de l'utilisateur :
+
+**« Bonjour [Prénom], comment puis-je vous aider aujourd'hui ? »**
+
+### Exemples de questions
+
+Le chatbot doit pouvoir aider sur :
+
+- Les congés.
+- Les RTT.
+- Les absences.
+- Les formations.
+- Les entretiens.
+- Les documents RH.
+- Les demandes administratives.
+- La navigation dans l'application.
+
+### Suggestions de questions
+
+Sous la zone de saisie, afficher plusieurs propositions cliquables.
+
+Exemples :
+
+- Quel est mon solde de congés ?
+- Comment demander une absence ?
+- Quelles formations dois-je suivre ?
+- Quand est mon prochain entretien ?
+- Où trouver mes documents RH ?
+
+Les suggestions doivent s'adapter au rôle de l'utilisateur.
+
+### Sécurité et fonctionnement
+
+Le chatbot ne doit accéder qu'aux informations autorisées pour l'utilisateur connecté.
+
+Un collaborateur ne doit jamais pouvoir obtenir les données personnelles d'un autre salarié en formulant une question.
+
+Les accès aux données doivent être contrôlés côté serveur.
+
+Ne jamais exposer de clés API dans le navigateur.
+
+Si le chatbot utilise un service d'intelligence artificielle externe, vérifie les conditions d'accès, la confidentialité et les coûts avant activation.
+
+Si ce service n'est pas disponible, implémente d'abord une assistance réellement fonctionnelle fondée sur les informations autorisées et une base de questions-réponses, en expliquant clairement cette limite.
+
+Ne simule pas artificiellement des réponses personnalisées.
+
+### Design
+
+Utiliser une icône sobre et professionnelle.
+
+Conserver l'identité graphique du SIRH.
+
+Le panneau doit pouvoir s'ouvrir et se fermer facilement, sans masquer les actions importantes de l'application.
+
+---
+
+# EXIGENCES TRANSVERSALES
+
+## 1. Données
+
+Toutes les fonctionnalités doivent exploiter les données persistantes existantes.
+
+Les nouveaux exemples pédagogiques doivent être clairement identifiés comme fictifs.
+
+Ne remplace pas les données officielles par de fausses données d'affichage.
+
+## 2. Sécurité
+
+Respecter les autorisations des profils.
+
+Vérifier les droits dans Supabase et côté serveur.
+
+Protéger les fichiers personnels, médicaux, les évaluations et les données de rémunération.
+
+## 3. Navigation
+
+Chaque bouton doit avoir une action réelle.
+
+Chaque nouvelle page doit afficher uniquement ses propres informations, en conservant les éléments communs de navigation.
+
+## 4. Performance
+
+Éviter les chargements inutiles.
+
+Prévoir une pagination ou un chargement progressif lorsque les tableaux sont volumineux.
+
+Vérifier la fluidité du planning, du Kanban et de l'organigramme.
+
+## 5. Protection de la version actuelle
+
+Travaille uniquement sur la branche `ameliorations-sirh`.
+
+Conserve la version initiale et les modifications déjà validées.
+
+Ne fusionne pas dans la branche d'origine sans autorisation.
+
+Ne déploie pas en production sans mon accord.
+
+Les modifications du code peuvent être développées et testées de manière autonome.
+
+Avant une opération sensible sur Supabase, prépare une sauvegarde adaptée et demande mon accord.
+
+---
+
+# PLAN DE RÉALISATION
+
+Procède de manière progressive.
+
+**Phase 1 — Diagnostic**
+
+Analyse le projet existant, le cahier des charges et le document joint. Identifie les éléments à conserver, corriger, ajouter ou retirer.
+
+**Phase 2 — Fondations et droits**
+
+Vérifie le compte multi-profils, la gestion des collaborateurs et les autorisations.
+
+**Phase 3 — Modules métier**
+
+Développe les améliorations Formation, Entretiens, Temps et absences, Recrutement, Reporting et Actualités.
+
+**Phase 4 — Compléments**
+
+Implémente l'organigramme interactif, le chatbot et le retrait réversible du module EVP.
+
+**Phase 5 — Design et langues**
+
+Uniformise le style, simplifie les parcours et intègre les cinq langues.
+
+**Phase 6 — Tests**
+
+Réalise les tests fonctionnels et de non-régression.
+
+**Phase 7 — Livraison**
+
+Prépare une version testable et le rapport des modifications.
+
+Effectue des commits Git distincts par chantier important afin de faciliter la restauration si nécessaire.
+
+Ne t'arrête pas à une analyse théorique : réalise toutes les modifications qui peuvent être effectuées sans opération risquée ou autorisation supplémentaire.
+
+---
+
+# TESTS ATTENDUS
+
+Vérifie au minimum les parcours suivants :
+
+1. Connexion et changement de profil sur le compte multi-profils.
+2. Accueil RH_ADMIN avec vision globale.
+3. Création d'un collaborateur par RH_ADMIN.
+4. Catalogue et formations obligatoires.
+5. Émargement collaborateur puis validation manager.
+6. Création et préparation d'un entretien.
+7. Autoévaluation et évaluation manager.
+8. Validation d'un entretien et export PDF.
+9. Transformation d'un souhait de formation validé en formation à suivre.
+10. Consultation et modification autorisée du planning.
+11. Changement des cinq langues.
+12. Consultation des rapports selon les droits.
+13. Consultation des actualités sourcées.
+14. Candidature avec CV et lettre de motivation.
+15. Cooptation et alerte d'emploi.
+16. Retrait visible du module EVP sans régression.
+17. Navigation dans l'organigramme.
+18. Chatbot personnalisé avec respect des droits.
+19. Affichage sur ordinateur et tablette.
+20. Conservation des fonctionnalités existantes.
+
+Utilise des données de test pour les opérations qui modifient des informations.
+
+Pour chaque test, indique s'il a été réellement exécuté, réussi, échoué ou non réalisable, et pourquoi.
+
+---
+
+# LIVRABLE FINAL ET TABLEAU DE SYNTHÈSE
+
+À la fin, présente un rapport clair et compréhensible par un groupe d'étudiantes de Master 2 RH.
+
+Fournis un tableau au format suivant :
+
+| Chantier | État initial | Modification réalisée | Tests effectués | Statut |
+|---|---|---|---|---|
+| Compte multi-profils | À vérifier | À renseigner | À renseigner | À renseigner |
+| Formation | À vérifier | À renseigner | À renseigner | À renseigner |
+| Collaborateurs | À vérifier | À renseigner | À renseigner | À renseigner |
+| Entretiens | À vérifier | À renseigner | À renseigner | À renseigner |
+| Temps et absences | À vérifier | À renseigner | À renseigner | À renseigner |
+| Multilingue | À vérifier | À renseigner | À renseigner | À renseigner |
+| Identité graphique | À vérifier | À renseigner | À renseigner | À renseigner |
+| Reporting | À vérifier | À renseigner | À renseigner | À renseigner |
+| Actualités RH | À vérifier | À renseigner | À renseigner | À renseigner |
+| Recrutement | À vérifier | À renseigner | À renseigner | À renseigner |
+| Retrait EVP | À vérifier | À renseigner | À renseigner | À renseigner |
+| Organigramme | À vérifier | À renseigner | À renseigner | À renseigner |
+| Chatbot | À vérifier | À renseigner | À renseigner | À renseigner |
+
+Ajoute une ligne détaillée pour chaque modification importante.
+
+Le rapport doit aussi préciser :
+
+- Les fonctionnalités réellement réalisées.
+- Les fonctionnalités déjà présentes et conservées.
+- Les problèmes rencontrés.
+- Les corrections apportées.
+- Les tests exécutés et leurs résultats.
+- Les migrations Supabase proposées ou réalisées.
+- Les limites éventuelles.
+- Les opérations restant à valider.
+- Les commits Git correspondants.
+- L'état de préparation à une prévisualisation Vercel.
+
+Prépare également les éléments nécessaires au journal de prompts universitaire : date, outil, prompt exact, résultat brut, problèmes, correction éventuelle, résultat final et apprentissage. Ne crée aucune interaction ou validation fictive.
+
+# INSTRUCTION FINALE
+
+Je veux que tu transformes notre application SIRH existante en une plateforme RH professionnelle, moderne, complète et véritablement agréable à utiliser.
+
+**Respecte toutes les modifications du document joint, sans supprimer les fonctionnalités existantes qui restent utiles.**
+
+Les priorités sont :
+
+1. La fiabilité des droits et des données.
+2. Le fonctionnement réel des modules métier.
+3. La simplicité des parcours.
+4. La qualité de l'interface et de l'expérience utilisateur.
+5. La sécurité.
+6. Les tests et la traçabilité.
+
+Réalise les modifications directement dans le projet ouvert, dans les limites des accès disponibles.
+
+Ne modifie pas l'application en production sans mon autorisation.
+
+Je veux un résultat réellement fonctionnel et un bilan honnête de ce qui aura été réalisé, testé et validé.

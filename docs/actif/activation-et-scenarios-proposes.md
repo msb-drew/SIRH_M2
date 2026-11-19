@@ -45,3 +45,7 @@ Sept groupes de vérifications réelles ont réussi dans `private/actif/main-pro
 La comparaison après insertion confirme, ligne par ligne, la conservation exacte des 1 001 dossiers, des 1 000 rattachements et des six formations présents dans la sauvegarde. Les nouvelles valeurs sont respectivement 1 005, 1 001 et 36. Preuve privée : `private/actif/preservation-report.json`.
 
 L’invitation initiale du nouveau compte a été consommée par la recette à usage unique. Aucun mot de passe n’a été défini par l’agent. Un nouveau lien d’activation personnel doit être préparé pour la livraison. La connexion par mot de passe de ce compte ne peut être déclarée testée avant que sa titulaire ait choisi le sien. Les autres comptes de test et leurs mots de passe sont inchangés. Aucun deuxième compte Auth n’a été créé pour tester positivement les invitations manuelles ; les refus sont testés, le parcours positif reste à vérifier lorsque la création individuelle est voulue.
+
+## Complément exécuté après accord individuel
+
+L’utilisatrice a ensuite autorisé explicitement le compte COLLABORATEUR du seul dossier manuel fictif 99901. Le bouton d’invitation a créé ce compte et téléchargé son fichier privé ; le lien a été activé jusqu’à l’écran de choix personnel du mot de passe, sans saisie de nouveau mot de passe par l’agent. Les restrictions de dossier et de reporting ont été vérifiées. Le contrôle en base retrouve désormais 1 002 rattachements : 99001 conserve trois profils et 99901 possède uniquement COLLABORATEUR. La sauvegarde après le premier lot reste conservée.

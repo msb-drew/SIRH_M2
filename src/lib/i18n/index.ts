@@ -21,6 +21,7 @@ export function browserLocale(header:string|null):Locale{
 /** Translate only known generated templates; personal text is kept verbatim. */
 function generatedMessage(key:string,locale:Locale):string|null{
  const line=/^Ligne (\d+) : (.*)$/.exec(key);if(line)return translate('Ligne {line} : {detail}',locale,{line:line[1],detail:translate(line[2].replace(/\.$/,''),locale)});
+ const hr=/^Votre demande RH : (.+)$/.exec(key);if(hr)return translate('Votre demande RH : {status}',locale,{status:translate(hr[1],locale)});
  const patterns:[RegExp,string,string[]][]=[
  [/^Colonne obligatoire absente : (.+)$/,'Colonne obligatoire absente : {field}',['field']],
  [/^champ (.+) manquant$/,'champ {field} manquant',['field']],

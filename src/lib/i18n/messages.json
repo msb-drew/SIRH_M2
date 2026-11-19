@@ -9833,5 +9833,587 @@
     "ar": "مقابلات تقييمي خلال الأيام السبعة المقبلة",
     "es": "Mis entrevistas en los próximos siete días",
     "zh-Hans": "未来七天内我的考核面谈"
+  },
+  "Campagne réservée aux RH et managers": {
+    "en": "Campaigns are restricted to HR and managers",
+    "ar": "الحملات متاحة للموارد البشرية والمديرين فقط",
+    "es": "Campañas reservadas a RR. HH. y responsables",
+    "zh-Hans": "考核周期仅限人力资源人员和经理操作"
+  },
+  "Intitulé ou dates de campagne invalides": {
+    "en": "Invalid campaign title or dates",
+    "ar": "عنوان الحملة أو تواريخها غير صالحة",
+    "es": "Título o fechas de campaña no válidos",
+    "zh-Hans": "考核周期标题或日期无效"
+  },
+  "Aucun collaborateur autorisé ne correspond à cette population": {
+    "en": "No authorized employee matches this population",
+    "ar": "لا يوجد موظف مصرح به يطابق هذه الفئة",
+    "es": "Ningún empleado autorizado coincide con esta población",
+    "zh-Hans": "授权范围内没有符合该群体条件的员工"
+  },
+  "Planification non autorisée": {
+    "en": "Scheduling is not permitted",
+    "ar": "غير مصرح بالجدولة",
+    "es": "Planificación no autorizada",
+    "zh-Hans": "无权安排日程"
+  },
+  "Date et heure requises": {
+    "en": "Date and time are required",
+    "ar": "التاريخ والوقت مطلوبان",
+    "es": "Fecha y hora obligatorias",
+    "zh-Hans": "必须填写日期和时间"
+  },
+  "Affectation de l’évaluateur réservée aux RH": {
+    "en": "Only HR can assign the reviewer",
+    "ar": "تعيين المقيّم متاح للموارد البشرية فقط",
+    "es": "La asignación del evaluador está reservada a RR. HH.",
+    "zh-Hans": "只有人力资源人员可以指定评估人"
+  },
+  "Cet entretien n’est pas modifiable par votre profil": {
+    "en": "Your profile cannot edit this review",
+    "ar": "ملفك لا يسمح بتعديل هذه المقابلة",
+    "es": "Tu perfil no puede modificar esta entrevista",
+    "zh-Hans": "您的角色无权修改此考核"
+  },
+  "Format des compétences ou objectifs invalide": {
+    "en": "Invalid skills or objectives format",
+    "ar": "تنسيق المهارات أو الأهداف غير صالح",
+    "es": "Formato de competencias u objetivos no válido",
+    "zh-Hans": "能力或目标格式无效"
+  },
+  "Compétences : note de 1 à 5 et commentaire limité à 2000 caractères": {
+    "en": "Skills require a rating from 1 to 5 and comments up to 2,000 characters",
+    "ar": "المهارات تتطلب درجة من 1 إلى 5 وتعليقاً لا يتجاوز 2000 حرف",
+    "es": "Competencias: nota de 1 a 5 y comentario de hasta 2000 caracteres",
+    "zh-Hans": "能力评分须为 1 至 5 分，评语不超过 2000 字符"
+  },
+  "Identifiant d’objectif invalide ou dupliqué": {
+    "en": "Invalid or duplicate objective ID",
+    "ar": "معرّف هدف غير صالح أو مكرر",
+    "es": "Identificador de objetivo no válido o duplicado",
+    "zh-Hans": "目标编号无效或重复"
+  },
+  "Complétez chaque objectif, indicateur, échéance et pondération": {
+    "en": "Complete every objective, measure, deadline and weight",
+    "ar": "أكمل كل هدف ومؤشر وموعد ووزن",
+    "es": "Completa cada objetivo, indicador, plazo y ponderación",
+    "zh-Hans": "请填写每项目标、衡量指标、截止日期和权重"
+  },
+  "Pour soumettre : bilan, évaluation globale et 3 à 5 objectifs dont les poids totalisent 100 %": {
+    "en": "To submit: a summary, overall assessment and 3–5 objectives with weights totaling 100%",
+    "ar": "للإرسال: حصيلة وتقييم شامل و3 إلى 5 أهداف بأوزان مجموعها 100%",
+    "es": "Para enviar: balance, evaluación global y de 3 a 5 objetivos cuyas ponderaciones sumen el 100 %",
+    "zh-Hans": "提交前请填写总结、总体评价及 3 至 5 项目标，权重合计为 100%"
+  },
+  "Évaluez toutes les compétences du dossier collaborateur": {
+    "en": "Rate every skill in the employee file",
+    "ar": "قيّم كل المهارات في ملف الموظف",
+    "es": "Evalúa todas las competencias del expediente del empleado",
+    "zh-Hans": "请评估员工档案中的全部能力"
+  },
+  "Vous ne pouvez modifier que votre entretien non signé": {
+    "en": "You can only edit your own unsigned review",
+    "ar": "يمكنك تعديل مقابلتك غير الموقعة فقط",
+    "es": "Solo puedes modificar tu propia entrevista sin firmar",
+    "zh-Hans": "您只能修改自己尚未签署的考核"
+  },
+  "Un champ dépasse 10000 caractères": {
+    "en": "A field exceeds 10,000 characters",
+    "ar": "أحد الحقول يتجاوز 10000 حرف",
+    "es": "Un campo supera los 10000 caracteres",
+    "zh-Hans": "某字段超过 10000 字符"
+  },
+  "Confirmez explicitement un entretien soumis": {
+    "en": "Explicitly confirm a submitted review",
+    "ar": "أكّد صراحةً مقابلة تقييم مرسلة",
+    "es": "Confirma expresamente una entrevista enviada",
+    "zh-Hans": "请明确确认已提交的考核"
+  },
+  "Le collaborateur doit d’abord confirmer Vu et approuvé": {
+    "en": "The employee must first confirm Read and approved",
+    "ar": "يجب أن يؤكد الموظف أولاً الاطلاع والموافقة",
+    "es": "El empleado debe confirmar primero «Leído y aprobado»",
+    "zh-Hans": "员工须先确认“已阅并同意”"
+  },
+  "Signature non autorisée": {
+    "en": "Signing is not permitted",
+    "ar": "التوقيع غير مصرح به",
+    "es": "Firma no autorizada",
+    "zh-Hans": "无权签署"
+  },
+  "Objectif, statut ou note invalide": {
+    "en": "Invalid objective, status or rating",
+    "ar": "هدف أو حالة أو درجة غير صالحة",
+    "es": "Objetivo, estado o nota no válidos",
+    "zh-Hans": "目标、状态或评分无效"
+  },
+  "Les objectifs doivent d’abord être soumis par le manager": {
+    "en": "The manager must submit the objectives first",
+    "ar": "يجب أن يرسل المدير الأهداف أولاً",
+    "es": "El responsable debe enviar primero los objetivos",
+    "zh-Hans": "经理须先提交目标"
+  },
+  "Mise à jour non autorisée": {
+    "en": "Update not permitted",
+    "ar": "التحديث غير مصرح به",
+    "es": "Actualización no autorizada",
+    "zh-Hans": "无权更新"
+  },
+  "Potentiel : validation RH et justification requises": {
+    "en": "Potential requires HR approval and a justification",
+    "ar": "الإمكانات تتطلب موافقة الموارد البشرية وتبريراً",
+    "es": "Potencial: validación de RR. HH. y justificación obligatorias",
+    "zh-Hans": "潜力评估须经人力资源人员确认并填写理由"
+  },
+  "Destinataire non autorisé": {
+    "en": "Recipient is not authorized",
+    "ar": "المستلم غير مصرح به",
+    "es": "Destinatario no autorizado",
+    "zh-Hans": "收件人不在授权范围内"
+  },
+  "Le destinataire doit appartenir à votre équipe": {
+    "en": "The recipient must belong to your team",
+    "ar": "يجب أن يكون المستلم من فريقك",
+    "es": "El destinatario debe pertenecer a tu equipo",
+    "zh-Hans": "收件人须属于您的团队"
+  },
+  "Complétez le sujet et les deux questions": {
+    "en": "Complete the subject and both questions",
+    "ar": "أكمل الموضوع والسؤالين",
+    "es": "Completa el asunto y las dos preguntas",
+    "zh-Hans": "请填写主题和两个问题"
+  },
+  "Réponse non autorisée ou déjà enregistrée": {
+    "en": "Reply not permitted or already recorded",
+    "ar": "الرد غير مصرح به أو مسجل سابقاً",
+    "es": "Respuesta no autorizada o ya registrada",
+    "zh-Hans": "无权回复，或回复已保存"
+  },
+  "Répondez aux deux questions, dans la limite de 5000 caractères": {
+    "en": "Answer both questions, with no more than 5,000 characters",
+    "ar": "أجب عن السؤالين في حدود 5000 حرف",
+    "es": "Responde a las dos preguntas, con un máximo de 5000 caracteres",
+    "zh-Hans": "请回答两个问题，每个回答不超过 5000 字符"
+  },
+  "Formation et motif requis": {
+    "en": "Course and reason are required",
+    "ar": "التدريب والسبب مطلوبان",
+    "es": "Formación y motivo obligatorios",
+    "zh-Hans": "必须选择培训并填写理由"
+  },
+  "Formation indisponible": {
+    "en": "Course unavailable",
+    "ar": "التدريب غير متاح",
+    "es": "Formación no disponible",
+    "zh-Hans": "培训不可用"
+  },
+  "L’entretien doit être le vôtre": {
+    "en": "The review must be your own",
+    "ar": "يجب أن تكون المقابلة خاصة بك",
+    "es": "La entrevista debe ser la tuya",
+    "zh-Hans": "须选择您自己的考核"
+  },
+  "Vous avez déjà une demande en attente pour cette formation": {
+    "en": "You already have a pending request for this course",
+    "ar": "لديك طلب معلق لهذا التدريب بالفعل",
+    "es": "Ya tienes una solicitud pendiente para esta formación",
+    "zh-Hans": "您已有该培训的待处理申请"
+  },
+  "Décision non autorisée": {
+    "en": "Decision not permitted",
+    "ar": "القرار غير مصرح به",
+    "es": "Decisión no autorizada",
+    "zh-Hans": "无权作出决定"
+  },
+  "Le motif de refus est obligatoire": {
+    "en": "A reason is required when declining",
+    "ar": "سبب الرفض إلزامي",
+    "es": "El motivo del rechazo es obligatorio",
+    "zh-Hans": "拒绝时必须填写原因"
+  },
+  "Seule votre inscription confirmée permet un émargement": {
+    "en": "Only your confirmed enrolment allows attendance declaration",
+    "ar": "لا يمكن إعلان الحضور إلا لتسجيلك المؤكد",
+    "es": "Solo tu inscripción confirmada permite declarar la asistencia",
+    "zh-Hans": "只有本人已确认的报名才能申报出勤"
+  },
+  "Émargement réservé au présentiel, le jour de la session ou dans les 30 jours suivants": {
+    "en": "Attendance declaration is for in-person courses, on the session date or within 30 days afterwards",
+    "ar": "إعلان الحضور للتدريب الحضوري، يوم الجلسة أو خلال الثلاثين يوماً التالية",
+    "es": "La declaración de asistencia se limita al formato presencial, el día de la sesión o en los 30 días siguientes",
+    "zh-Hans": "出勤申报仅适用于面授课程，可于当天或其后 30 天内提交"
+  },
+  "Votre présence a déjà été déclarée": {
+    "en": "Your attendance has already been declared",
+    "ar": "تم إعلان حضورك بالفعل",
+    "es": "Tu asistencia ya ha sido declarada",
+    "zh-Hans": "您的出勤已申报"
+  },
+  "Validation de présence non autorisée": {
+    "en": "Attendance approval not permitted",
+    "ar": "تأكيد الحضور غير مصرح به",
+    "es": "Validación de asistencia no autorizada",
+    "zh-Hans": "无权确认出勤"
+  },
+  "Indiquez le motif de contestation": {
+    "en": "Provide the reason for disputing attendance",
+    "ar": "اذكر سبب الاعتراض",
+    "es": "Indica el motivo de la impugnación",
+    "zh-Hans": "请填写出勤异议原因"
+  },
+  "Complétez l’objet et le message": {
+    "en": "Complete the subject and message",
+    "ar": "أكمل الموضوع والرسالة",
+    "es": "Completa el asunto y el mensaje",
+    "zh-Hans": "请填写主题和消息"
+  },
+  "Réservé au support RH": {
+    "en": "Restricted to HR support",
+    "ar": "متاح لدعم الموارد البشرية فقط",
+    "es": "Reservado al soporte de RR. HH.",
+    "zh-Hans": "仅限人力资源支持人员"
+  },
+  "Statut et réponse requis": {
+    "en": "Status and reply are required",
+    "ar": "الحالة والرد مطلوبان",
+    "es": "Estado y respuesta obligatorios",
+    "zh-Hans": "必须填写状态和回复"
+  },
+  "Budget annuel : contrôle RH et montant positif requis": {
+    "en": "Annual budget requires HR authorization and a non-negative amount",
+    "ar": "الميزانية السنوية تتطلب تفويض الموارد البشرية ومبلغاً غير سالب",
+    "es": "Presupuesto anual: autorización de RR. HH. e importe no negativo obligatorios",
+    "zh-Hans": "年度预算须由人力资源人员操作，金额不得为负"
+  },
+  "Règle de formation : validation RH et justification requises": {
+    "en": "Training rule requires HR authorization and a justification",
+    "ar": "قاعدة التدريب تتطلب موافقة الموارد البشرية وتبريراً",
+    "es": "Regla de formación: validación de RR. HH. y justificación obligatorias",
+    "zh-Hans": "培训规则须经人力资源人员确认并填写理由"
+  },
+  "Création réservée aux RH": {
+    "en": "Only HR can create this record",
+    "ar": "الإنشاء متاح للموارد البشرية فقط",
+    "es": "Creación reservada a RR. HH.",
+    "zh-Hans": "仅限人力资源人员创建"
+  },
+  "Formulaire invalide": {
+    "en": "Invalid form",
+    "ar": "نموذج غير صالح",
+    "es": "Formulario no válido",
+    "zh-Hans": "表单无效"
+  },
+  "Matricule positif et adresse e-mail valide requis": {
+    "en": "A positive employee ID and valid email are required",
+    "ar": "رقم موظف موجب وبريد إلكتروني صالح مطلوبان",
+    "es": "Identificador positivo y correo válido obligatorios",
+    "zh-Hans": "须填写正数员工编号和有效邮箱"
+  },
+  "Ce matricule ou cette adresse e-mail existe déjà": {
+    "en": "This employee ID or email already exists",
+    "ar": "رقم الموظف أو البريد الإلكتروني موجود بالفعل",
+    "es": "Este identificador o correo ya existe",
+    "zh-Hans": "此员工编号或邮箱已存在"
+  },
+  "Confirmez explicitement l’attribution du rôle administrateur RH": {
+    "en": "Explicitly confirm granting the HR administrator role",
+    "ar": "أكّد صراحةً منح دور مسؤول الموارد البشرية",
+    "es": "Confirma expresamente la asignación del perfil de administrador de RR. HH.",
+    "zh-Hans": "请明确确认授予人力资源管理员角色"
+  },
+  "Nom, prénom, service et poste requis": {
+    "en": "Last name, first name, department and job title are required",
+    "ar": "الاسم واللقب والقسم والمنصب مطلوبة",
+    "es": "Apellidos, nombre, departamento y puesto obligatorios",
+    "zh-Hans": "须填写姓、名、部门和职位"
+  },
+  "Sélectionnez un manager existant": {
+    "en": "Select an existing manager",
+    "ar": "اختر مديراً موجوداً",
+    "es": "Selecciona un responsable existente",
+    "zh-Hans": "请选择已有经理"
+  },
+  "Vérifiez les dates, le salaire et le taux de temps de travail": {
+    "en": "Check dates, salary and working-time ratio",
+    "ar": "تحقّق من التواريخ والراتب ونسبة وقت العمل",
+    "es": "Verifica las fechas, el salario y la proporción de jornada",
+    "zh-Hans": "请核对日期、工资和工时比例"
+  },
+  "La date de fin du CDD est obligatoire": {
+    "en": "A fixed-term contract requires an end date",
+    "ar": "تاريخ نهاية العقد المحدد المدة إلزامي",
+    "es": "La fecha de fin del contrato temporal es obligatoria",
+    "zh-Hans": "定期合同必须填写结束日期"
+  },
+  "La fin du contrat doit suivre l’embauche": {
+    "en": "The contract end must be after the hire date",
+    "ar": "يجب أن تكون نهاية العقد بعد التوظيف",
+    "es": "El fin del contrato debe ser posterior a la contratación",
+    "zh-Hans": "合同结束日期须晚于入职日期"
+  },
+  "Attribution RH : autre collaborateur, confirmation et justification nécessaires": {
+    "en": "HR grant requires another employee, confirmation and justification",
+    "ar": "منح صلاحية الموارد البشرية يتطلب موظفاً آخر وتأكيداً وتبريراً",
+    "es": "La asignación de RR. HH. requiere otro empleado, confirmación y justificación",
+    "zh-Hans": "授予人力资源角色须选择其他员工，明确确认并填写理由"
+  },
+  "Vérifiez l’appartenance effective au service RH": {
+    "en": "Verify actual membership of the HR department",
+    "ar": "تحقّق من الانتماء الفعلي لقسم الموارد البشرية",
+    "es": "Verifica la pertenencia real al departamento de RR. HH.",
+    "zh-Hans": "请核实是否确实属于人力资源部门"
+  },
+  "Ce collaborateur ne possède pas encore de compte activé": {
+    "en": "This employee has no activated account yet",
+    "ar": "هذا الموظف لا يملك حساباً مفعلاً بعد",
+    "es": "Este empleado aún no tiene una cuenta activada",
+    "zh-Hans": "此员工尚无已激活账户"
+  },
+  "Notification inaccessible": {
+    "en": "Notification unavailable",
+    "ar": "الإشعار غير متاح",
+    "es": "Notificación no accesible",
+    "zh-Hans": "无权访问通知"
+  },
+  "Langue non prise en charge": {
+    "en": "Unsupported language",
+    "ar": "لغة غير مدعومة",
+    "es": "Idioma no compatible",
+    "zh-Hans": "不支持该语言"
+  },
+  "Planning hors de votre périmètre": {
+    "en": "Calendar outside your authorized scope",
+    "ar": "الجدول خارج نطاق صلاحياتك",
+    "es": "Calendario fuera de tu ámbito autorizado",
+    "zh-Hans": "日程超出您的授权范围"
+  },
+  "Date, demi-journée, durée ou commentaire invalide": {
+    "en": "Invalid date, half-day, duration or comment",
+    "ar": "تاريخ أو نصف يوم أو مدة أو تعليق غير صالح",
+    "es": "Fecha, media jornada, duración o comentario no válidos",
+    "zh-Hans": "日期、半天时段、时长或备注无效"
+  },
+  "Période clôturée : seule une correction RH motivée est autorisée": {
+    "en": "Closed period: only a justified HR correction is allowed",
+    "ar": "الفترة مغلقة: يُسمح فقط بتصحيح مبرر من الموارد البشرية",
+    "es": "Periodo cerrado: solo se permite una corrección justificada de RR. HH.",
+    "zh-Hans": "期间已关闭：仅允许人力资源人员进行有理由的更正"
+  },
+  "Une absence validée couvre déjà cette journée ou demi-journée": {
+    "en": "Approved leave already covers this day or half-day",
+    "ar": "غياب معتمد يغطي هذا اليوم أو نصف اليوم بالفعل",
+    "es": "Una ausencia validada ya cubre este día o media jornada",
+    "zh-Hans": "已有获批缺勤覆盖该天或半天"
+  },
+  "Cette saisie n’est plus modifiable": {
+    "en": "This entry can no longer be edited",
+    "ar": "لم يعد بالإمكان تعديل هذا الإدخال",
+    "es": "Este registro ya no se puede modificar",
+    "zh-Hans": "此记录已无法修改"
+  },
+  "La journée initiale est clôturée": {
+    "en": "The original day is closed",
+    "ar": "اليوم الأصلي مغلق",
+    "es": "El día original está cerrado",
+    "zh-Hans": "原日期已关闭"
+  },
+  "Une saisie identique existe déjà sur cette période": {
+    "en": "An identical entry already exists for this period",
+    "ar": "يوجد إدخال مماثل لهذه الفترة بالفعل",
+    "es": "Ya existe un registro idéntico en este periodo",
+    "zh-Hans": "该期间已存在相同记录"
+  },
+  "La période est clôturée": {
+    "en": "The period is closed",
+    "ar": "الفترة مغلقة",
+    "es": "El periodo está cerrado",
+    "zh-Hans": "期间已关闭"
+  },
+  "Motif de refus requis": {
+    "en": "A reason for declining is required",
+    "ar": "سبب الرفض مطلوب",
+    "es": "Motivo del rechazo obligatorio",
+    "zh-Hans": "必须填写拒绝原因"
+  },
+  "Annulation non autorisée ou motif incomplet": {
+    "en": "Cancellation not permitted or reason incomplete",
+    "ar": "الإلغاء غير مصرح به أو السبب غير مكتمل",
+    "es": "Cancelación no autorizada o motivo incompleto",
+    "zh-Hans": "无权取消，或原因不完整"
+  },
+  "Une saisie validée ou clôturée nécessite une correction RH": {
+    "en": "An approved or closed entry requires an HR correction",
+    "ar": "الإدخال المعتمد أو المغلق يتطلب تصحيحاً من الموارد البشرية",
+    "es": "Un registro validado o cerrado requiere una corrección de RR. HH.",
+    "zh-Hans": "已批准或已关闭的记录须由人力资源人员更正"
+  },
+  "Publication réservée aux RH": {
+    "en": "Only HR can publish",
+    "ar": "النشر متاح للموارد البشرية فقط",
+    "es": "Publicación reservada a RR. HH.",
+    "zh-Hans": "仅限人力资源人员发布"
+  },
+  "Source HTTPS et date de publication réelle requises": {
+    "en": "An HTTPS source and its actual publication date are required",
+    "ar": "مصدر HTTPS وتاريخ نشره الفعلي مطلوبان",
+    "es": "Fuente HTTPS y fecha real de publicación obligatorias",
+    "zh-Hans": "须填写 HTTPS 来源及其真实发布日期"
+  },
+  "Confirmez la vérification de la source avant publication": {
+    "en": "Confirm source verification before publishing",
+    "ar": "أكّد التحقق من المصدر قبل النشر",
+    "es": "Confirma la verificación de la fuente antes de publicar",
+    "zh-Hans": "发布前请确认已核实来源"
+  },
+  "Actualité introuvable": {
+    "en": "News item not found",
+    "ar": "الخبر غير موجود",
+    "es": "Noticia no encontrada",
+    "zh-Hans": "未找到资讯"
+  },
+  "Demande de candidature invalide": {
+    "en": "Invalid application request",
+    "ar": "طلب ترشح غير صالح",
+    "es": "Solicitud de candidatura no válida",
+    "zh-Hans": "求职申请无效"
+  },
+  "Cette offre n’accepte pas de candidature actuellement": {
+    "en": "This vacancy is not currently accepting applications",
+    "ar": "هذا العرض لا يقبل الترشحات حالياً",
+    "es": "Esta oferta no acepta candidaturas actualmente",
+    "zh-Hans": "此职位目前不接受申请"
+  },
+  "Nom, prénom et e-mail du candidat requis": {
+    "en": "Candidate last name, first name and email are required",
+    "ar": "اسم المرشح ولقبه وبريده الإلكتروني مطلوبة",
+    "es": "Apellidos, nombre y correo del candidato obligatorios",
+    "zh-Hans": "须填写候选人的姓、名和邮箱"
+  },
+  "Vous avez déjà une candidature ou un brouillon pour cette offre": {
+    "en": "You already have an application or draft for this vacancy",
+    "ar": "لديك ترشح أو مسودة لهذا العرض بالفعل",
+    "es": "Ya tienes una candidatura o borrador para esta oferta",
+    "zh-Hans": "您已有此职位的申请或草稿"
+  },
+  "Dépôt réservé à votre propre brouillon": {
+    "en": "Uploads are restricted to your own draft",
+    "ar": "رفع الملفات متاح لمسودتك الخاصة فقط",
+    "es": "Solo puedes subir archivos a tu propio borrador",
+    "zh-Hans": "仅可向自己的草稿上传文件"
+  },
+  "Fichier PDF, PNG ou JPEG de 4 Mo maximum requis": {
+    "en": "A PDF, PNG or JPEG file up to 4 MB is required",
+    "ar": "ملف PDF أو PNG أو JPEG لا يتجاوز 4 ميغابايت مطلوب",
+    "es": "Se requiere un PDF, PNG o JPEG de hasta 4 MB",
+    "zh-Hans": "须上传不超过 4 MB 的 PDF、PNG 或 JPEG 文件"
+  },
+  "Fichier non reçu ou confirmation non autorisée": {
+    "en": "File not received or confirmation not permitted",
+    "ar": "لم يتم استلام الملف أو التأكيد غير مصرح به",
+    "es": "Archivo no recibido o confirmación no autorizada",
+    "zh-Hans": "未收到文件，或无权确认"
+  },
+  "Confirmez l’envoi de votre propre brouillon": {
+    "en": "Confirm submitting your own draft",
+    "ar": "أكّد إرسال مسودتك الخاصة",
+    "es": "Confirma el envío de tu propio borrador",
+    "zh-Hans": "请确认提交自己的草稿"
+  },
+  "Cette offre n’accepte plus de candidature": {
+    "en": "This vacancy no longer accepts applications",
+    "ar": "هذا العرض لم يعد يقبل الترشحات",
+    "es": "Esta oferta ya no acepta candidaturas",
+    "zh-Hans": "此职位已停止接受申请"
+  },
+  "Déposez votre CV et votre lettre de motivation avant l’envoi": {
+    "en": "Upload your CV and cover letter before submitting",
+    "ar": "أرفق سيرتك الذاتية ورسالة التحفيز قبل الإرسال",
+    "es": "Sube tu CV y carta de motivación antes de enviar",
+    "zh-Hans": "提交前请上传简历和求职信"
+  },
+  "Une candidature pour cette personne et cette offre existe déjà": {
+    "en": "An application for this person and vacancy already exists",
+    "ar": "يوجد ترشح لهذه الشخص ولهذا العرض بالفعل",
+    "es": "Ya existe una candidatura de esta persona para esta oferta",
+    "zh-Hans": "此人已有该职位的申请"
+  },
+  "Critères d’alerte invalides": {
+    "en": "Invalid alert criteria",
+    "ar": "معايير التنبيه غير صالحة",
+    "es": "Criterios de alerta no válidos",
+    "zh-Hans": "提醒条件无效"
+  },
+  "Alerte inaccessible": {
+    "en": "Alert unavailable",
+    "ar": "التنبيه غير متاح",
+    "es": "Alerta no accesible",
+    "zh-Hans": "无权访问提醒"
+  },
+  "Rattachement administratif réservé au service d’invitation": {
+    "en": "Administrative linking is restricted to the invitation service",
+    "ar": "الربط الإداري متاح لخدمة الدعوات فقط",
+    "es": "Vinculación administrativa reservada al servicio de invitaciones",
+    "zh-Hans": "账户关联仅限邀请服务操作"
+  },
+  "Administrateur RH vérifié requis": {
+    "en": "A verified HR administrator is required",
+    "ar": "مسؤول موارد بشرية متحقق منه مطلوب",
+    "es": "Se requiere un administrador de RR. HH. verificado",
+    "zh-Hans": "须由已核实的人力资源管理员操作"
+  },
+  "Identité ou provenance de l’invitation invalide": {
+    "en": "Invalid invitation identity or source",
+    "ar": "هوية الدعوة أو مصدرها غير صالح",
+    "es": "Identidad u origen de la invitación no válidos",
+    "zh-Hans": "邀请身份或来源无效"
+  },
+  "Un compte est déjà rattaché à cette identité": {
+    "en": "An account is already linked to this identity",
+    "ar": "يوجد حساب مرتبط بهذه الهوية بالفعل",
+    "es": "Ya hay una cuenta vinculada a esta identidad",
+    "zh-Hans": "此身份已关联账户"
+  },
+  "Exception multi-profils limitée au compte pédagogique Noria": {
+    "en": "The multi-profile exception is limited to the Noria teaching account",
+    "ar": "استثناء الملفات المتعددة مخصص لحساب نوريا التعليمي فقط",
+    "es": "La excepción de perfiles múltiples se limita a la cuenta didáctica Noria",
+    "zh-Hans": "多角色例外仅限 Noria 教学账户"
+  },
+  "Invitation ordinaire limitée aux dossiers manuels": {
+    "en": "Ordinary invitations are limited to manually created files",
+    "ar": "الدعوات العادية مخصصة للملفات المنشأة يدوياً",
+    "es": "Las invitaciones ordinarias se limitan a expedientes creados manualmente",
+    "zh-Hans": "常规邀请仅限手工创建的档案"
+  },
+  "Sessions confirmées prévues aujourd’hui, selon la date de Paris.": {
+    "en": "Confirmed sessions taking place today, using the Paris date.",
+    "ar": "الجلسات المؤكدة المقررة اليوم حسب تاريخ باريس.",
+    "es": "Sesiones confirmadas previstas hoy, según la fecha de París.",
+    "zh-Hans": "按巴黎日期安排在今天的已确认培训场次。"
+  },
+  "Dernière réalisation :": {
+    "en": "Last completion:",
+    "ar": "آخر إتمام:",
+    "es": "Última realización:",
+    "zh-Hans": "上次完成："
+  },
+  "Nouvelle demande RH à traiter": {
+    "en": "New HR request to process",
+    "ar": "طلب موارد بشرية جديد للمعالجة",
+    "es": "Nueva solicitud de RR. HH. pendiente",
+    "zh-Hans": "有新的人事申请待处理"
+  },
+  "Votre demande RH : {status}": {
+    "en": "Your HR request: {status}",
+    "ar": "طلبك للموارد البشرية: {status}",
+    "es": "Tu solicitud de RR. HH.: {status}",
+    "zh-Hans": "您的人事申请：{status}"
+  },
+  "Un justificatif confidentiel a été déposé. Son contenu est réservé au salarié et aux RH.": {
+    "en": "A confidential supporting document was uploaded. Only the employee and HR can view its contents.",
+    "ar": "تم إيداع مستند إثبات سري. محتواه متاح للموظف والموارد البشرية فقط.",
+    "es": "Se ha subido un justificante confidencial. Su contenido está reservado al empleado y a RR. HH.",
+    "zh-Hans": "已上传机密证明文件。仅员工本人和人力资源人员可查看内容。"
   }
 }
