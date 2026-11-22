@@ -104,9 +104,17 @@ Le module EVP est masqué et ses actions bloquées dans ACTIF, tout en conservan
 Preview ACTIF construite et testée : [ouvrir Noria RH](https://sirh-m2-i0668ppk3-msb-drew-team.vercel.app/connexion). Code publié : 2491db3, environnement Preview. L’exception limitée à ce domaine est autorisée et appliquée : accès vérifié sans compte Vercel, connexion SIRH obligatoire. La production et le partage V2 sont conservés.
 
 
+## Noria — conversation unifiée
+
+Version actuelle : [Preview Noria](https://sirh-m2-qt29w11qr-msb-drew-team.vercel.app/connexion), code `2eb3dac`, environnement Preview du projet existant. Accès sans compte Vercel autorisé pour ce seul domaine, connexion SIRH obligatoire ; production et anciens liens conservés.
+
+Les deux blocs d’accueil ont été retirés. La bulle flottante réunit les réponses RH et le microphone dans un seul formulaire : la voix prépare un brouillon modifiable et seul Envoyer consulte le serveur. Ticketing, comptes, mots de passe et base de démonstration inchangés. Aucun changement de schéma. Voir le [rapport détaillé et les fichiers modifiés](docs/noria-conversation/livraison.md) et le [journal de prompts](docs/noria-conversation/journal-prompts.md).
+
+Validation : build réussi, 68 tests unitaires, dix groupes HTTP en ligne sur trois profils et contrôles visuels ordinateur/tablette. La dictée réelle **n’est pas validée** : dans le navigateur intégré ChatGPT, la permission matérielle reste en attente. L’arrêt et la saisie textuelle fonctionnent. Tester une phrase parlée dans un onglet Chrome ou Edge à jour avant la soutenance ; aucun navigateur externe n’a été validé par cette recette.
+
 ## Assistant guidé et assistance RH
 
-La nouvelle extension conserve l’assistant existant et les démarches RH. Elle ajoute sur l’accueil trois commandes personnelles (solde CP, formations Excel, bulletin mensuel), avec Web Speech API lorsque le navigateur le permet et une saisie textuelle de secours. Aucun service d’IA payant ni enregistrement audio côté Noria. La reconnaissance parlée et la lecture sonore doivent encore être validées sur le navigateur de soutenance.
+La première extension ajoutait sur l’accueil trois commandes personnelles (solde CP, formations Excel, bulletin mensuel). La correction suivante les centralise dans la bulle Noria, décrite ci-dessous. Aucun service d’IA payant ni enregistrement audio côté Noria.
 
 Le module Assistance RH propose une création guidée, conversations, pièces privées, historique, notifications, traitement RH, habilitation manager explicite et KPI exportables. Migration 202611220001_support_rh.sql approuvée et appliquée uniquement à edlhjlnxtmagrsogoppa. Activer SIRH_SUPPORT_ENABLED=true seulement dans la Preview de ameliorations-sirh, avec les drapeaux ACTIF/V3 existants et la connexion de démonstration. Ne jamais appliquer cette migration à la production ou y activer ce module sans accord.
 

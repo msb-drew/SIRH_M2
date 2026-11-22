@@ -2,6 +2,14 @@
 
 Corrections du 22 novembre 2026, branche `ameliorations-sirh`. Aucun changement de schéma Supabase, aucune modification des données métier ou de la production. Les sessions de recette utilisent exclusivement `edlhjlnxtmagrsogoppa`.
 
+## Preview publiée
+
+[Ouvrir la nouvelle conversation Noria](https://sirh-m2-qt29w11qr-msb-drew-team.vercel.app/connexion). Projet Vercel existant `sirh-m2`, environnement **Preview**, déploiement `dpl_EVzo8Y5yv619ZGjyqxmMXWnVmhs4`, code `2eb3dacf35cf037e3a8fab2b02ff8f1a33117558`. Statut Ready, compilation Vercel en 47 secondes. Aucun nouveau projet, abonnement ou compte créé.
+
+L’utilisatrice a autorisé l’exception pour ce seul domaine ; elle a été appliquée. Contrôle HTTP sans cookie : `/connexion` retourne 200 et les pages accueil/ticketing redirigent en 307 vers la connexion SIRH. La production initiale et l’ancienne Preview `oqshmtbjs` retournent toujours 200. Les anciennes exceptions et le partage V2 sont conservés. Identifiants et mots de passe SIRH inchangés, conservés uniquement dans les fichiers privés existants.
+
+En ligne : **dix groupes HTTP réussis** sur la nouvelle API, dont les accueils des trois profils, les soldes comparés à la base, les refus d’accès et le ticketing. Connexion RH et réponses CP/bulletin également vérifiées dans l’interface HTTPS. Le microphone y reste en attente d’autorisation matérielle dans le navigateur intégré ; arrêt puis saisie du bulletin vérifiés. Aucune transcription parlée réelle validée.
+
 ## Résultats vérifiés avant déploiement
 
 | Élément | Correction effectuée | Test effectué | Résultat |
