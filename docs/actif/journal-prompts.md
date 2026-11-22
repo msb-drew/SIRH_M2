@@ -84,3 +84,13 @@ Le test externe sans cookie Vercel redirige encore en 302 vers le SSO. Le formul
 ## Accord de partage exécuté
 
 Réponse exacte reçue : « Oui, ouvrir uniquement cette Preview ». Le domaine i0668ppk3 a été confirmé dans les deux champs du formulaire Vercel, puis ajouté à la liste des exceptions. La liste conserve les deux anciennes exceptions ow2r7ak23 et f1jwltd50 ; le partage V2 reste présent. Une capture de résultat est conservée en privé. La partie navigateur a été clôturée après observation du résultat. Le test HTTP externe sans cookie retrouve /connexion en 200 avec Noria RH, et /tableau-de-bord en 307 vers /connexion SIRH, sans SSO Vercel. Aucune modification du code applicatif, de la base ou de la production dans cette étape.
+
+## Attribution RH demandée — vérification du 22 novembre 2026
+
+Demande explicite : « ajoute leur les droit admin », après la distinction entre service RH et profil applicatif. Périmètre : seuls les comptes du service RH de SIRH_M2_V3_DEMO (edlhjlnxtmagrsogoppa). Une sauvegarde fraîche des droits a précédé les appels à la procédure existante actif_grant_rh_profile, authentifiée par un compte RH habilité, avec justification et confirmation. Aucune migration ni modification de la production.
+
+Résultat contrôlé par lecture avant/après : 111 ajouts RH_ADMIN ; les 112 comptes du service RH disposent désormais de ce profil. Aucun rôle supprimé, aucun changement de droits hors service RH. Les profils Collaborateur et Manager précédents sont conservés. Les mots de passe et les autres colonnes du fichier privé des 1 000 comptes sont identiques ; seules 111 cellules de rôle ont changé. Le fichier privé ne figure pas dans Git.
+
+Tests authentifiés sur deux comptes nouvellement habilités : chacun voit les 1 005 dossiers sous RH_ADMIN et uniquement son propre dossier sous COLLABORATEUR. Le compte disposant aussi de MANAGER conserve son périmètre de trois dossiers sous ce profil. Connexion et déconnexion locale réussies. Les sessions déjà ouvertes doivent sélectionner le profil Administrateur RH ou se reconnecter. Aucun nouveau déploiement requis : l’application lit les profils persistés dans la base de démonstration. Ces nouveaux droits remplacent l’état antérieur pour ces comptes ; les résultats de recette plus anciens décrivent l’état à leur date.
+
+Preuves et sauvegardes conservées uniquement dans private/actif : before-rh-admin-grants-current.json, after-rh-admin-grants.json, rh-admin-grants-results.json, rh-admin-verification.json et copie du CSV avant changement.
