@@ -3,14 +3,21 @@ import {z} from 'zod';
 import {identity} from '@/lib/auth';
 import {requireActif} from '@/lib/actif-data';
 import {isSameRequestOrigin} from '@/lib/request-origin';
+import {answerCommand} from '@/lib/assistant-commands';
+import {voiceCommand} from '@/lib/voice-assistant';
 import {readPages} from '@/lib/read-pages';
 import {assistantIntent,assistantTopics,type AssistantAnswer} from '@/lib/assistant';
-const input=z.object({topic:z.enum(assistantTopics).optional(),question:z.string().trim().min(1).max(500).optional()}).refine(v=>v.topic||v.question);
+const input=z.object({topic:z.enum(assistantTopics).optional(),question:z.string().trim().min(1).max(500).optional()}).strict().refine(v=>v.topic||v.question);
 export async function POST(req:NextRequest){
  requireActif();if(!isSameRequestOrigin(req.headers.get('origin'),req.headers.get('host'),req.url))return new Response('Origine refusée',{status:403});
  if(Number(req.headers.get('content-length'))>4096)return new Response('Question trop longue',{status:413});
  const {client,employee}=await identity();let raw:unknown;try{raw=await req.json()}catch{return new Response('Question invalide',{status:400})}const parsed=input.safeParse(raw);if(!parsed.success)return new Response('Question invalide',{status:400});
  const topic=parsed.data.topic||assistantIntent(parsed.data.question!),own=employee.id;
+ const command=voiceCommand(parsed.data.question??'');
+ if(command.kind==='training'||command.kind==='payslip'||(command.kind==='leave'&&topic==='solde')){
+  try{return NextResponse.json(await answerCommand({client,employee},command),{headers:{'Cache-Control':'private, no-store'}})}
+  catch{return NextResponse.json({message:'Votre espace ne peut pas être consulté pour le moment. Réessayez dans quelques instants.',links:[]},{status:503,headers:{'Cache-Control':'private, no-store'}})}
+ }
  let answer:AssistantAnswer={message:'Je peux vous guider sur vos congés, formations, entretiens, documents et demandes RH. Choisissez un sujet ci-dessous.',links:[{label:'Aide et support',href:'/aide'}]};
  if(topic==='solde'){
   const movements=await readPages((from,to)=>client.from('balance_movements').select('id,kind,amount').eq('employee_id',own).order('id').range(from,to));

@@ -1,0 +1,249 @@
+# MISSION : REPOSITIONNER L'ASSISTANT NORIA ET CORRIGER LE MICROPHONE
+
+Je souhaite corriger l'intégration de l'assistant RH « Noria » dans mon application SIRH existante.
+
+Je joins une capture d'écran de l'accueil actuel pour illustrer les modifications demandées.
+
+**OBJECTIF PRINCIPAL : centraliser toute l'assistance conversationnelle et vocale dans une seule bulle flottante « Assistant Noria », située en bas à droite de l'écran.**
+
+Ne recrée pas l'application. Conserve tous les modules existants, notamment le ticketing RH.
+
+## 1. SUPPRIMER LES BLOCS D'ASSISTANCE DE L'ACCUEIL
+
+Sur la capture actuelle, un grand encadré apparaît sous le bandeau « Bonjour Marie-Suzanne ».
+
+Il contient :
+- « Bonjour Marie-Suzanne, comment puis-je vous aider ? »
+- Le bouton « Parler ».
+- Le champ « Écrivez votre commande ».
+- Les trois commandes proposées.
+- La rubrique « Microphone et confidentialité ».
+
+**Supprime entièrement cet encadré de l'accueil.**
+
+L'assistant vocal ne doit plus occuper une grande partie de la page.
+
+Supprime également le bloc d'assistance RH présent sur l'accueil avec « Suivre mes tickets » et « Signaler un problème », afin d'alléger l'interface.
+
+Attention : conserve intégralement le module de ticketing « Assistance RH », ses pages, ses tickets et ses fonctionnalités. Il doit rester accessible depuis la navigation de l'application.
+
+Réorganise automatiquement les cartes restantes de l'accueil pour obtenir une page cohérente, aérée et sans espaces vides inutiles.
+
+## 2. CONSERVER UNIQUEMENT LA BULLE FLOTTANTE « ASSISTANT NORIA »
+
+Actuellement, une bulle violette « Assistant Noria » est déjà présente en bas à droite de l'écran.
+
+**Conserve cette bulle et utilise-la comme point d'entrée unique de l'assistant conversationnel.**
+
+Comportement attendu :
+
+1. L'utilisateur clique sur la bulle « Assistant Noria ».
+2. Une fenêtre de conversation s'ouvre.
+3. L'utilisateur peut écrire ou parler.
+4. Noria traite la commande et affiche sa réponse.
+5. L'utilisateur peut poursuivre la conversation.
+6. Il peut fermer la fenêtre et revenir à l'application.
+
+La fenêtre doit pouvoir s'ouvrir et se fermer facilement.
+
+La bulle doit rester accessible sur les différentes pages du SIRH, sans masquer les boutons importants.
+
+## 3. AJOUTER LE MICROPHONE DANS LA CONVERSATION NORIA
+
+C'est la modification la plus importante.
+
+Je souhaite que le microphone soit intégré **directement dans la zone de saisie, tout en bas de la fenêtre de conversation**.
+
+Disposition souhaitée :
+
+[🎤 Microphone] [Écrivez votre message...] [Envoyer]
+
+L'utilisateur doit avoir deux possibilités :
+
+**Option A — Écrire :**
+- Saisir son message.
+- Cliquer sur Envoyer.
+- Obtenir la réponse de Noria.
+
+**Option B — Parler :**
+- Cliquer sur le microphone.
+- Autoriser l'accès au micro si nécessaire.
+- Prononcer sa demande.
+- Voir sa phrase retranscrite dans le champ de saisie.
+- Pouvoir corriger le texte si nécessaire.
+- Envoyer le message.
+- Obtenir la même réponse que s'il avait écrit sa demande.
+
+Les deux moyens de communication doivent utiliser le même système de traitement des commandes.
+
+Ne crée pas deux assistants différents.
+
+## 4. CORRIGER LE MICROPHONE QUI NE FONCTIONNE PAS
+
+**Actuellement, le microphone ne fonctionne pas. Je veux que tu identifies la cause réelle et que tu corriges le problème.**
+
+Effectue un diagnostic technique complet :
+
+1. Vérifie le fonctionnement actuel du bouton microphone.
+2. Vérifie que la reconnaissance vocale est correctement initialisée.
+3. Contrôle la gestion des autorisations du navigateur.
+4. Vérifie que le site utilise un contexte sécurisé HTTPS ou localhost.
+5. Vérifie la compatibilité de l'API Web Speech avec le navigateur utilisé.
+6. Contrôle les événements de démarrage, transcription, arrêt et erreur.
+7. Vérifie la gestion des états pour éviter que le microphone reste bloqué ou démarre plusieurs fois.
+8. Corrige les anomalies identifiées.
+
+Tu peux utiliser les fonctions vocales gratuites du navigateur lorsque disponibles.
+
+**Je ne veux aucun service payant ni aucune API nécessitant une facturation supplémentaire.**
+
+Si le navigateur utilisé ne prend pas en charge la reconnaissance vocale, explique clairement cette limite, propose un navigateur compatible et conserve la saisie textuelle.
+
+Ne simule pas une reconnaissance vocale fonctionnelle si elle ne marche pas réellement.
+
+## 5. COMPORTEMENT VISUEL DU MICROPHONE
+
+Lorsque l'utilisateur clique sur le micro :
+
+- L'icône change d'apparence.
+- Une indication « Je vous écoute... » apparaît.
+- L'utilisateur voit que Noria écoute.
+
+Lorsque la phrase est reconnue :
+
+- Le microphone s'arrête.
+- La transcription apparaît dans le champ.
+- L'utilisateur peut envoyer ou corriger le message.
+
+En cas d'erreur :
+
+- Afficher un message compréhensible.
+- Permettre de réessayer.
+- Ne pas bloquer la conversation.
+
+Prévoir également un bouton d'arrêt de l'enregistrement.
+
+Ne pas enregistrer les fichiers audio.
+
+## 6. CONSERVER LES COMMANDES RH EXISTANTES
+
+Le nouvel assistant Noria doit continuer à traiter les trois commandes déjà prévues :
+
+**Commande 1 :** « Combien me reste-t-il de congés payés ? »
+
+→ Consulter le solde réel du collaborateur connecté.
+
+**Commande 2 :** « Je voudrais m'inscrire à une formation Excel. »
+
+→ Rechercher la formation existante et ouvrir la page correspondante, sans valider automatiquement l'inscription.
+
+**Commande 3 :** « Je souhaite consulter mon bulletin de paie de juin 2026. »
+
+→ Rechercher le document autorisé, s'il existe, ou expliquer son indisponibilité.
+
+Ces commandes doivent fonctionner aussi bien à l'écrit qu'à l'oral.
+
+Conserve les contrôles d'accès et l'authentification Supabase.
+
+Noria ne doit jamais afficher les données confidentielles d'un autre collaborateur.
+
+## 7. DESIGN ET ERGONOMIE
+
+Je souhaite que la fenêtre Noria soit moderne, élégante et très simple à utiliser.
+
+Conserve l'identité graphique du SIRH :
+
+- Violet et lavande.
+- Bleu marine.
+- Tons pastel.
+- Coins arrondis.
+- Icônes discrètes.
+- Messages bien espacés.
+
+Dans la fenêtre de conversation, prévoir :
+
+- Un titre « Assistant Noria ».
+- Un message d'accueil.
+- Les messages du collaborateur.
+- Les réponses de Noria.
+- Trois suggestions de commandes au début de la conversation, sans encombrer la zone.
+- Un champ de saisie fixe en bas.
+- Le microphone dans cette zone.
+- Un bouton Envoyer.
+- Un bouton Fermer.
+
+La conversation doit défiler verticalement lorsque les messages s'accumulent.
+
+L'ensemble doit être utilisable sur ordinateur et tablette.
+
+## 8. TESTS OBLIGATOIRES
+
+Avant de considérer le travail comme terminé, vérifie :
+
+- Le grand assistant vocal a disparu de l'accueil.
+- Le bloc d'assistance RH de l'accueil a été retiré.
+- Le module de ticketing RH existe toujours.
+- La bulle Noria est visible en bas à droite.
+- La fenêtre s'ouvre et se ferme correctement.
+- Le microphone est bien présent dans la zone de saisie.
+- L'autorisation du microphone fonctionne.
+- L'enregistrement démarre et s'arrête.
+- La transcription apparaît dans le champ de message.
+- La saisie textuelle fonctionne.
+- Les trois commandes RH fonctionnent dans leurs limites prévues.
+- Les droits des collaborateurs sont respectés.
+- L'interface reste agréable sur ordinateur et tablette.
+
+Effectue de véritables tests dans un navigateur compatible.
+
+Si un test ne peut pas être réalisé, indique-le explicitement.
+
+Ne déclare pas le microphone opérationnel sans l'avoir vérifié.
+
+## 9. SÉCURITÉ ET DÉPLOIEMENT
+
+Travaille uniquement sur la branche `ameliorations-sirh` du dépôt `msb-drew/SIRH_M2`.
+
+Conserve les améliorations déjà réalisées.
+
+Ne modifie pas la version initiale sauvegardée.
+
+Ne supprime aucune donnée Supabase.
+
+N'engage aucun coût supplémentaire.
+
+Ne publie pas en production sans mon autorisation.
+
+## 10. COMPTE RENDU FINAL
+
+À la fin, présente un tableau :
+
+| Élément | Correction effectuée | Test effectué | Résultat |
+|---|---|---|---|
+| Accueil | | | |
+| Bulle Noria | | | |
+| Microphone | | | |
+| Transcription vocale | | | |
+| Saisie textuelle | | | |
+| Commandes RH | | | |
+| Ticketing RH | | | |
+
+Indique également :
+
+- La cause du dysfonctionnement du microphone.
+- Les fichiers modifiés.
+- Les navigateurs compatibles vérifiés.
+- Les éventuelles limites techniques.
+- Les éléments restant à tester.
+
+## INSTRUCTION FINALE
+
+Je veux un seul assistant RH conversationnel : **Noria, accessible depuis la bulle flottante en bas à droite.**
+
+Je ne veux plus de grand assistant vocal sur la page d'accueil.
+
+Je veux que l'utilisateur puisse cliquer sur la bulle, ouvrir la conversation et choisir librement entre **écrire et parler**.
+
+Le microphone doit fonctionner réellement, sans API payante.
+
+Réalise directement ces corrections dans l'application existante, conserve toutes les autres fonctionnalités et vérifie le résultat avant de me présenter ton compte rendu.
