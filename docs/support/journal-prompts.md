@@ -36,3 +36,15 @@ La première transaction a échoué dans le bloc des permissions : collision ent
 Le connecteur Vercel répond encore 403 pour l’équipe. L’interface authentifiée du projet existant est accessible et confirme Hobby, la liaison GitHub, ainsi que la production historique inchangée. Préparer uniquement une Preview ; ne modifier aucune variable Production et ne remplacer aucun ancien lien sans accord spécifique.
 
 Les résultats de préparation et de recette ne constituent pas une validation métier par les étudiantes. Toute limitation vocale et toute étape de publication encore en attente doivent être indiquées dans la livraison.
+
+## Publication effectivement réalisée
+
+Code sauvegardé et poussé sur ameliorations-sirh : 7a3146c8a7dbb81fb427aa0db49cd227914de544. La compilation locale et TypeScript ont réussi ; le dernier passage des 61 tests unitaires est positif. Aucun secret détecté dans les 322 fichiers analysés. Le contrôle des fins de ligne a été corrigé sans changement fonctionnel ; les fichiers générés par Next ont été ramenés à leur configuration de référence.
+
+L’interface Vercel authentifiée a permis la publication malgré le connecteur 403. Vérification de la branche, du commit et de la cible Preview avant Create Preview Deployment ; aucune utilisation de Redeploy de la production. Variable SIRH_SUPPORT_ENABLED=true ajoutée à la seule branche Preview ameliorations-sirh, avec Production explicitement décochée. Déploiement Ready en 51 secondes : dpl_57FQR77e1qBKVb2gxmmTTvH6VsTq, URL sirh-m2-oqshmtbjs-msb-drew-team.vercel.app.
+
+Le premier test externe a montré le SSO Vercel en 302. L’exception du nouveau domaine a été préparée, puis l’accord exact « Oui, ouvrir uniquement cette nouvelle Preview » reçu et exécuté. Les deux confirmations du formulaire ont ciblé ce seul domaine. Présence dans la liste observée, avec les trois exceptions précédentes et le lien V2 conservés. La page de connexion est désormais accessible sans cookie Vercel en 200 ; les deux pages privées testées redirigent vers la connexion SIRH en 307.
+
+En ligne : connexion RH, solde réel 0,6 jour, trois tickets dans les KPI, interface du support et refus de la page KPI sous Collaborateur observés. Neuf groupes de recette HTTP en ligne réussis, avec les trois profils et des sessions séparées du navigateur utilisé par l’étudiante. Déconnexion scope local après recette. Production historique et ancienne Preview relues après partage, toujours en 200 avec leurs identités respectives. Des exports réels CSV/PDF de la Preview sont conservés en privé ; les deux pages du PDF final ont été rendues et inspectées.
+
+Réponses de suivi : le message « site inaccessible » concernait un onglet local créé avant disponibilité du serveur, pas l’application en ligne. La Vercel Toolbar ne nécessite aucune installation pour les tests SIRH : Dismiss conseillé. L’identifiant RH et son mot de passe existants ont été relus dans le fichier privé et transmis seulement à l’utilisatrice, qui les a explicitement redemandés, jamais dans Git. La limite de reconnaissance vocale dans le navigateur intégré a été expliquée, sans promettre qu’un autre navigateur fonctionnerait avant essai réel.

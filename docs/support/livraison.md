@@ -47,3 +47,17 @@ Activer `SIRH_SUPPORT_ENABLED=true` uniquement avec les paramètres ACTIF/V3/dem
 Sources techniques consultées : [Web Speech API — MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API), [compatibilité SpeechRecognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition), [quotas Supabase](https://supabase.com/pricing), [offre Vercel Hobby](https://vercel.com/docs/plans/hobby).
 
 Le journal-prompts.md retrace les accords, erreurs et corrections sans attribuer de validation métier non reçue.
+
+## Preview publiée et vérifiée
+
+URL à utiliser : **https://sirh-m2-oqshmtbjs-msb-drew-team.vercel.app/connexion**. Projet Vercel existant sirh-m2, équipe msb-drew-team (Hobby), déploiement **dpl_57FQR77e1qBKVb2gxmmTTvH6VsTq**, statut **Ready**, environnement **Preview**, compilation Vercel en 51 secondes. Code : **7a3146c8a7dbb81fb427aa0db49cd227914de544**, branche ameliorations-sirh.
+
+SIRH_SUPPORT_ENABLED=true a été ajouté uniquement à la Preview de cette branche : Production et les autres branches ont été explicitement exclues. Les autres paramètres de démonstration existants sont conservés. L’activation effective de Noria et du support dans cette version confirme les garde-fous exigeant l’URL exacte de la base isolée de démonstration.
+
+Après accord exact « Oui, ouvrir uniquement cette nouvelle Preview », l’exception Vercel a été ajoutée au seul domaine oqshmtbjs. Les trois anciennes exceptions et le partage V2 restent dans la liste ; la protection générale Vercel reste active. Vérification anonyme sans cookie : /connexion en 200 ; /tableau-de-bord et /assistance-rh/mes-tickets en 307 vers /connexion SIRH. Aucun compte Vercel requis pour ce domaine.
+
+Neuf groupes HTTP ont réussi sur la Preview avec sessions de démonstration isolées RH_ADMIN, MANAGER et COLLABORATEUR : soldes personnels exacts, absence de lecture de tiers, refus d’injection et d’origine externe, Excel sans inscription automatique, cas du bulletin absent, restrictions RH, exports, documents privés et périmètre manager explicitement habilité. Les sessions de recette sont déconnectées localement, sans déconnecter les autres sessions du compte. La connexion RH, la carte d’accueil, le compteur de support, les tickets, le tableau de bord et le refus des KPI sous Collaborateur ont également été observés dans le navigateur en ligne.
+
+La production historique https://sirh-m2.vercel.app/connexion et la précédente Preview i0668ppk3 ont été vérifiées à nouveau en HTTP 200 après publication ; l’identité initiale SIRH M2 reste sur la production, Noria sur la Preview. Les références GitHub d’origine et de sauvegarde ont été relues et conservées. Aucune fusion ni promotion Production. Les identifiants et mots de passe existants restent valables ; aucun mot de passe n’est inclus dans ce document.
+
+La disponibilité du service de reconnaissance vocale n’est pas changée par le déploiement : le navigateur intégré n’a pas fourni de reconnaissance effective. La saisie des trois commandes est testée et opérationnelle. Une validation par une personne, dans un navigateur compatible avec microphone autorisé, demeure nécessaire avant de présenter une démonstration entièrement vocale. La lecture sonore n’est pas déclarée validée.
