@@ -1,0 +1,41 @@
+'use client';
+import {useEffect,useRef,useState,type FormEvent} from 'react';
+import Link from 'next/link';
+import {useRouter} from 'next/navigation';
+import {Mic,MicOff,Send,Volume2,Square,Headphones} from 'lucide-react';
+import {voiceSuggestions,type VoiceAnswer} from '@/lib/voice-assistant';
+type Recognition={lang:string;continuous:boolean;interimResults:boolean;start:()=>void;stop:()=>void;abort:()=>void;onresult:((event:{results:{[index:number]:{[index:number]:{transcript:string}}}})=>void)|null;onerror:((event:{error:string})=>void)|null;onend:(()=>void)|null;onstart:(()=>void)|null};
+type SpeechWindow=Window & {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition};
+export function VoiceAssistant({firstName}:{firstName:string}){
+ const router=useRouter(),[question,setQuestion]=useState(''),[recognized,setRecognized]=useState(''),[answer,setAnswer]=useState<VoiceAnswer|null>(null),[busy,setBusy]=useState(false),[listening,setListening]=useState(false),[supported,setSupported]=useState<boolean|null>(null),[speech,setSpeech]=useState(false),[error,setError]=useState('');
+ const [starting,setStarting]=useState(false);
+ const recognition=useRef<Recognition|null>(null),alive=useRef(true),lock=useRef(false),timer=useRef<ReturnType<typeof setTimeout>|null>(null),request=useRef<AbortController|null>(null);
+ useEffect(()=>{alive.current=true;setSupported(!!((window as SpeechWindow).SpeechRecognition||(window as SpeechWindow).webkitSpeechRecognition));const hidden=()=>{if(document.hidden)recognition.current?.abort()};document.addEventListener('visibilitychange',hidden);return()=>{alive.current=false;recognition.current?.abort();request.current?.abort();if(timer.current)clearTimeout(timer.current);if('speechSynthesis' in window)window.speechSynthesis.cancel();document.removeEventListener('visibilitychange',hidden)}},[]);
+ async function ask(text:string){
+  if(lock.current||!text.trim())return;recognition.current?.abort();lock.current=true;setBusy(true);setError('');setAnswer(null);setQuestion(text);
+  const controller=new AbortController();request.current=controller;
+  try{const response=await fetch('/api/voice-assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text}),signal:controller.signal});if(!response.ok)throw Error();const result=await response.json() as VoiceAnswer;if(!alive.current)return;setAnswer(result);
+   // Training only opens an existing page; it never enrolls the user.
+   if(result.navigate)router.push(result.navigate);
+  }catch(e){if(alive.current&&!(e instanceof DOMException&&e.name==='AbortError'))setError('La consultation a échoué. Réessayez ou ouvrez la rubrique depuis le menu.')}finally{lock.current=false;if(alive.current)setBusy(false)}
+ }
+ function start(){
+  if(lock.current||listening)return;setError('');if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  const Constructor=(window as SpeechWindow).SpeechRecognition||(window as SpeechWindow).webkitSpeechRecognition;if(!Constructor){setSupported(false);return;}
+  let r:Recognition;try{r=new Constructor()}catch{setError('Le service vocal est indisponible. Utilisez la saisie textuelle.');return;}r.lang='fr-FR';r.continuous=false;r.interimResults=false;recognition.current=r;let received=false;
+  r.onstart=()=>{if(alive.current){if(timer.current)clearTimeout(timer.current);setStarting(false);setListening(true);timer.current=setTimeout(()=>r.stop(),20000)}};
+  r.onend=()=>{if(timer.current)clearTimeout(timer.current);if(alive.current){setStarting(false);setListening(false);if(!received&&!lock.current&&!document.hidden)setError(current=>current||'Aucune commande reconnue. Réessayez ou utilisez la saisie textuelle.')}};
+  r.onerror=e=>{if(!alive.current)return;if(timer.current)clearTimeout(timer.current);setStarting(false);setListening(false);if(e.error==='aborted')return;setError(e.error==='not-allowed'||e.error==='service-not-allowed'?'Le microphone n’est pas autorisé. Vous pouvez saisir votre commande ci-dessous.':e.error==='no-speech'?'Aucune phrase détectée. Réessayez ou saisissez votre commande.':'La reconnaissance vocale est indisponible. Utilisez la saisie textuelle.');};
+  r.onresult=e=>{const text=e.results[0]?.[0]?.transcript;if(text&&alive.current){received=true;setRecognized(text);void ask(text)}};
+  try{setStarting(true);setListening(true);timer.current=setTimeout(()=>{r.abort();if(alive.current){setStarting(false);setListening(false);setError('Le service vocal du navigateur ne répond pas. Utilisez la saisie textuelle.')}},8000);r.start()}catch{if(timer.current)clearTimeout(timer.current);setStarting(false);setListening(false);setError('Impossible de démarrer le microphone. Utilisez la saisie textuelle.')}
+ }
+ function stop(){if(timer.current)clearTimeout(timer.current);try{recognition.current?.abort()}finally{setStarting(false);setListening(false)}}
+ function speak(){if(!answer||!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(answer.message);utterance.lang='fr-FR';utterance.onend=()=>{if(alive.current)setSpeech(false)};utterance.onerror=()=>{if(alive.current){setSpeech(false);setError('La lecture vocale est indisponible. La réponse écrite reste accessible.')}};setSpeech(true);window.speechSynthesis.speak(utterance)}
+ function submit(e:FormEvent){e.preventDefault();void ask(question)}
+ return <section className="panel voice-card" aria-labelledby="voice-title"><div className="voice-heading"><Headphones size={23} aria-hidden="true"/><div><h2 id="voice-title">Bonjour {firstName}, comment puis-je vous aider ?</h2><p>Trois commandes guidées, à la voix ou par écrit.</p></div></div>
+ <div className="voice-controls"><button type="button" className={'voice-mic '+(listening?'listening':'')} aria-label={listening?'Arrêter l’écoute':'Activer le microphone'} aria-pressed={listening} disabled={busy||supported!==true} onClick={()=>listening?stop():start()}>{listening?<MicOff size={22}/>:<Mic size={22}/>} {listening?'Arrêter l’écoute':'Parler'}</button><form onSubmit={submit}><label htmlFor="voice-question" className="sr-only">Votre commande</label><input id="voice-question" maxLength={500} value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Écrivez votre commande…"/><button disabled={busy||!question.trim()} aria-label="Envoyer la commande"><Send size={18}/></button></form></div>
+ <div className="voice-suggestions">{voiceSuggestions.map((text,i)=><button type="button" key={text} disabled={busy||listening} onClick={()=>void ask(text)}>{['Mon solde de CP','Une formation Excel','Mon bulletin de juin 2026'][i]}</button>)}</div>
+ <div aria-live="polite" aria-atomic="true">{listening&&<p className="voice-listening" role="status">{starting?'Connexion au microphone… Vous pouvez annuler avec le bouton.':'Le microphone écoute… Prononcez une commande.'}</p>}{busy&&<p role="status">Consultation de votre espace personnel…</p>}{recognized&&<p className="voice-transcript">Phrase reconnue : « {recognized} »</p>}{error&&<p className="notice error" role="alert">{error}</p>}{answer&&<div className="voice-answer"><p>{answer.message}</p><div>{answer.links.map(link=><Link key={link.href} className="button secondary" href={link.href}>{link.label} →</Link>)}{answer.navigate&&<button type="button" onClick={()=>router.push(answer.navigate!)}>Ouvrir le catalogue filtré</button>}<button type="button" className="voice-read" onClick={()=>{if(speech){window.speechSynthesis.cancel();setSpeech(false)}else speak()}}>{speech?<Square size={16}/>:<Volume2 size={16}/>} {speech?'Arrêter la lecture':'Lire la réponse'}</button></div></div>}</div>
+ {supported===false&&<p className="muted">Votre navigateur ne propose pas la reconnaissance vocale. Les mêmes commandes fonctionnent par écrit.</p>}
+ <details className="voice-privacy"><summary>Microphone et confidentialité</summary><p>L’écoute démarre uniquement après votre clic et l’autorisation du navigateur. Noria ne conserve aucun audio ni historique de ces commandes. Selon votre navigateur, l’audio peut être traité par son fournisseur de reconnaissance vocale. Évitez de dicter des informations confidentielles ; la saisie textuelle reste disponible. La lecture orale est facultative.</p></details></section>;
+}

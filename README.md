@@ -102,3 +102,12 @@ Le compte fictif Alex Noria (99001) a trois profils ; les 1 000 comptes pédagog
 Le module EVP est masqué et ses actions bloquées dans ACTIF, tout en conservant son code et ses données pour une restauration. Aucun déploiement de production n’est autorisé par cette procédure. Conserver la branche d’origine et le commit initial avant tout retour de version ; un retour du code ne doit jamais déclencher une suppression des données de la démonstration.
 
 Preview ACTIF construite et testée : [ouvrir Noria RH](https://sirh-m2-i0668ppk3-msb-drew-team.vercel.app/connexion). Code publié : 2491db3, environnement Preview. L’exception limitée à ce domaine est autorisée et appliquée : accès vérifié sans compte Vercel, connexion SIRH obligatoire. La production et le partage V2 sont conservés.
+
+
+## Assistant guidé et assistance RH
+
+La nouvelle extension conserve l’assistant existant et les démarches RH. Elle ajoute sur l’accueil trois commandes personnelles (solde CP, formations Excel, bulletin mensuel), avec Web Speech API lorsque le navigateur le permet et une saisie textuelle de secours. Aucun service d’IA payant ni enregistrement audio côté Noria. La reconnaissance parlée et la lecture sonore doivent encore être validées sur le navigateur de soutenance.
+
+Le module Assistance RH propose une création guidée, conversations, pièces privées, historique, notifications, traitement RH, habilitation manager explicite et KPI exportables. Migration 202611220001_support_rh.sql approuvée et appliquée uniquement à edlhjlnxtmagrsogoppa. Activer SIRH_SUPPORT_ENABLED=true seulement dans la Preview de ameliorations-sirh, avec les drapeaux ACTIF/V3 existants et la connexion de démonstration. Ne jamais appliquer cette migration à la production ou y activer ce module sans accord.
+
+Voir le [rapport de recette et les limites](docs/support/livraison.md), le [journal des prompts et corrections](docs/support/journal-prompts.md) et le [détail de la migration](docs/support/migration-proposee.md). Aucun compte ni mot de passe n’est modifié par cette extension. Les identifiants et les sauvegardes restent dans private/, exclu de Git. La Preview ACTIF indiquée plus haut ne contient pas cette extension tant qu’un nouveau déploiement Preview n’est pas confirmé.

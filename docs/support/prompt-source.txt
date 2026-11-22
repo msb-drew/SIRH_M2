@@ -1,0 +1,654 @@
+# MISSION : AJOUT D'UN ASSISTANT VOCAL GRATUIT ET D'UN MODULE DE TICKETING RH AU SIRH
+
+Tu es un développeur full-stack senior spécialisé dans les SIRH (Systèmes d'Information des Ressources Humaines), l'ergonomie des applications RH et la gestion des services aux collaborateurs.
+
+Je souhaite ajouter deux nouvelles fonctionnalités à mon application SIRH existante :
+
+1. **Un assistant vocal simple, gratuit et fonctionnel**, destiné à une démonstration universitaire.
+2. **Un module de ticketing RH complet**, inspiré des principes de ServiceNow.
+
+L'application est déjà développée avec GitHub, Supabase et Vercel.
+
+**IMPORTANT : NE RECRÉE PAS L'APPLICATION DE ZÉRO.**
+
+Conserve tous les modules existants, leurs fonctionnalités, leurs données et leur design général.
+
+Ce projet sera présenté dans quelques jours dans le cadre d'un Master 2 RH.
+
+L'objectif est d'obtenir deux fonctionnalités simples à comprendre, agréables à utiliser et réellement démontrables.
+
+---
+
+# PARTIE 1 — ASSISTANT VOCAL RH GRATUIT
+
+## 1. OBJECTIF
+
+Ajouter un petit assistant vocal sur la page d'accueil du SIRH.
+
+Cet assistant doit permettre au collaborateur de prononcer quelques commandes simples pour retrouver une information ou ouvrir une fonctionnalité.
+
+**Je ne souhaite pas intégrer une IA vocale complexe ou payante.**
+
+Il s'agit d'une démonstration pédagogique.
+
+### Contraintes impératives
+
+- Aucun abonnement supplémentaire.
+- Aucun service d'IA payant.
+- Aucune clé API OpenAI payante.
+- Aucune activation de facturation.
+- Aucune dépendance nécessitant un paiement.
+- Aucun achat ou engagement financier.
+
+Privilégie les fonctionnalités vocales gratuites du navigateur lorsque celui-ci les prend en charge.
+
+Tu peux notamment étudier la Web Speech API pour la reconnaissance vocale et SpeechSynthesis pour la réponse orale.
+
+Vérifie leur compatibilité avec l'application actuelle.
+
+Si la reconnaissance vocale n'est pas disponible dans le navigateur, l'assistant doit rester utilisable en saisissant du texte.
+
+Ne présente pas cette solution comme une IA conversationnelle générale : elle doit reconnaître un ensemble limité de commandes prédéfinies.
+
+## 2. INTERFACE SUR L'ACCUEIL
+
+Ajouter une carte moderne sur la page d'accueil :
+
+**« Bonjour Mélina, comment puis-je vous aider ? »**
+
+Le prénom doit correspondre automatiquement au collaborateur connecté.
+
+Prévoir :
+
+- Un bouton microphone.
+- Un champ de saisie textuelle.
+- Un indicateur visuel lorsque le microphone écoute.
+- Un bouton pour arrêter l'écoute.
+- Une zone affichant la phrase reconnue.
+- Une réponse écrite.
+- Une réponse vocale facultative.
+- Trois suggestions de commandes.
+
+Conserver les couleurs de l'application : bleu marine, bleu clair, lavande et tons pastel.
+
+L'interface doit être simple, esthétique et adaptée aux ordinateurs et tablettes.
+
+Le microphone doit uniquement s'activer lorsque l'utilisateur clique dessus et autorise son utilisation.
+
+Ne pas enregistrer les conversations audio.
+
+## 3. LES TROIS COMMANDES DE DÉMONSTRATION
+
+### Commande 1 — Consulter les congés
+
+Le collaborateur demande :
+
+« Combien me reste-t-il de congés payés ? »
+
+L'assistant doit :
+
+1. Reconnaître la demande.
+2. Identifier le collaborateur connecté.
+3. Consulter son solde actuel dans Supabase.
+4. Afficher une réponse simple.
+
+Exemple :
+
+« Il vous reste 12,5 jours de congés payés. »
+
+Le chiffre doit provenir de la base de données et ne doit pas être inventé.
+
+Proposer également un bouton « Voir mes congés ».
+
+### Commande 2 — Rechercher une formation
+
+Le collaborateur demande :
+
+« Je voudrais m'inscrire à une formation Excel. »
+
+L'assistant doit :
+
+1. Reconnaître la demande.
+2. Rechercher les formations Excel dans le catalogue existant.
+3. Ouvrir la page Formation avec une recherche préremplie.
+4. Afficher les sessions réellement disponibles.
+5. Proposer au collaborateur de poursuivre son inscription.
+
+Ne pas valider automatiquement une inscription.
+
+Conserver le workflow de validation manager puis RH lorsqu'il s'applique.
+
+Si aucune formation Excel n'existe, afficher un message clair.
+
+### Commande 3 — Retrouver un bulletin de paie
+
+Le collaborateur demande :
+
+« Je souhaite consulter mon bulletin de paie de juin 2026. »
+
+L'assistant doit :
+
+1. Identifier le collaborateur connecté.
+2. Vérifier si l'application dispose d'un espace permettant de consulter les bulletins.
+3. Rechercher le document correspondant à juin 2026.
+4. Si le bulletin existe, proposer de l'ouvrir ou de le télécharger.
+5. Sinon, expliquer qu'il n'est pas disponible et proposer de contacter les RH ou de créer un ticket.
+
+**Ne génère pas de faux bulletin de paie et ne crée pas de document fictif pour simuler le résultat.**
+
+Si le module ne contient que des EVP (Éléments Variables de Paie), sans véritables bulletins, indique-le clairement.
+
+## 4. FONCTIONNEMENT TECHNIQUE
+
+L'assistant vocal doit fonctionner avec une logique simple :
+
+**Voix → Reconnaissance de la phrase → Identification de la commande → Consultation de l'application → Réponse.**
+
+Prévoir une reconnaissance tolérante aux petites variations de formulation.
+
+Exemples :
+
+- « Mes congés »
+- « Mon solde de congés »
+- « Combien de CP me reste-t-il ? »
+
+Ces formulations peuvent déclencher la même fonction.
+
+Prévoir également :
+
+- Un message si la commande n'est pas reconnue.
+- Une indication des trois commandes disponibles.
+- Un fonctionnement en saisie textuelle.
+- Des messages de chargement.
+- Une gestion des erreurs.
+- Une vérification des droits utilisateurs.
+
+L'assistant ne doit jamais accéder aux informations d'un autre collaborateur.
+
+Les données personnelles doivent être récupérées par des fonctions sécurisées, liées au compte authentifié.
+
+Les commandes proposées sont limitées à des consultations ou à l'ouverture de pages. Aucune modification de données ne doit être exécutée automatiquement.
+
+### Résultat attendu
+
+Lors de la soutenance, une étudiante doit pouvoir :
+
+1. Cliquer sur le microphone.
+2. Prononcer une des trois demandes.
+3. Voir l'assistant comprendre la commande.
+4. Obtenir une réponse ou être redirigée vers la bonne page.
+
+Le fonctionnement doit être réellement testé dans le navigateur choisi pour la démonstration.
+
+Si la reconnaissance vocale du navigateur n'est pas disponible, prévoir une démonstration de secours par saisie textuelle.
+
+---
+
+# PARTIE 2 — NOUVEAU MODULE DE TICKETING RH
+
+## 5. OBJECTIF
+
+Créer un nouveau module nommé :
+
+**« Assistance RH / Mes tickets »**
+
+Ce module doit permettre aux collaborateurs de signaler un problème concernant l'application ou leur situation administrative.
+
+Il doit s'inspirer des principes de ticketing de ServiceNow, sans nécessiter ServiceNow ni un abonnement supplémentaire.
+
+L'objectif est double :
+
+- Faciliter le traitement des problèmes des collaborateurs.
+- Permettre aux RH d'analyser les problèmes récurrents grâce à des indicateurs KPI (Key Performance Indicators, ou indicateurs clés de performance).
+
+## 6. NAVIGATION
+
+Ajouter une rubrique « Assistance RH » dans le menu latéral existant.
+
+Au clic, ouvrir un sous-menu vertical déroulant :
+
+- Nouveau ticket.
+- Mes tickets.
+- Suivi de mes tickets.
+- Questions fréquentes.
+- Gestion des tickets (RH_ADMIN uniquement).
+- Tableau de bord KPI (RH_ADMIN uniquement).
+
+Chaque rubrique doit ouvrir une page distincte.
+
+Conserver le comportement coulissant du menu principal.
+
+## 7. CRÉATION GUIDÉE DES TICKETS
+
+Je souhaite éviter que les collaborateurs créent des tickets sans catégorie ou avec des descriptions trop imprécises.
+
+Le formulaire doit guider le collaborateur.
+
+### Étape 1 — Sélectionner une catégorie
+
+Créer un menu déroulant obligatoire proposant :
+
+**A. Paie et rémunération**
+- Bulletin de paie introuvable.
+- Problème de téléchargement.
+- Erreur de rémunération signalée.
+- Question sur les EVP.
+
+**B. Congés et absences**
+- Solde de congés incorrect.
+- Demande de congé bloquée.
+- Problème de validation.
+- Question sur un arrêt de travail.
+
+**C. Formation**
+- Problème d'inscription.
+- Formation introuvable.
+- Problème d'habilitation.
+- Autre difficulté liée à une formation.
+
+**D. Administration du personnel**
+- Document RH manquant.
+- Information personnelle incorrecte.
+- Contrat ou avenant.
+- Attestation.
+
+**E. Recrutement et intégration**
+- Problème dans le parcours d'intégration.
+- Document d'onboarding manquant.
+- Difficulté liée à une candidature ou un entretien.
+
+**F. Assistance technique SIRH**
+- Problème de connexion.
+- Page inaccessible.
+- Bouton qui ne fonctionne pas.
+- Problème d'affichage.
+- Dysfonctionnement technique.
+
+Prévoir une catégorie « Autre problème RH » pour les situations non couvertes, avec une qualification obligatoire par les RH.
+
+Les catégories et sous-catégories doivent pouvoir être modifiées par RH_ADMIN.
+
+### Étape 2 — Décrire le problème
+
+Après le choix de la catégorie, afficher un formulaire adapté.
+
+Champs communs :
+
+- Catégorie.
+- Sous-catégorie.
+- Objet.
+- Description du problème.
+- Date du problème, si pertinente.
+- Pièce jointe facultative.
+
+Afficher uniquement les champs utiles à la catégorie choisie.
+
+### Étape 3 — Vérifier et envoyer
+
+Avant l'envoi :
+
+- Afficher un récapitulatif.
+- Permettre de modifier les informations.
+- Proposer une réponse d'aide lorsqu'une solution simple existe.
+- Éviter autant que possible les tickets en double.
+- Demander confirmation.
+
+Après validation :
+
+- Enregistrer le ticket dans Supabase.
+- Générer un numéro unique, par exemple `RH-2026-0001`.
+- Afficher un message de confirmation.
+- Permettre au collaborateur de consulter son ticket.
+
+## 8. ÉTATS DES TICKETS
+
+Prévoir les statuts suivants :
+
+- Nouveau.
+- À qualifier.
+- En cours.
+- En attente du collaborateur.
+- Résolu.
+- Fermé.
+- Réouvert.
+
+Chaque changement de statut doit être enregistré avec sa date.
+
+Le collaborateur doit pouvoir suivre l'avancement de sa demande.
+
+## 9. ESPACE DE TRAITEMENT RH_ADMIN
+
+Créer une page « Gestion des tickets RH ».
+
+Elle doit afficher une liste de tous les tickets accessibles au profil RH_ADMIN.
+
+Colonnes :
+
+- Numéro du ticket.
+- Nom du collaborateur.
+- Service.
+- Catégorie.
+- Sous-catégorie.
+- Objet.
+- Date de création.
+- Priorité.
+- Statut.
+- Responsable du traitement.
+
+Prévoir :
+
+- Recherche.
+- Filtres.
+- Tri.
+- Consultation du ticket.
+- Attribution à un responsable RH.
+- Modification du statut.
+- Réponse au collaborateur.
+- Demande d'informations complémentaires.
+- Résolution et clôture.
+
+Créer un historique des interventions et une conversation liée à chaque ticket.
+
+Les messages doivent être horodatés.
+
+Les priorités doivent être paramétrables et justifiées, sans classer automatiquement toutes les demandes comme urgentes.
+
+## 10. NOTIFICATIONS
+
+Lorsqu'un collaborateur crée un ticket :
+
+- Une notification doit apparaître sur l'accueil RH_ADMIN.
+- Le nombre de tickets non traités doit être visible.
+- Le ticket doit apparaître dans la liste des demandes à traiter.
+
+Lorsqu'un RH répond :
+
+- Le collaborateur reçoit une notification dans son espace.
+- Il peut ouvrir le ticket.
+- Il peut consulter la réponse.
+- Il peut apporter des précisions si nécessaire.
+
+Les notifications doivent être fonctionnelles et enregistrées dans Supabase.
+
+Il n'est pas nécessaire d'ajouter des e-mails automatiques payants. Les notifications internes à l'application suffisent pour ce projet.
+
+## 11. KPI ET TABLEAU DE BORD DU TICKETING
+
+Créer une page spécifique :
+
+**« Pilotage du support RH »**
+
+Elle doit être accessible uniquement aux RH habilitées.
+
+### Indicateurs
+
+Afficher :
+
+1. Nombre total de tickets.
+2. Nombre de tickets ouverts.
+3. Nombre de tickets résolus.
+4. Nombre de tickets par catégorie.
+5. Délai moyen de première réponse.
+6. Délai moyen de résolution.
+7. Tickets réouverts.
+8. Tickets en attente.
+9. Évolution mensuelle des tickets.
+10. Problèmes les plus récurrents.
+
+### Graphiques
+
+Créer :
+
+- Un graphique du nombre de tickets par catégorie.
+- Un histogramme mensuel.
+- Un graphique des délais de résolution.
+- Un classement des problèmes les plus fréquents.
+
+Les KPI doivent être calculés automatiquement depuis les tickets enregistrés.
+
+Définir clairement les méthodes de calcul et les périodes retenues.
+
+Ne pas inventer de statistiques pour remplir les graphiques.
+
+### Objectif RH
+
+Les RH doivent pouvoir identifier les dysfonctionnements fréquents.
+
+Exemple :
+
+Si 30 % des tickets concernent le téléchargement des bulletins, cela indique une difficulté potentielle à analyser dans ce processus.
+
+Si les collaborateurs signalent régulièrement des problèmes de compteurs de congés, cela permet d'identifier un sujet nécessitant une vérification.
+
+Prévoir un export CSV ou PDF des indicateurs.
+
+## 12. LIEN AVEC « MES DEMANDES RH »
+
+Le SIRH contient déjà un module « Mes demandes RH ».
+
+**Ne le supprime pas.**
+
+Bien distinguer :
+
+**Mes demandes RH :**
+- Demande d'acompte.
+- Remboursement transport.
+- Mobilités durables.
+- Dépôt d'un arrêt de travail.
+
+**Assistance RH / Ticketing :**
+- Signaler un problème.
+- Demander une correction.
+- Obtenir de l'aide.
+- Suivre la résolution d'un dysfonctionnement.
+
+Exemple :
+
+Une demande de remboursement transport doit rester dans « Mes demandes RH ».
+
+Un problème rencontré avec ce remboursement doit pouvoir faire l'objet d'un ticket.
+
+Prévoir un lien entre les deux dossiers lorsque cela est utile.
+
+## 13. SÉCURITÉ ET CONFIDENTIALITÉ
+
+Respecter les trois rôles existants :
+
+**COLLABORATEUR**
+- Création de tickets.
+- Consultation de ses propres tickets.
+- Réponse aux RH.
+- Consultation de son historique.
+
+**MANAGER**
+- Accès uniquement aux tickets qui lui sont explicitement attribués et pour lesquels il est habilité.
+- Aucun accès automatique aux tickets confidentiels de son équipe.
+
+**RH_ADMIN**
+- Consultation des tickets autorisés.
+- Attribution et traitement.
+- Réponse aux collaborateurs.
+- Accès aux KPI.
+- Paramétrage des catégories.
+
+Protéger les pièces jointes.
+
+Utiliser un stockage Supabase privé et des règles d'accès sécurisées.
+
+Vérifier les politiques RLS (Row Level Security) et les permissions côté serveur.
+
+Ne pas exposer publiquement les informations RH.
+
+---
+
+# PARTIE 3 — DESIGN, TECHNIQUE ET LIVRAISON
+
+## 14. DESIGN GÉNÉRAL
+
+Conserver la direction artistique actuelle du SIRH :
+
+- Bleu marine.
+- Bleu clair.
+- Lavande.
+- Tons pastel.
+- Cartes structurées.
+- Icônes claires.
+- Pages modernes et aérées.
+
+L'assistant vocal et le ticketing doivent parfaitement s'intégrer à l'application actuelle.
+
+Privilégier une utilisation simple pour un collaborateur sans connaissances techniques.
+
+Ne pas surcharger les pages.
+
+Chaque module doit disposer de ses pages dédiées.
+
+## 15. INFRASTRUCTURE ET COÛTS
+
+Conserver :
+
+- GitHub pour le code.
+- Supabase pour les données et l'authentification.
+- Vercel pour la publication.
+
+Ne pas ajouter de nouvelle plateforme payante.
+
+Ne pas activer de facturation.
+
+Ne pas utiliser d'API d'intelligence artificielle payante.
+
+Utiliser les fonctions gratuites du navigateur pour la démonstration vocale lorsque possible.
+
+Réutiliser les services existants pour le ticketing.
+
+Vérifier les limites gratuites des offres Supabase et Vercel avant d'utiliser de nouvelles ressources.
+
+Si une fonctionnalité nécessite une dépense ou dépasse les limites actuelles, m'en informer et proposer une alternative gratuite.
+
+## 16. PROTECTION DE L'APPLICATION INITIALE
+
+Le dépôt GitHub est :
+
+`msb-drew/SIRH_M2`
+
+La version initiale est sauvegardée au commit :
+
+`ac13cd42f39f270431b6df76fae12988e1e80a04`
+
+La branche d'origine est :
+
+`codex/sirh-m2`
+
+La branche de travail prévue est :
+
+`ameliorations-sirh`
+
+Vérifie la branche active et conserve les modifications déjà réalisées.
+
+Ne supprime aucune fonctionnalité existante.
+
+Ne modifie pas la branche initiale.
+
+Ne remplace pas l'application en production sans mon autorisation.
+
+Avant toute migration de Supabase, présente les changements nécessaires, vérifie les possibilités de sauvegarde et demande mon accord.
+
+Prépare les développements possibles sans modifier les données de production.
+
+## 17. TESTS
+
+### Assistant vocal
+
+Vérifier :
+
+- Activation du microphone.
+- Reconnaissance des trois commandes.
+- Réponse correcte.
+- Consultation du solde CP.
+- Recherche de formation.
+- Recherche de bulletin lorsqu'il existe.
+- Respect des droits utilisateurs.
+- Fonctionnement alternatif en saisie textuelle.
+- Fonctionnement dans le navigateur utilisé pour la soutenance.
+
+### Ticketing
+
+Vérifier :
+
+- Création d'un ticket.
+- Choix de catégorie et sous-catégorie.
+- Champs adaptés à la demande.
+- Enregistrement Supabase.
+- Numéro unique.
+- Notification RH_ADMIN.
+- Réponse RH.
+- Changement de statut.
+- Historique.
+- Respect des droits.
+- Calcul des KPI.
+
+Effectuer les tests nécessitant des écritures uniquement sur un environnement de test adapté.
+
+Ne pas déclarer un test réussi s'il n'a pas été effectué.
+
+## 18. ORDRE DE RÉALISATION
+
+Travaille dans cet ordre :
+
+1. Analyser le code existant.
+2. Vérifier les fonctions vocales gratuites compatibles.
+3. Développer l'assistant vocal simple avec ses trois commandes.
+4. Développer le module de ticketing RH.
+5. Ajouter les notifications et les KPI.
+6. Améliorer l'interface utilisateur.
+7. Tester les fonctionnalités.
+8. Préparer une prévisualisation sans toucher à la production.
+9. Me présenter les résultats.
+
+Développe directement les éléments possibles sans coût supplémentaire et sans risque pour la production.
+
+## 19. COMPTE RENDU FINAL
+
+À la fin, fournis un tableau comprenant :
+
+| Fonctionnalité | Modification effectuée | Test effectué | Résultat | Coût supplémentaire |
+|---|---|---|---|---|
+| Assistant vocal | | | | |
+| Consultation congés | | | | |
+| Recherche formation | | | | |
+| Consultation bulletin | | | | |
+| Création ticket | | | | |
+| Notifications | | | | |
+| Traitement RH | | | | |
+| Tableau de bord KPI | | | | |
+
+Ajoute :
+
+- Les fichiers modifiés.
+- Les éventuelles modifications Supabase nécessaires.
+- Les fonctionnalités réellement opérationnelles.
+- Les tests effectués.
+- Les limites éventuelles.
+- Les actions restantes avant publication.
+
+Prépare également un résumé factuel des prompts, difficultés et corrections pour notre journal universitaire.
+
+## INSTRUCTION FINALE
+
+Je souhaite ajouter ces deux fonctionnalités à mon SIRH pour une démonstration universitaire.
+
+**Priorité absolue : obtenir un assistant vocal simple, gratuit et démontrable, ainsi qu'un module de ticketing RH fonctionnel.**
+
+Je n'ai pas besoin d'une intelligence artificielle vocale avancée.
+
+L'assistant doit simplement reconnaître trois demandes prédéfinies et déclencher les actions correspondantes.
+
+Le ticketing doit permettre aux collaborateurs de signaler des problèmes de manière structurée, aux RH de les traiter et à l'entreprise d'analyser les problèmes récurrents.
+
+Conserve toutes les fonctionnalités existantes.
+
+N'engage aucune dépense.
+
+Ne modifie pas la production sans mon autorisation.
+
+Commence maintenant par analyser l'application existante, puis développe toutes les fonctionnalités possibles dans ce cadre.

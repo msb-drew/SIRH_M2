@@ -4,6 +4,7 @@ import './v3.css';
 import './finalisation.css';
 import './actif.css';
 import './actif-modules.css';
+import './support.css';
 import {actifEnabled,productName} from '@/lib/actif';
 import type { Metadata } from 'next';
 import {currentLocale} from '@/lib/i18n/server';

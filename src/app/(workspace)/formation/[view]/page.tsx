@@ -1,5 +1,6 @@
 
 import {T} from '@/components/i18n';
+import {VoiceTrainingResults} from '@/components/voice-training-results';
 import {notFound,redirect} from 'next/navigation';
 import Link from 'next/link';
 import {loadData} from '@/lib/data';
@@ -14,5 +15,5 @@ export default async function Page({params,searchParams}:{params:Promise<{view:s
  if(actifEnabled()&&personalTrainingViews[view]){const [d,a]=await Promise.all([loadData('formation'),loadActif('training')]);return <><header className="hr-heading"><Link href="/tableau-de-bord"><T k={"← Accueil"}/></Link><h1>{<T k={personalTrainingViews[view]}/>}</h1></header><TrainingNavigation view={view}/><ActifNotice p={p}/><ActifTraining d={d} a={a} view={view}/></>;}
  if(!views[view])notFound();let d=await loadData('formation');if(view==='gestion'&&!d.rh||view==='bilan'&&!d.rh&&!d.manager)notFound();if(view==='mes-formations')d={...d,employees:[d.employee],enrollments:d.enrollments.filter(e=>e.employee_id===d.employee.id)};
  const budget=actifEnabled()&&['bilan','gestion'].includes(view)?await loadActif('training'):null;
- return <><header className="hr-heading"><Link href="/tableau-de-bord"><T k={"← Accueil"}/></Link><h1>{<T k={views[view]}/>}</h1></header><ActifNotice p={p}/>{budget&&view==='gestion'&&<CourseRules d={d} a={budget}/>} {budget&&view==='bilan'&&<TrainingBudget d={d} a={budget} year={p.annee||d.current.slice(0,4)}/>}<TrainingV3 d={d} p={{...p,...(view==='bilan'?{annee:p.annee||d.current.slice(0,4)}:{}),vue:view,dedicated:'1'}}/></>;
+ return <><header className="hr-heading"><Link href="/tableau-de-bord"><T k={"← Accueil"}/></Link><h1>{<T k={views[view]}/>}</h1></header><ActifNotice p={p}/>{actifEnabled()&&view==='catalogue'&&p.assistant==='excel'&&<VoiceTrainingResults d={d}/>} {budget&&view==='gestion'&&<CourseRules d={d} a={budget}/>} {budget&&view==='bilan'&&<TrainingBudget d={d} a={budget} year={p.annee||d.current.slice(0,4)}/>}<TrainingV3 d={d} p={{...p,...(view==='bilan'?{annee:p.annee||d.current.slice(0,4)}:{}),vue:view,dedicated:'1'}}/></>;
 }
