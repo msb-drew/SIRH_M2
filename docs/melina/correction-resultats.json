@@ -1,0 +1,73 @@
+{
+  "at": "2026-11-23T21:51:54.083Z",
+  "businessWrites": false,
+  "results": [
+    {
+      "name": "RH : les écrans recomposés répondent avec leurs données",
+      "result": "PASS"
+    },
+    {
+      "name": "Annuaire : 1 005 dossiers, page 2 et filtres conservés",
+      "result": "PASS"
+    },
+    {
+      "name": "Manager : dossier propre et équipe, absence des dossiers hors équipe",
+      "result": "PASS"
+    },
+    {
+      "name": "Collaborateur : Accueil, dossier et modules autorisés ; dossier RH refusé",
+      "result": "PASS"
+    },
+    {
+      "name": "Texte : export Word/PDF et réimport Unicode après correction PDF",
+      "result": "PASS"
+    },
+    {
+      "name": "La connexion reste obligatoire et les origines étrangères sont refusées",
+      "result": "PASS"
+    }
+  ],
+  "responsive": {
+    "requested": {
+      "width": 1024,
+      "height": 768
+    },
+    "actualWidth": 1265,
+    "result": "NOT_VALIDATED"
+  },
+  "unitTests": {
+    "passed": 76,
+    "failed": 0
+  },
+  "build": {
+    "command": "node private/support/start.mjs build",
+    "compiled": true,
+    "typescript": true,
+    "result": "PASS"
+  },
+  "browser": {
+    "desktopWidth": 1265,
+    "overflowObserved": false,
+    "triKeyboard": "PASS",
+    "screenshots": 20,
+    "comparisonPages": 10,
+    "tablet": "NOT_VALIDATED",
+    "measuredPages": [
+      "annuaire",
+      "reporting",
+      "planning",
+      "campagnes",
+      "accueil collaborateur"
+    ]
+  },
+  "finalFilterCheck": {
+    "at": "2026-11-23T21:59:06.266Z",
+    "businessWrites": false,
+    "results": [
+      {
+        "name": "Annuaire : 1 005 dossiers, page 2 et filtres conservés",
+        "result": "PASS"
+      }
+    ]
+  }
+}

@@ -40,3 +40,15 @@ Le build final a réussi après correction d’un typage Row dans le contrôle d
 Le cycle GTA a créé une absence technique pour 1003, validée une seule fois puis annulée : le solde final est identique et l’historique reste présent. La recette de recrutement a créé une offre puis l’a conservée Annulée. Le parcours CV URL a temporairement ouvert cette seule offre de recette dans la démonstration, vérifié la lettre requise puis facultative, le consentement et le refus du double envoi ; la candidature technique a été clôturée Refusé avec motif, et l’offre remise Annulée avec lettre requise. Le lien example.test sert au test de protocole ; aucun CV externe réel n’a été téléchargé. Aucun compte ni dossier salarié ajouté, aucune donnée de production modifiée.
 
 La recette navigateur confirme les vues RH/manager/collaborateur, le catalogue sur tablette, le planning contenu, le transfert rédaction vers traduction et les favoris privés. Les limites de moteur IA, SPST et audio matériel restent explicitement affichées.
+
+## Reprise visuelle demandée le 23 novembre 2026
+
+Demande exacte : « lance la correction du visuel a partir des modif du fichier prompt Melina ».
+
+L’utilisatrice a signalé que la première livraison restait trop proche de l’ancienne. L’agent a reconnu une traduction visuelle insuffisante et une annonce de disponibilité prématurée. La reprise utilise les images déjà extraites du DOCX et les références d’Accueil transmises. Le travail porte sur la composition des écrans, pas sur une nouvelle base ou une recréation de l’application.
+
+Réalisé : Accueils RH/manager/collaborateur, connexion, synthèses et filtres de l’annuaire, fiche en six blocs, planning avec synthèse latérale, recrutement, campagnes en tableau avec progression, catalogue, reporting compact et atelier de rédaction. Les formulaires, actions serveur, identifiants, règles RLS et données métier existants sont conservés. Le défaut d’import PDF observé sur la Preview a aussi reçu un correctif de chargement des primitives canvas ; le réimport Word/PDF Unicode passe en local, la vérification Vercel attend une future publication autorisée.
+
+Vérifié : 76 tests réussis ; six groupes HTTP locaux réussis, y compris les trois profils et les limites de leurs périmètres. Le menu de tri est utilisable au clavier avec focus visible. La compilation Next.js et son contrôle TypeScript réussissent. Aucune écriture de scénario métier pendant cette correction, aucune migration, aucun changement de mot de passe, aucun changement de production.
+
+Écart de recette à conserver : l’outil n’a pas appliqué le viewport demandé à l’interface locale. La recette tablette de cette nouvelle composition n’est pas validée, même si une itération antérieure avait été vérifiée sur tablette. Les captures prises pendant des transitions de menu ont été reprises pour assurer une comparaison lisible. Les dix comparaisons réelles sont dans `Comparatif_visuel_Melina.html` ; les limites figurent dans `correction-visuelle.md`. Aucun déploiement Vercel de cette correction avant validation du visuel.

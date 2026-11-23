@@ -1,5 +1,9 @@
 # SIRH M2
 
+## Correction visuelle Mélina — en attente de validation
+
+La composition des écrans a été reprise sur `ameliorations-sirh`. [Ouvrir les dix comparaisons avant/après](Comparatif_visuel_Melina.html), [modifications et limites](docs/melina/correction-visuelle.md), [vérifications](docs/melina/correction-resultats.json). Cette correction est locale, non publiée sur Vercel. Les captures après montrent la nouvelle interface ; la Preview existante reste sur `0d7b7d7`. La validation tablette reste ouverte.
+
 ## Mission Mélina — 23 novembre 2026
 
 La nouvelle version est préparée sur `ameliorations-sirh`, avec 1 005 dossiers dans la base isolée de démonstration. Production conservée. [Synthèse et limites](docs/melina/livraison.md), [tableau complet A–L](docs/melina/matrice-exigences.md), [tests réels](docs/melina/resultats-techniques.json), [journal universitaire](docs/melina/journal-prompts.md), [comparatif autonome avant/après](Comparatif_Melina.html). La nouvelle Preview sera référencée dans le rapport de livraison une fois son déploiement vérifié.
