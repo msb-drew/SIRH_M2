@@ -3,19 +3,31 @@ import {z} from 'zod';
 import {identity} from '@/lib/auth';
 import {requireActif} from '@/lib/actif-data';
 import {isSameRequestOrigin} from '@/lib/request-origin';
+import {isReadOnlyPreview} from '@/lib/preview';
 import {answerCommand} from '@/lib/assistant-commands';
 import {voiceCommand} from '@/lib/voice-assistant';
 import {readPages} from '@/lib/read-pages';
 import {assistantIntent,assistantTopics,type AssistantAnswer} from '@/lib/assistant';
-const input=z.object({topic:z.enum(assistantTopics).optional(),question:z.string().trim().min(1).max(500).optional()}).strict().refine(v=>v.topic||v.question);
+const input=z.object({topic:z.enum(assistantTopics).optional(),question:z.string().trim().min(1).max(500).optional(),conversationId:z.uuid().optional()}).strict().refine(v=>v.topic||v.question);
 export async function POST(req:NextRequest){
  requireActif();if(!isSameRequestOrigin(req.headers.get('origin'),req.headers.get('host'),req.url))return new Response('Origine refusée',{status:403});
  if(Number(req.headers.get('content-length'))>4096)return new Response('Question trop longue',{status:413});
- const {client,employee}=await identity();let raw:unknown;try{raw=await req.json()}catch{return new Response('Question invalide',{status:400})}const parsed=input.safeParse(raw);if(!parsed.success)return new Response('Question invalide',{status:400});
+ const {client,employee,user}=await identity();let raw:unknown;try{raw=await req.json()}catch{return new Response('Question invalide',{status:400})}const parsed=input.safeParse(raw);if(!parsed.success)return new Response('Question invalide',{status:400});
+ if(parsed.data.conversationId){const c=await client.from('noria_conversations').select('id').eq('id',parsed.data.conversationId).is('archived_at',null).maybeSingle();if(c.error)return NextResponse.json({error:'Historique indisponible.'},{status:503});if(!c.data)return NextResponse.json({error:'Conversation inaccessible.'},{status:404});}
+ async function respond(answer:AssistantAnswer){
+  if(isReadOnlyPreview())return NextResponse.json(answer,{headers:{'Cache-Control':'private, no-store'}});
+  let conversationId=parsed.success?parsed.data.conversationId:undefined;
+  try{if(!conversationId){const created=await client.rpc('noria_conversation_manage',{p_action:'create'});if(created.error)throw Error();conversationId=created.data as string;}
+   // A profile can change while this request is running. Never save an old-profile answer under a newly selected profile.
+   const scope=await client.from('noria_conversations').select('id').eq('id',conversationId).eq('user_id',user.id).eq('active_role',employee.role).is('archived_at',null).maybeSingle();if(scope.error||!scope.data)throw Error();
+   const saved=await client.rpc('noria_conversation_append',{p_id:conversationId,p_question:parsed.success?(parsed.data.question||parsed.data.topic||'Aide'):'Aide',p_answer:answer});if(saved.error)throw Error();
+   return NextResponse.json({...answer,conversationId},{headers:{'Cache-Control':'private, no-store'}});
+  }catch{return NextResponse.json({...answer,historyWarning:'La réponse est disponible, mais son enregistrement dans l’historique a échoué.'},{headers:{'Cache-Control':'private, no-store'}})}
+ }
  const topic=parsed.data.topic||assistantIntent(parsed.data.question!),own=employee.id;
  const command=voiceCommand(parsed.data.question??'');
  if(command.kind==='training'||command.kind==='payslip'||(command.kind==='leave'&&topic==='solde')){
-  try{return NextResponse.json(await answerCommand({client,employee},command),{headers:{'Cache-Control':'private, no-store'}})}
+  try{return await respond(await answerCommand({client,employee},command))}
   catch{return NextResponse.json({message:'Votre espace ne peut pas être consulté pour le moment. Réessayez dans quelques instants.',links:[]},{status:503,headers:{'Cache-Control':'private, no-store'}})}
  }
  let answer:AssistantAnswer={message:'Je peux vous guider sur vos congés, formations, entretiens, documents et demandes RH. Choisissez un sujet ci-dessous.',links:[{label:'Aide et support',href:'/aide'}]};
@@ -35,5 +47,5 @@ export async function POST(req:NextRequest){
   answer={message:'Votre dossier contient {count} document(s) accessible(s). Les attestations et les documents déposés restent accessibles selon vos autorisations.',values:{count:result.count??0},links:[{label:'Mes documents',href:'/administration/documents?collaborateur='+own}]};
  }else if(topic==='demandes')answer={message:'Une question administrative ou un justificatif à transmettre ? Créez une demande RH et suivez sa réponse dans votre historique. Les pièces restent privées.',links:[{label:'Mes demandes RH',href:'/mes-demandes-rh'}]};
  else if(topic==='equipe')answer=employee.role==='COLLABORATEUR'?{message:'L’organigramme présente les liens de votre équipe. Il ne donne pas accès aux dossiers confidentiels de vos collègues.',links:[{label:'Mon équipe',href:'/collaborateurs/organigramme'}]}:{message:'Votre profil actif détermine votre périmètre. Retrouvez les demandes et les entretiens autorisés dans les pages de gestion de l’équipe.',links:[{label:'Validations de l’équipe',href:'/gta/validations'},{label:'Entretiens de l’équipe',href:'/entretiens/equipe'}]};
- return NextResponse.json(answer,{headers:{'Cache-Control':'private, no-store'}});
+ return respond(answer);
 }

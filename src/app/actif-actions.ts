@@ -1,4 +1,5 @@
 'use server';
+import {employeeForm} from '@/lib/employee-form';
 import {redirect} from 'next/navigation';import {revalidatePath} from 'next/cache';import {z} from 'zod';
 import {identity} from '@/lib/auth';import {requireActif} from '@/lib/actif-data';import {isReadOnlyPreview} from '@/lib/preview';import {actifReturn,actifResult} from '@/lib/actif-routes';
 const uid=z.string().uuid(),text=(f:FormData,k:string,max=10000)=>z.string().max(max).parse(String(f.get(k)??'').trim()),id=(f:FormData,k:string)=>uid.parse(text(f,k)),nullable=(f:FormData,k:string)=>text(f,k)||null;
@@ -9,7 +10,7 @@ export async function actifAction(f:FormData){
  try{
  const {client,employee}=await writable();const call=async(name:string,args:Record<string,unknown>)=>{const r=await client.rpc(name,args);if(r.error)throw Error(r.error.message);return r.data;};
  switch(text(f,'operation',100)){
- case 'campaign':{const cid=await call('actif_create_campaign',{p_title:text(f,'title',200),p_kind:text(f,'kind'),p_start:text(f,'starts_on'),p_end:text(f,'ends_on'),p_service:nullable(f,'service'),p_contract:nullable(f,'contract')});target='/entretiens/campagnes?campagne='+cid;break;}
+ case 'campaign':{if(employee.role!=='RH_ADMIN')throw Error('Création de campagne réservée aux RH.');const cid=await call('actif_create_campaign',{p_title:text(f,'title',200),p_kind:text(f,'kind'),p_start:text(f,'starts_on'),p_end:text(f,'ends_on'),p_service:nullable(f,'service'),p_contract:nullable(f,'contract')});target='/entretiens/campagnes?campagne='+cid;break;}
  case 'review_schedule':await call('actif_schedule_review',{p_review:id(f,'review_id'),p_at:new Date(text(f,'meeting_at')+text(f,'offset')).toISOString(),p_manager:nullable(f,'manager_id')?integer(f,'manager_id'):null});break;
  case 'review_employee':await call('actif_save_employee_review',{p_review:id(f,'review_id'),p_summary:text(f,'summary'),p_preparation:text(f,'preparation'),p_mobility:text(f,'mobility'),p_development:text(f,'development'),p_comment:text(f,'comment')});break;
  case 'review_manager':{
@@ -34,9 +35,13 @@ export async function actifAction(f:FormData){
  case 'planning':{const result=await call('actif_save_planning',{p_entry:nullable(f,'entry_id')?id(f,'entry_id'):null,p_employee:integer(f,'employee_id'),p_day:text(f,'day'),p_half:text(f,'half'),p_kind:text(f,'kind'),p_hours:z.coerce.number().positive().max(24).parse(f.get('hours')),p_comment:text(f,'comment',2000)});const url=new URL(target,'https://noria.invalid');url.searchParams.set('personne',String(integer(f,'employee_id')));url.searchParams.set('jour',text(f,'day'));url.searchParams.set('saisie',result);target=url.pathname+url.search;break;}
  case 'planning_decision':await call('actif_decide_planning',{p_entry:id(f,'entry_id'),p_approve:text(f,'decision')==='approve',p_reason:text(f,'reason')});break;
  case 'planning_cancel':await call('actif_cancel_planning',{p_entry:id(f,'entry_id'),p_reason:text(f,'reason')});break;
+ case 'report_favorite':{if(!['RH_ADMIN','MANAGER'].includes(employee.role))throw Error('Profil management requis.');const action=text(f,'intent');if(!['create','archive'].includes(action))throw Error('Action invalide.');const filters=Object.fromEntries(['categorie','service','contrat','role','debut','fin','colonnes','comparaison'].map(k=>[k,text(f,k,1000)]));await call('noria_report_favorite',{p_action:action,p_id:action==='archive'?id(f,'favorite_id'):null,p_title:action==='create'?text(f,'title',120):null,p_filters:action==='create'?filters:null});break;}
+ case 'employee_edit':{if(employee.role!=='RH_ADMIN'||f.get('confirmed')!=='yes')throw Error('Confirmation RH requise.');const eid=integer(f,'employee_id');await call('noria_update_employee',{p_employee:eid,p_data:employeeForm(f)});target='/collaborateurs/'+eid+'?onglet=contrat';break;}
+ case 'application_cv_url':await call('noria_application_cv_url',{p_request:id(f,'request_id'),p_url:text(f,'cv_url',2048)});break;
+ case 'job_requirements':if(employee.role!=='RH_ADMIN')throw Error('Action réservée aux RH.');await call('noria_job_requirements',{p_job:id(f,'job_id'),p_letter_required:f.get('letter_required')==='yes'});break;
  case 'employee_create':{
   if(employee.role!=='RH_ADMIN')throw Error('Création réservée aux RH.');
-  const details=Object.fromEntries(['date_naissance','date_embauche','date_fin_contrat','niveau_classification','salaire_brut_mensuel','taux_temps_travail','competences_cles','niveau_formation'].map(k=>[k,text(f,k)]));
+  const details=Object.fromEntries(['date_naissance','date_embauche','date_fin_contrat','niveau_classification','salaire_brut_mensuel','taux_temps_travail','competences_cles','niveau_formation','sexe'].map(k=>[k,text(f,k)]));
   const eid=await call('actif_create_employee',{p_data:{id:integer(f,'employee_id'),nom:text(f,'nom',100),prenom:text(f,'prenom',100),email:z.email().parse(text(f,'email',254)),service:text(f,'service',100),poste:text(f,'poste',200),contrat:text(f,'contract'),manager_id:nullable(f,'manager_id'),role:text(f,'role'),cp_initial:z.coerce.number().nonnegative().parse(f.get('cp_initial')),rtt_initial:z.coerce.number().nonnegative().parse(f.get('rtt_initial')),details},p_confirm_admin:f.get('confirm_admin')==='yes'});target='/collaborateurs/'+eid;break;
  }
  case 'grant_rh':await call('actif_grant_rh_profile',{p_employee:integer(f,'employee_id'),p_reason:text(f,'reason'),p_confirm:f.get('confirmed')==='yes'});break;

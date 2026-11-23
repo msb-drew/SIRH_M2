@@ -1,0 +1,10 @@
+import {z} from 'zod';
+export const scenarioInput=z.object({title:z.string().trim().min(1).max(120),kind:z.enum(['recrutement','formation','absences','mobilite']),horizon:z.union([z.literal(3),z.literal(6),z.literal(12)]),start:z.iso.date(),hires:z.number().int().min(0).max(500),annualCost:z.number().min(0).max(1000000),trainingBudget:z.number().min(0).max(10000000),trainingHours:z.number().min(0).max(100000),trainingPeople:z.number().int().min(0).max(1005),absenceRate:z.number().min(0).max(100),mobility:z.number().int().min(0).max(1005)}).strict();
+export type ScenarioInput=z.infer<typeof scenarioInput>;
+export type ScenarioBaseline={asOf:string;scope:string;records:number;active:number;fte:number;annualSalary:number|null;knownEnds:{date:string;fte:number}[];absenceRate:number;skills:{label:string;people:number}[]};
+export function horizonDate(start:string,months:number){const d=new Date(start+'T12:00Z'),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+months);const max=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(day,max));return d.toISOString().slice(0,10)}
+export function scenarioResult(b:ScenarioBaseline,v:ScenarioInput){
+ const end=horizonDate(b.asOf,v.horizon),leavers=b.knownEnds.filter(d=>d.date>=b.asOf&&d.date<=end),departures=leavers.length,hires=v.kind==='recrutement'&&v.start<=end&&v.start>=b.asOf?v.hires:0,after=Math.max(0,b.active-departures+hires),days=Math.max(0,(Date.parse(end)-Date.parse(v.start))/86400000),cost=hires*v.annualCost*Math.min(days/365.25,v.horizon/12);
+ const fteAfter=Math.max(0,b.fte-leavers.reduce((sum,e)=>sum+e.fte,0))+hires,capacityBefore=b.fte*(1-b.absenceRate/100),capacityAfter=fteAfter*(1-(v.kind==='absences'?v.absenceRate:b.absenceRate)/100);
+ return {end,departures,hires,after,cost,costLow:cost*.8,costHigh:cost*1.2,capacityBefore,capacityAfter,trainingBudget:v.kind==='formation'?v.trainingBudget:0,trainingHours:v.kind==='formation'?v.trainingHours:0,trainingCoverage:v.kind==='formation'&&after?100*Math.min(v.trainingPeople,after)/after:0,mobility:v.kind==='mobilite'?Math.min(v.mobility,b.active):0};
+}

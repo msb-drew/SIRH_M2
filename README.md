@@ -1,5 +1,11 @@
 # SIRH M2
 
+## Mission Mélina — 23 novembre 2026
+
+La nouvelle version est préparée sur `ameliorations-sirh`, avec 1 005 dossiers dans la base isolée de démonstration. Production conservée. [Synthèse et limites](docs/melina/livraison.md), [tableau complet A–L](docs/melina/matrice-exigences.md), [tests réels](docs/melina/resultats-techniques.json), [journal universitaire](docs/melina/journal-prompts.md), [comparatif autonome avant/après](Comparatif_Melina.html). La nouvelle Preview sera référencée dans le rapport de livraison une fois son déploiement vérifié.
+
+Les moteurs de génération/traduction et l’agenda SPST ne sont pas connectés ; leurs limites sont affichées. Les identifiants et mots de passe existants restent inchangés et hors du dépôt.
+
 Application RH pédagogique pour 100 collaborateurs fictifs : GTA, éléments variables de paie, Formation, Recrutement et Administration du personnel.
 
 ## Finalisation du 18 novembre 2026

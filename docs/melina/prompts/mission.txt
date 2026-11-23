@@ -1,0 +1,363 @@
+# MISSION — EXÉCUTION INTÉGRALE DES MODIFICATIONS DU SIRH EXISTANT
+
+Tu es un développeur full-stack senior et un expert fonctionnel des SIRH (Systèmes d'Information des Ressources Humaines), spécialisé dans le développement, l'ergonomie, la sécurité et l'intégration d'applications RH.
+
+Je te transmets le document **`Prompt_melina.docx`**, qui contient les spécifications détaillées des modifications à réaliser sur notre application SIRH existante, ainsi que les maquettes visuelles de référence.
+
+**Ta mission consiste à réaliser fidèlement toutes les modifications décrites dans ce document, sans en inventer, sans en supprimer et sans en modifier le sens.**
+
+Le document joint constitue la référence principale de cette intervention.
+
+## 1. RÈGLES ABSOLUES
+
+1. Travaille dans l'application SIRH EXISTANTE.
+2. Ne recrée pas l'application de zéro.
+3. Conserve toutes les fonctionnalités déjà opérationnelles.
+4. Ne supprime aucun module, aucune donnée ni aucun historique.
+5. Respecte strictement les spécifications fonctionnelles du document.
+6. Utilise les maquettes jointes comme références visuelles pour la présentation, la hiérarchie des informations, les couleurs, les proportions et les interactions.
+7. Ne copie pas les chiffres, les noms ou les données fictives présents sur les maquettes.
+8. Ne crée aucune fonctionnalité supplémentaire qui ne serait pas demandée dans le document.
+9. Ne remplace pas une fonction réelle par une simulation.
+10. Ne prétends pas qu'une fonctionnalité fonctionne si elle n'a pas été correctement implémentée et vérifiée.
+
+Le document indique que notre SIRH contient **1 005 collaborateurs**.
+
+Vérifie ce nombre dans la base active et préserve l'intégralité des dossiers existants.
+
+## 2. LECTURE OBLIGATOIRE DU DOCUMENT
+
+Avant de commencer à coder, lis intégralement les 42 pages de `Prompt_melina.docx`.
+
+Analyse le texte ET les images.
+
+Le document comprend un prompt maître, un complément fonctionnel et des annexes visuelles.
+
+**Toutes ces parties doivent être prises en compte.**
+
+### Prompt maître — Sections A à I
+
+**A. Règles transversales et identité visuelle**
+
+Appliquer exactement les règles décrites concernant l'interface, le menu latéral existant, les couleurs, la navigation, l'accessibilité et les données collaborateurs.
+
+**B. Données, rôles et garde-fous**
+
+Respecter les données existantes, les 1 005 collaborateurs et les droits RH_ADMIN, MANAGER et COLLABORATEUR.
+
+**C. Recrutement**
+
+Appliquer toutes les modifications demandées concernant les offres d'emploi, les candidatures, le Kanban, les fiches candidats, les entretiens, l'onboarding et les statistiques.
+
+Conserver les fonctionnalités supplémentaires existantes, notamment la cooptation.
+
+**D. Administration du personnel et collaborateurs**
+
+Appliquer toutes les modifications concernant les dossiers salariés, la gestion électronique des documents, les alertes, les documents types, l'organigramme, les statistiques et le suivi administratif des visites médicales.
+
+Respecter la demande de regroupement du module Collaborateurs dans Administration du personnel.
+
+**E. Entretiens et performance**
+
+Appliquer toutes les modifications concernant les campagnes, les formulaires, les évaluations, les objectifs, les validations, les exports et la matrice 9-box.
+
+**F. Reporting RH — Analyse et simulations**
+
+Appliquer les demandes concernant les tableaux de bord, les indicateurs, les rapports, les analyses stratégiques et les simulations RH.
+
+Distinguer clairement les données observées des hypothèses de simulation, comme demandé dans le document.
+
+**G. Temps et activités — GTA**
+
+Conserver et améliorer le planning central, les demandes, les compteurs, les validations et les tableaux de bord conformément aux spécifications.
+
+Respecter les règles de calcul des absences, les droits utilisateurs et la mise à jour des soldes.
+
+**H. Formation**
+
+Appliquer les modifications concernant le catalogue, les sessions, les inscriptions, les habilitations, le bilan annuel et les historiques individuels.
+
+Conserver les règles de validation et les contrôles de disponibilité.
+
+**I. Exécution, qualité et recette**
+
+Respecter la méthode de réalisation, les contrôles, les tests et les livrables décrits dans cette section.
+
+### Complément — Sections J à L
+
+Le complément du document ajoute explicitement des instructions concernant les modules Applications RH et Santé au travail.
+
+Il doit être pris en compte avec le prompt maître.
+
+La mention initiale indiquant que ces modules sont hors périmètre ne doit donc pas conduire à ignorer les modifications expressément demandées dans le complément.
+
+**J. Applications RH**
+
+Appliquer les spécifications concernant :
+
+- L'accueil Applications RH.
+- L'Assistant IA et l'évolution de l'assistant Noria existant.
+- L'interface conversationnelle.
+- La reconnaissance et la synthèse vocales.
+- Les interactions autorisées avec les modules métiers.
+- Microsoft Copilot.
+- La Rédaction IA.
+- La Traduction IA.
+- Les droits d'accès, la confidentialité et les connexions techniques.
+
+Ne crée pas un second assistant Noria si l'assistant existant peut être réutilisé et adapté, comme le demande le document.
+
+Les fonctionnalités dépendant de moteurs externes doivent être réellement connectées ou clairement signalées comme indisponibles.
+
+Identifie les éventuelles licences, API et dépenses nécessaires avant leur activation.
+
+**K. Santé au travail — Noria Santé**
+
+Appliquer les spécifications concernant :
+
+- Les cinq motifs de visite.
+- La prise de rendez-vous.
+- Les interfaces spécifiques aux collaborateurs, managers et RH_ADMIN.
+- La confidentialité des démarches.
+- Les calendriers et créneaux disponibles.
+- Les confirmations et notifications.
+- La synchronisation avec Administration du personnel > Visites médicales.
+
+Respecter strictement les restrictions de visibilité demandées pour chaque rôle.
+
+Ne pas inventer de créneaux médicaux ou présenter une demande de rendez-vous comme une réservation confirmée sans connexion effective au service concerné.
+
+**L. Recette et références visuelles complémentaires**
+
+Respecter les instructions de contrôle, de tests, de confidentialité, de synchronisation et de non-régression.
+
+## 3. UTILISATION EXACTE DES MAQUETTES VISUELLES
+
+Le document contient de nombreuses images de référence.
+
+**Tu dois réellement examiner ces images et t'en servir pour modifier les interfaces correspondantes.**
+
+Les références sont regroupées comme suit :
+
+| Pages du document joint | Références |
+|---|---|
+| 10 à 14 | Recrutement |
+| 14 à 19 | Administration du personnel et collaborateurs |
+| 20 à 23 | Entretiens et performance |
+| 23 à 25 | Reporting RH |
+| 26 à 30 | Temps et activités |
+| 31 à 34 | Formation |
+| 35 à 38 | Applications RH et outils IA |
+| 39 à 42 | Santé au travail — Noria Santé |
+
+Les numéros figurant dans les titres des maquettes correspondent aux références visuelles du document d'origine.
+
+### Consignes graphiques
+
+- Respecte la structure et la disposition des éléments présentés dans les maquettes lorsqu'elles correspondent aux modifications demandées.
+- Reprends la hiérarchie des informations, les cartes, les tableaux, les formulaires et les interactions décrites.
+- Respecte les couleurs et la présentation souhaitées.
+- Conserve la barre latérale coulissante/rétractable actuelle et ses couleurs claires, conformément à la section A.
+- Ne remplace pas cette barre latérale par le menu bleu nuit visible sur certaines maquettes.
+- Ne recopie pas les données chiffrées des captures.
+- Conserve une interface cohérente et adaptée aux différents profils.
+
+**Les modifications visuelles doivent être réellement visibles dans l'application.**
+
+Ne te contente pas de modifier quelques couleurs si le document demande une refonte de la disposition ou du fonctionnement d'une page.
+
+Si certaines images du document ne sont pas lisibles ou accessibles, signale précisément lesquelles avant de prétendre les avoir reproduites.
+
+## 4. ANALYSER L'APPLICATION AVANT DE LA MODIFIER
+
+Avant toute intervention :
+
+1. Inspecte les fichiers et l'architecture existante.
+2. Identifie les pages et les routes.
+3. Identifie les composants réutilisables.
+4. Analyse la structure Supabase et les migrations existantes.
+5. Vérifie l'authentification et les autorisations.
+6. Identifie les fonctionnalités déjà conformes au document.
+7. Identifie les fonctionnalités à compléter ou corriger.
+8. Identifie les dépendances externes.
+9. Vérifie les tests existants.
+10. Vérifie les possibilités de sauvegarde et de restauration.
+
+Présente un diagnostic synthétique indiquant :
+
+- Ce qui existe déjà.
+- Ce qui doit changer.
+- Les fichiers concernés.
+- Les éventuelles modifications de base de données.
+- Les risques et dépendances.
+- L'ordre de réalisation.
+
+Ce diagnostic ne doit pas remplacer le développement demandé.
+
+## 5. RÉALISER TOUTES LES MODIFICATIONS DU DOCUMENT
+
+Après le diagnostic, réalise les modifications directement dans le projet.
+
+Travaille par lots cohérents, conformément aux étapes prévues dans les sections I et L.
+
+Pour chaque module :
+
+1. Analyse les spécifications correspondantes.
+2. Compare-les avec le fonctionnement existant.
+3. Identifie les éléments réutilisables.
+4. Applique toutes les modifications demandées.
+5. Respecte les maquettes correspondantes.
+6. Vérifie les droits.
+7. Teste les fonctionnalités.
+8. Contrôle l'absence de régression.
+
+Ne supprime aucune fonctionnalité simplement parce qu'elle n'apparaît pas sur une maquette.
+
+Si une fonctionnalité existe déjà et correspond aux exigences, conserve-la et évite de la développer une deuxième fois.
+
+En cas de contradiction entre une maquette et le cahier des charges métier, applique les règles d'arbitrage décrites dans le document et signale la décision.
+
+## 6. BASE DE DONNÉES ET SÉCURITÉ
+
+Conserve l'ensemble des données existantes.
+
+Ne supprime aucun collaborateur.
+
+Ne réinitialise aucune table.
+
+Ne remplace aucune donnée réelle du projet par les données des maquettes.
+
+Les droits doivent être respectés côté interface, côté serveur, sur les API et dans Supabase.
+
+Préserve les données confidentielles, notamment les rémunérations, les évaluations et les données liées à la santé.
+
+Avant toute migration Supabase :
+
+- Présente les modifications nécessaires.
+- Vérifie leur compatibilité.
+- Prépare une sauvegarde adaptée.
+- Demande mon autorisation.
+
+N'effectue pas de modification destructive.
+
+## 7. PRÉSERVER L'APPLICATION INITIALE
+
+Dépôt GitHub :
+
+`msb-drew/SIRH_M2`
+
+Branche d'origine :
+
+`codex/sirh-m2`
+
+Branche prévue pour les modifications :
+
+`ameliorations-sirh`
+
+Point de sauvegarde initial :
+
+`ac13cd42f39f270431b6df76fae12988e1e80a04`
+
+Vérifie l'état actuel du dépôt et de la branche avant de commencer.
+
+Conserve le travail déjà réalisé sur la branche de modifications.
+
+Ne réinitialise pas cette branche et ne supprime pas les améliorations existantes.
+
+Ne modifie pas la version initiale sauvegardée.
+
+Ne déploie pas en production sans mon accord.
+
+## 8. TESTS ET CONTRÔLES
+
+Effectue tous les tests demandés dans les sections I et L du document.
+
+Contrôle notamment :
+
+- Les trois profils et leurs autorisations.
+- La préservation des 1 005 collaborateurs.
+- Les listes, filtres, recherches et paginations.
+- Les calculs et règles métier.
+- Les demandes et validations.
+- Les documents et exports.
+- Les interactions entre modules.
+- Les workflows des entretiens et formations.
+- Les tableaux de bord et simulations.
+- Les fonctions d'Applications RH.
+- Les fonctions vocales effectivement connectées.
+- Le parcours de réservation de Noria Santé.
+- La synchronisation administrative des visites médicales.
+- La confidentialité des données sensibles.
+- La navigation, l'accessibilité et l'affichage sur différents écrans.
+
+Ne réalise pas de tests destructifs sur les données de production.
+
+N'annonce jamais un test comme réussi s'il n'a pas été exécuté.
+
+## 9. TABLEAU RÉCAPITULATIF DES CHANGEMENTS
+
+À la fin de chaque lot, présente un tableau avec les informations suivantes :
+
+| Module | Modification demandée dans le document | Modification réellement réalisée | Référence visuelle | Test et résultat | Statut |
+|---|---|---|---|---|---|
+
+Le tableau doit couvrir toutes les modifications pertinentes du lot.
+
+Distingue clairement :
+
+- Déjà conforme.
+- Modifié.
+- Ajouté.
+- Partiellement réalisé.
+- Bloqué par une dépendance.
+- Non testé.
+
+Pour chaque lot, indique également :
+
+- Les fichiers modifiés.
+- Les routes ou pages concernées.
+- Les éventuelles migrations.
+- Les tests effectués.
+- Les problèmes rencontrés.
+- Les éléments restant à valider.
+
+Lorsque cela est possible, fournis des captures avant/après des pages concernées.
+
+## 10. LIVRAISON FINALE
+
+Lorsque tous les lots autorisés sont terminés :
+
+1. Fournis une synthèse des modifications.
+2. Présente le tableau récapitulatif complet.
+3. Indique les fonctionnalités qui étaient déjà conformes.
+4. Indique les fonctionnalités réellement ajoutées ou corrigées.
+5. Présente les tests exécutés et leurs résultats.
+6. Signale les fonctionnalités incomplètes ou non connectées.
+7. Indique les dépendances techniques restantes.
+8. Présente les modifications nécessitant une validation humaine.
+9. Confirme l'état de la branche de travail.
+10. Prépare la version pour prévisualisation sans remplacer la production.
+
+Conserve une trace exacte des véritables prompts, problèmes, corrections et résultats pour le journal universitaire.
+
+N'invente aucune intervention, aucun test ni aucune validation.
+
+## INSTRUCTION FINALE
+
+**Exécute fidèlement le document `Prompt_melina.docx` dans son intégralité, sections A à L et annexes visuelles incluses.**
+
+Ce document doit rester la référence pour le contenu précis des modifications.
+
+Ne réduis pas les spécifications à un simple résumé.
+
+Ne remplace pas les demandes détaillées par tes propres propositions.
+
+Ne laisse pas de côté les fonctionnalités explicitement demandées.
+
+Ne recrée pas l'application.
+
+Conserve toutes les données et fonctionnalités existantes.
+
+Réalise les modifications directement dans le code, vérifie leur fonctionnement, puis présente les résultats avec les tableaux et preuves demandés.
+
+**Commence par lire le document complet et toutes les maquettes, puis effectue le diagnostic et engage les modifications possibles sans risque pour la production.**

@@ -1,0 +1,243 @@
+{
+  "at": "2026-11-23T06:38:39.840Z",
+  "unit": {
+    "passed": 76,
+    "failed": 0
+  },
+  "build": {
+    "result": "PASS",
+    "command": "node private/support/start.mjs build",
+    "configuration": "démonstration, Next.js 16.4.5, webpack"
+  },
+  "groups": [
+    {
+      "source": "backend-results",
+      "results": [
+        {
+          "name": "Référentiel conservé : 1005 dossiers et lecture manager limitée",
+          "result": "PASS"
+        },
+        {
+          "name": "Conversations : isolation par compte et profil jusque dans RLS",
+          "result": "PASS"
+        },
+        {
+          "name": "Santé : refus hors périmètre et motifs personnels interdits au management",
+          "result": "PASS"
+        },
+        {
+          "name": "Démarche personnelle : persistante, idempotente, invisible aux RH et autres comptes",
+          "result": "PASS"
+        },
+        {
+          "name": "Demande administrative : une seule source, annulation personnelle visible dans le suivi RH",
+          "result": "PASS"
+        },
+        {
+          "name": "Scénario privé : aucune écriture métier, pas de lecture sous Collaborateur",
+          "result": "PASS"
+        },
+        {
+          "name": "Écritures directes et anonymes refusées sur les nouvelles tables",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "source": "editors-results",
+      "results": [
+        {
+          "name": "Édition RH : refus des managers, collaborateurs et champs sensibles",
+          "result": "PASS"
+        },
+        {
+          "name": "Modification persistée et auditée, puis valeur initiale rétablie sans perdre aucun champ",
+          "result": "PASS"
+        },
+        {
+          "name": "Favoris privés par compte et profil, archivage sans suppression",
+          "result": "PASS"
+        },
+        {
+          "name": "Pièces de candidature : réglage RH uniquement, URL non HTTPS rejetée",
+          "result": "PASS"
+        },
+        {
+          "name": "Référentiel et soldes conservés : 1005 dossiers, aucune valeur de sexe créée automatiquement",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "source": "campaign-results",
+      "results": [
+        {
+          "name": "RH_ADMIN : validation métier conservée",
+          "result": "PASS"
+        },
+        {
+          "name": "MANAGER : création refusée par la base",
+          "result": "PASS"
+        },
+        {
+          "name": "COLLABORATEUR : création refusée par la base",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "source": "http-results",
+      "results": [
+        {
+          "name": "Pages authentifiées et modules RH répondent sans erreur serveur",
+          "result": "PASS"
+        },
+        {
+          "name": "Annuaire : pagination réelle et recherche prénom + nom côté base",
+          "result": "PASS"
+        },
+        {
+          "name": "Manager et collaborateur : routes santé privées et reporting hors profil refusés",
+          "result": "PASS"
+        },
+        {
+          "name": "Historique assistant : conversation persistée puis rechargée avec isolation des profils",
+          "result": "PASS"
+        },
+        {
+          "name": "Imports/exports DOCX et PDF réels, accents préservés",
+          "result": "PASS"
+        },
+        {
+          "name": "Exports de rapports : colonnes et contrat filtrés conservés",
+          "result": "PASS"
+        },
+        {
+          "name": "Origines étrangères et accès anonyme rejetés",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "source": "final-http-results",
+      "results": [
+        {
+          "name": "Nouveaux rapports : données de soldes, habilitations, objectifs, échéances et santé agrégée exportables",
+          "result": "PASS"
+        },
+        {
+          "name": "Fiche PDF RH opérationnelle ; export interdit aux autres profils",
+          "result": "PASS"
+        },
+        {
+          "name": "Documents types : confirmation requise avant toute génération/archivage",
+          "result": "PASS"
+        },
+        {
+          "name": "Recette offre : brouillon créé, modification persistée, statut final Annulée",
+          "result": "PASS"
+        },
+        {
+          "name": "Réglage de lettre facultative persiste sur la seule offre annulée de recette, puis est rétabli",
+          "result": "PASS"
+        },
+        {
+          "name": "Simulations : calcul et export serveur, refus collaborateur et aucun changement de population",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "source": "assistant-final-results",
+      "results": [
+        {
+          "name": "RH_ADMIN : réponse réelle et historique enregistré sous le bon profil",
+          "result": "PASS"
+        },
+        {
+          "name": "COLLABORATEUR : réponse réelle et historique enregistré sous le bon profil",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "source": "gta-results",
+      "results": [
+        {
+          "name": "Demande pour son équipe, jours ouvrés et absence d’auto-validation/débit",
+          "result": "PASS"
+        },
+        {
+          "name": "Validation manager : débit unique, seconde validation refusée",
+          "result": "PASS"
+        },
+        {
+          "name": "Annulation auditée : solde initial rétabli, historique conservé",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "source": "cv-flow-results",
+      "results": [
+        {
+          "name": "CV HTTPS persistant, modification par un autre compte refusée ; confirmation et lettre obligatoire respectées",
+          "result": "PASS"
+        },
+        {
+          "name": "Soumission avec CV URL et lettre facultative configurée ; double envoi refusé sans doublon",
+          "result": "PASS"
+        },
+        {
+          "name": "Candidature de recette clôturée avec motif et historique conservé",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "source": "browser-results",
+      "results": [
+        {
+          "name": "RH : annuaire, création/édition d’une offre et statut final Annulée",
+          "result": "PASS"
+        },
+        {
+          "name": "30 modèles distincts ; changement de modèle revérifié sur Analyste SIRH puis Développeur full-stack, titre/service/responsable actualisés",
+          "result": "PASS"
+        },
+        {
+          "name": "Manager : deux bénéficiaires directs seulement, deux motifs privés désactivés et pas de suivi Santé",
+          "result": "PASS"
+        },
+        {
+          "name": "Collaborateur : bénéficiaire personnel et quatre liens Santé",
+          "result": "PASS"
+        },
+        {
+          "name": "Récapitulatif Santé : confirmation désactivée tant que la case n’est pas cochée",
+          "result": "PASS"
+        },
+        {
+          "name": "Conversation : réponse réelle de solde conservée en passage fenêtre vers page, historique visible",
+          "result": "PASS"
+        },
+        {
+          "name": "Rédaction vers traduction : texte manuel transmis et génération désactivée",
+          "result": "PASS"
+        },
+        {
+          "name": "Favori : colonnes et filtres persistés, puis archivage UI",
+          "result": "PASS"
+        },
+        {
+          "name": "Tablette 1024 × 768 : catalogue sans débordement horizontal, profil visible",
+          "result": "PASS"
+        },
+        {
+          "name": "GTA : grille conservée sans débordement du document au format ordinateur",
+          "result": "PASS"
+        }
+      ]
+    }
+  ]
+}

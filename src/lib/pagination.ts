@@ -1,0 +1,1 @@
+export function paginationPages(current:number,total:number):(number|'…')[]{const pages=[...new Set([1,total,current-2,current-1,current,current+1,current+2])].filter(n=>n>=1&&n<=total).sort((a,b)=>a-b),result:(number|'…')[]=[];for(const n of pages){const previous=result.at(-1);if(typeof previous==='number'&&n-previous>1)result.push('…');result.push(n)}return result}

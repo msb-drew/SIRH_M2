@@ -1,6 +1,6 @@
 export const assistantTopics=['solde','absence','formation','entretien','documents','equipe','demandes','aide'] as const;
 export type AssistantTopic=typeof assistantTopics[number];
-export type AssistantAnswer={navigate?:string;message:string;values?:Record<string,string|number>;links:{label:string;href:string}[]};
+export type AssistantAnswer={conversationId?:string;historyWarning?:string;navigate?:string;message:string;values?:Record<string,string|number>;links:{label:string;href:string}[]};
 /** Intent matching never becomes a query, employee ID or database filter. */
 export function assistantIntent(question:string):AssistantTopic{
  const q=question.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g,'').toLowerCase();

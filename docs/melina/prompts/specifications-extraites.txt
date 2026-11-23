@@ -1,0 +1,203 @@
+PROMPT MAÎTRE — MODIFICATIONS DU SIRH EXISTANT
+Tu es un développeur full-stack senior et expert fonctionnel SIRH. Travaille dans le dépôt EXISTANT, sans repartir de zéro. Le SIRH fonctionne déjà, repose sur les principes du cahier des charges M2 SIRH, et contient actuellement 1 005 collaborateurs. Ta mission est de modifier les interfaces, compléter les comportements et consolider les modules existants, conformément aux spécifications ci-dessous et aux maquettes jointes. Les images sont des références visuelles (structure, hiérarchie, proportions, couleurs, interactions), non une invitation à remplacer le fonctionnement métier. Ne copie pas aveuglément les chiffres et noms fictifs visibles sur les captures. Les modules Application RH et Santé au travail sont HORS PÉRIMÈTRE de ce chantier ; conserve-les intacts, y compris leurs liens existants avec Administration du personnel.
+Avant tout changement, inspecte le dépôt, les routes, les composants, le schéma de données, les migrations, l'authentification, les autorisations, les exports, les intégrations et les tests. Fournis un diagnostic bref : existant réutilisable, écarts, risques, fichiers concernés, ordre de réalisation. Puis réalise les modifications par lots cohérents et vérifie-les. N'efface ni les 1 005 collaborateurs, ni les données, ni les historiques. Pas de réinitialisation de base ni de données de démonstration injectées dans la production. Si une donnée demandée manque, signale-la et prévois une migration compatible, sans inventer une valeur réelle.
+A. RÈGLES TRANSVERSALES ET IDENTITÉ VISUELLE
+Conserver la barre latérale existante coulissante/rétractable et ses couleurs claires actuelles ; ne pas la remplacer par la barre bleu nuit des maquettes. Harmoniser le contenu des pages avec les références : bleu, blanc, bleu très clair, cartes arrondies, touches colorées parcimonieuses, typographie nette, tableaux lisibles, espaces généreux, boutons d'action explicites, états de chargement, vides et erreurs. Rendre l'application responsive, accessible au clavier et aux lecteurs d'écran ; conserver une navigation rapide pour 1 005 dossiers.
+Réduire le nombre de sous-onglets VISIBLES du menu déroulant ; regrouper les fonctionnalités secondaires en onglets internes, boutons, cartes et raccourcis. Aucune fonctionnalité ne doit disparaître. Conserver les URL profondes ou fournir des redirections. Afficher de manière persistante le profil actif : RH_ADMIN, MANAGER ou COLLABORATEUR ; ne jamais confondre changement de profil d'affichage et élévation de privilèges.
+Supprimer les libellés visibles « fictif », « démo », « recette » lorsqu'ils sont purement décoratifs, sans dissimuler un environnement de test ni prétendre que des fonctions non opérationnelles sont réelles.
+Ajouter un champ de sexe avec choix Homme / Femme / Autre si requis par le besoin, avec possibilité de non-renseignement et règles de confidentialité, sans attribuer une valeur par défaut aux 1 005 personnes. Pour les portraits : prévoir une photo de profil facultative ou un avatar illustré clairement non biométrique ; générer des visages réalistes. Utiliser des initiales comme repli. Préserver les données et la cohérence des identifiants.
+B. DONNÉES, RÔLES ET GARDE-FOUS
+Source de référence : jeu de données actuel de 1 005 collaborateurs, identifiés par id_collaborateur ; champs attendus du CDC : nom, prenom, email, date_naissance, date_embauche, type_contrat, code_service, intitule_poste, niveau_classification, salaire_brut_mensuel, taux_temps_travail, solde_cp, solde_rtt, id_manager, profil_acces ; facultatifs : niveau_formation, competences_cles (séparées par |), date_fin_contrat. Conserver l'import CSV avec contrôles de format, erreurs par ligne et absence de duplication.
+RH_ADMIN : périmètre entreprise et fonctions de gestion autorisées. MANAGER : son équipe déterminée côté serveur par id_manager, plus les actes explicitement autorisés pour lui. COLLABORATEUR : ses propres données et les informations publiques explicitement prévues. Appliquer ces contrôles aux API, exports, documents et recherches, pas seulement à l'interface. Journaliser les modifications pertinentes. Ne jamais exposer les salaires, les données de santé ou les notes confidentielles au mauvais profil. Les indicateurs sont calculés sur les données réelles, pas codés en dur.
+C. RECRUTEMENT — OFFRES, CANDIDATS, ENTRETIENS, ONBOARDING, STATISTIQUES
+Navigation compacte proposée : « Offres d'emploi », « Candidats », « Entretiens », « Onboarding », « Statistiques ». Sur la page Offres, conserver les accès internes « Mes candidatures », « Mes cooptations » et « Alertes emploi » selon le profil. Ne pas supprimer la cooptation existante.
+Offres : page de synthèse aérée avec recherche, filtres, cartes KPI et tableau ; bouton bleu « + Créer une offre ». Formulaire ergonomique : intitulé, service, type de contrat, classification, dates publication/clôture, description, profil, compétences, manager responsable ; statuts Brouillon/Publiée/Pourvue/Annulée. Liste des offres publiées visible selon les droits. Prévoir au moins 30 offres avec des intitulés de postes professionnels pertinents UNIQUEMENT si elles existent réellement dans les données ou sont créées comme contenu administrable clairement distinct des offres réelles ; ne pas publier 30 offres inventées en production. La création et l'édition doivent persister.
+Détail d'offre : titre, statut, informations essentielles, manager, description, missions, profil, compétences, dates, boutons « Postuler » et « Coopter » adaptés au profil. Candidature : dépôt de CV PDF ou URL, lettre de motivation facultative si configurée, coordonnées, compétences, consentements nécessaires ; cooptation : identité/contact du candidat proposé et pièces pertinentes, sans créer de candidature au nom d'autrui sans information/consentement appropriés.
+Candidats : vue Kanban avec filtre d'offre, recherche, source, statut, cartes candidats (nom, prénom, date, source), compteur par étape. Conserver exactement le parcours métier du CDC : Nouveau, Présélectionné, Entretien planifié, Offre envoyée, puis issues Intégré ou Refusé ; la dernière étape peut être représentée par deux sous-états visuels, sans perdre l'un des résultats. Déplacement drag-and-drop ou boutons accessibles ; refus impossible sans motif ; journal horodaté des mouvements. Cliquer sur une carte ouvre la fiche candidat sans perdre le filtre Kanban.
+Fiche candidat : identité, email, téléphone, source, CV, lettre si jointe, compétences, rapprochement explicable avec competences_cles des postes similaires du référentiel, historique daté, notes d'entretien horodatées uniquement RH_ADMIN et manager responsable. Prévoir aperçu/téléchargement du PDF, pas de faux score IA présenté comme objectif.
+Entretiens : bouton depuis la fiche ; téléphone/visio/présentiel, date, heure, durée, interlocuteurs issus des collaborateurs, calendrier semaine/mois, rappel des 7 prochains jours, prévention des conflits connus. Onboarding : création automatique quand le candidat est intégré, checklist accueil RH, matériel, accès IT, équipe, formation d'intégration, période d'essai ; cases à cocher pour manager autorisé, PDF exploitable. Statistiques : délai moyen publication→intégration par poste/service, conversion par étape, sources, recrutements mensuels de l'année ; filtres et définitions des dénominateurs. Les maquettes recrutement des pages 1 à 4 du document visuel guident ces écrans.
+D. ADMINISTRATION DU PERSONNEL ET COLLABORATEURS
+Renommer l'ancien module « Administration » en « Administration du personnel » et y intégrer l'ancien module « Collaborateurs » : pas de doublon de navigation. Menu compact proposé : « Dossiers salariés », « Alertes & échéances », « Documents types », « Organigramme », « Visites médicales », « Tableau de bord RH » ; regrouper si nécessaire les derniers accès dans des onglets internes sans supprimer les liens.
+Dossiers salariés : RH_ADMIN voit une liste paginée de 1 005 collaborateurs, recherche nom/prénom, filtres service, contrat, rôle, tri et pagination côté serveur ; synthèses chiffrées réellement calculées. Manager voit uniquement les dossiers autorisés de son équipe ; collaborateur accède à son dossier. Fiche complète structurée en onglets Informations, Documents, Contrat & historique, Visites médicales, Alertes & échéances selon droits ; âge et ancienneté calculés, manager résolu par id_manager. RH_ADMIN peut modifier les champs autorisés et exporter la fiche ; validations et traces de modification.
+GED : dépôt de documents par RH_ADMIN et MANAGER pour son équipe dans les limites des habilitations ; classement contrats, avenants, attestations, justificatifs autorisés, autres ; date, fichier, prévisualisation, téléchargement, filtres. Collaborateur consulte ses documents autorisés. Les justificatifs médicaux ne doivent pas exposer de diagnostic ni d'informations sensibles non nécessaires.
+Alertes : fins de CDD/stage J-60/J-30/J-15 ; période d'essai calculée selon paramètres applicables (repères CDC employé CDI 2 mois, TAM 3 mois, cadre 4 mois, à rendre configurables et à vérifier selon situation), ancienneté 1/5/10/15/20 ans ; urgence rouge <15j, orange <30j, vert <60j ; filtres, notifications, périmètre. Ne pas produire de fausses échéances si la donnée nécessaire manque.
+Documents types : attestation d'emploi, de salaire, avenant modèle, convocation à entretien disciplinaire ; PDF prérempli avec champs disponibles, aperçu, génération contrôlée, archivage automatique au bon dossier. Les modèles sensibles doivent être validables avant émission.
+Organigramme : arbre et tableau, recherche/service, relations id_manager, nœuds prénom/nom/poste/service, panneau latéral et lien fiche. RH_ADMIN voit toute l'entreprise ; manager son équipe et informations autorisées ; collaborateur son équipe et chaîne hiérarchique avec seulement nom, prénom, fonction, équipe, liens hiérarchiques. Ne pas montrer les coordonnées et rémunérations dans sa vue.
+Tableau de bord : effectif total (1 005 seulement si confirmé par la base active), contrats et part CDD+Stage+Alternance, pyramide des âges par 5 ans, services, ancienneté moyenne service/classification, export PDF. Visites médicales : conserver le suivi administratif existant et son lien avec Noria Santé ; date dernière visite, type, échéance applicable, visites à planifier dans 90 jours, export autorisé ; ne pas modifier la logique du module Santé au travail ni y dupliquer des données médicales.
+E. ENTRETIENS & PERFORMANCE
+Menus suggérés : « Campagnes », « Entretiens », « Objectifs », « Historique & 9-box » ; validation et signature accessibles depuis la fiche entretien, sans sous-onglet séparé. Campagnes créées par RH_ADMIN (nom, annuel/professionnel/mi-année, dates, population tous/service/contrat) ; génération d'un entretien par collaborateur concerné avec manager issu d'id_manager, suivi % terminé et retardataires, relances ciblées.
+Formulaire sur une page ou parcours à sections sans quitter l'interface : 1) bilan de l'année (manager et collaborateur), 2) competences_cles évaluées 1–5 et commentaires, 3) 3 à 5 objectifs N+1 avec indicateur, échéance et poids total obligatoire de 100 %, 4) souhaits d'évolution collaborateur, 5) note globale parmi Insuffisant / À améliorer / Atteint / Dépasse les attentes / Exceptionnel. États Brouillon / En cours / Soumis / Signé ; sauvegarde brouillon.
+Workflow : manager soumet, notification collaborateur, commentaires collaborateur sans modification de l'évaluation manager, deux validations distinctes « Vu et approuvé » et « Finalisé » ; verrouillage après double validation, export PDF officiel avec trace des validations. Ne pas présenter de simple case comme signature électronique qualifiée. Objectifs : statut Non démarré/En cours/Atteint/Non atteint, commentaire, date et historique ; manager et collaborateur modifient selon leurs droits, tableau équipe manager. Historique : trois derniers entretiens comparables. Matrice 9-box : X performance (note globale), Y potentiel 1–3 défini par RH_ADMIN, filtres service ; confidentielle RH/management, jamais collaborateur. Les captures pages 9 à 11 servent de référence.
+F. REPORTING RH — ANALYSE ET SIMULATIONS
+Construire un module transversal « Reporting RH » accessible à RH_ADMIN sur toute l'entreprise et au MANAGER sur son périmètre uniquement. Les tableaux et graphiques utilisent toutes les données autorisées des modules existants : effectifs, contrats, entrées/sorties, ancienneté, âge, absentéisme, CP/RTT, recrutement, formation, habilitations, entretiens, objectifs, alertes, visites médicales uniquement agrégées et non sensibles. Interface avec catalogue de rapports, création personnalisée (mesures, dimensions, période, filtres, comparaison), favoris, export CSV/PDF, graphiques clairs et définitions des indicateurs.
+Ajouter une couche stratégique explicitement distincte des résultats observés : projections d'effectifs à 3/6/12 mois à partir des fins de contrat connues ; scénarios de recrutement (+N postes, dates d'entrée, types de contrats, coûts saisis) ; impacts sur effectifs, masse salariale estimée, répartition des compétences et besoins d'intégration ; scénarios de formation (budget, heures, couverture habilitations), absences et capacité d'équipe, mobilité interne et succession si données disponibles. Afficher hypothèses modifiables, horizon, valeurs de référence, fourchettes de sensibilité, différence avant/après, possibilité de réinitialiser et enregistrer une simulation sans modifier les données réelles.
+N'afficher des probabilités de départ, d'absence ou de recrutement que si une méthode, un jeu de données suffisant et une validation existent ; sinon proposer des scénarios déterministes et afficher « estimation fondée sur hypothèses » plutôt qu'un pourcentage inventé. Ne pas produire de scores individuels opaques ou de décisions RH automatisées. Les captures pages 12–13 servent de référence.
+G. TEMPS & ACTIVITÉS — GTA
+Conserver le PLANNING central sous forme de grille mois/semaine avec collaborateurs en lignes et jours en colonnes, comme dans les maquettes ; navigation périodes, recherche, filtre service/collaborateur, légende Présence ON/OFF, Absence CP/RTT/Maladie/Absence non rémunérée/Autre, Activité Télétravail/Mission/IRP/Formation/École/Travail de nuit/Astreinte selon catégories existantes. Clic cellule ouvre un formulaire contextualisé ; distinction explicite entre « Prévu » et présence attestée.
+Menu allégé proposé : « Planning », « Demandes », « Compteurs », « Équipe & validations », « Tableau de bord ». Les vues « Nouvelle demande » et « Historique » restent accessibles via boutons/onglets internes. Renommer « Mes demandes » en « Demandes », « Mes compteurs » en « Compteurs » ; adapter le contenu au profil.
+Demandes : liste filtrable, statuts, création CP/RTT/Maladie/Autre, dates, commentaire, jours ouvrés calculés, avertissement solde insuffisant ; historique 12 mois ; workflow collaborateur→manager→solde mis à jour seulement après validation, sans double déduction. RH_ADMIN et MANAGER peuvent déposer des congés pour un collaborateur de leur périmètre, avec attribution explicite du demandeur et respect des validations configurées (éviter auto-validation silencieuse). Les RH_ADMIN voient toutes les demandes et compteurs autorisés, pas seulement les leurs ; sur Compteurs, sélectionner un collaborateur pour afficher CP/RTT et mouvements. MANAGER voit les compteurs de son équipe, COLLABORATEUR ses propres compteurs.
+Équipe & validations : demandes en attente, valider/refuser avec motif, planning hebdomadaire absences, jours d'absence du mois et soldes moyens CP/RTT de l'équipe. Tableau de bord par périmètre avec filtres, tendances, exports autorisés. Ne pas exposer à tous les rôles les données de toute l'entreprise. Les captures pages 14 à 17 sont les références.
+H. FORMATION
+Menu compact : « Catalogue », « Demandes & inscriptions », « Habilitations », « Bilan & suivi ». « Historique individuel » accessible depuis la fiche collaborateur et dans Bilan & suivi selon rôle.
+Catalogue riche et illustré : nombreuses formations internes/externes réelles ou administrables, cartes avec image illustrative adaptée, intitulé, domaine, durée, organisme, modalité, coût et disponibilité ; filtres domaine/type/organisme/durée, recherche, mode cartes/tableau, export CSV. Ne pas inventer de sessions confirmées ou de places disponibles. Fiche détaillée : objectifs, durée en heures, coût, organisme, modalité présentiel/distanciel/mixte, statut Planifiée/En cours/Terminée/Annulée, sessions datées avec capacité limitée. RH_ADMIN crée/modifie formations et sessions.
+Demandes : collaborateur ou manager soumet une inscription ; manager valide puis RH confirme ; refus avec motif obligatoire, contrôle des places disponibles et gestion des conflits ; annulation motivée jusqu'à 7 jours avant session selon règle CDC. Listes confirmées par formation/session et alertes pertinentes.
+Habilitations SST/CACES/électrique/RGPD et autres selon paramétrage : validité en mois, population service/poste, date obtention et expiration calculée, statuts Valide/À renouveler sous 90 jours/Expirée, filtres, alertes dès connexion RH_ADMIN/MANAGER selon périmètre. Ne pas assimiler automatiquement une formation suivie à une habilitation délivrée sans preuve.
+Bilan annuel : nombre de formations, heures, budget engagé, taux d'accès, répartitions domaine/service/contrat, export PDF DRH 1–2 pages. Historique individuel : date, durée, organisme, domaine, coût, heures sur 3 ans, comparaison explicable avec competences_cles. Les maquettes pages 18–20 servent de référence.
+I. EXÉCUTION, QUALITÉ ET RECETTE
+Implémenter progressivement dans cet ordre : 1) audit & sauvegarde, 2) design system/menu/permissions, 3) recrutement, 4) administration/collaborateurs, 5) entretiens, 6) GTA, 7) formation, 8) reporting transversal, 9) tests de non-régression. Si les dépendances imposent un autre ordre, l'expliquer. Pour chaque module : montrer les routes/pages touchées, composants réutilisés, migration éventuelle, tests et captures après modification.
+Tester les 3 rôles et leurs droits sur API et UI ; vérifier 1 005 collaborateurs, pagination, filtres, performances, import CSV, gestion erreurs, dates, calculs, documents PDF, cohérence des données entre modules, absence de doublons et préservation de Application RH et Santé au travail. Vérifier navigation clavier, responsive et contraste. Les captures du document sont des objectifs visuels : ne pas copier leurs chiffres fictifs. En cas de contradiction entre maquette et cahier des charges, conserver le comportement métier du CDC et signaler l'arbitrage ; les ajouts explicites du document de modifications priment pour l'ergonomie et les fonctionnalités complémentaires, sous réserve de sécurité et de réglementation.
+À la fin de chaque lot, livrer : synthèse des changements, fichiers modifiés, captures d'écran avant/après si possible, tests passés/échoués, points restant à valider. Ne jamais annoncer comme fonctionnel un service non connecté. Ne déployer en production qu'après validation humaine.
+COMPLÉMENT AU PROMPT MAÎTRE — APPLICATIONS RH ET SANTÉ AU TRAVAIL
+À insérer après la section H du prompt maître, avant les consignes de recette finale. Il s'agit d'améliorations et d'ajouts au SIRH EXISTANT (1 005 collaborateurs), et non d'une recréation. Réutiliser les composants, routes, API, données, rôles et workflows existants. Les captures du document Word joint constituent les références visuelles ; elles ne constituent pas des données métier. Ne pas remplacer les fonctionnalités réelles par des simulations.
+J. APPLICATIONS RH — ASSISTANT IA, COPILOT, RÉDACTION ET TRADUCTION
+Créer le module « Applications RH » avec une page d'accueil en quatre cartes : « Assistant IA », « Microsoft Copilot », « Rédaction IA », « Traduction IA ». Menu compact : « Assistant IA », « Rédaction IA », « Traduction IA » ; Microsoft Copilot reste accessible par sa carte, ouvrant le service officiel dans un nouvel onglet, avec authentification Microsoft et sans imiter son interface. Réutiliser la navigation existante. Références visuelles : les quatre premières maquettes du complément Word (Applications RH).
+Assistant IA : faire évoluer le chatbot « Assistant Noria » existant, sans en créer un second. Le renommer « Assistant IA » et le représenter par un petit robot bleu/blanc flottant en bas à droite, avec infobulle. Au clic, ouvrir une fenêtre de chat élégante, sans violet, avec en-tête, états d'activité, historique, bulles différenciées, zone de saisie, envoi et suggestions contextualisées. Prévoir réduire/fermer, agrandir en panneau et ouvrir en page complète « Applications RH > Assistant IA », en conservant la conversation. Page dédiée : historique des conversations, nouvelle conversation, recherche, raccourcis, réponses structurées, cartes de données, liens vers les modules, suppression et copie selon les droits. Le design des pages doit rester cohérent avec l'interface actuelle du SIRH, notamment son menu latéral existant.
+Voix bidirectionnelle réellement fonctionnelle : bouton microphone, consentement d'accès, dictée et transcription visible (progressive si disponible), possibilité de correction, envoi de la demande, réponse écrite ET synthèse vocale en français, commande couper/interrompre/réécouter et alternance voix/texte. Afficher les états « écoute », « transcription », « traitement », « réponse ». Ne jamais activer le microphone en permanence ni simuler une fonction vocale non connectée.
+Assistant connecté aux données et aux actions : comprendre les demandes en langage naturel et interroger uniquement les données autorisées. GTA : consulter soldes CP/RTT, demandes et plannings ; poser/modifier/annuler une demande pour soi ou pour son équipe/périmètre ; valider/refuser si autorisé. Formation : rechercher sessions et places, demander inscription, consulter formations et habilitations. Administration du personnel : rechercher collaborateurs, échéances et documents autorisés, générer/archiver les documents types. Recrutement : offres, candidats, pipeline, entretiens et statistiques selon habilitation. Entretiens & performance : campagnes, objectifs, suivi et aide à la rédaction, sans contourner les validations. Reporting : indicateurs, tableaux, exports et simulations de scénarios RH, en distinguant hypothèses et données réelles. Pour chaque action : identification du bénéficiaire, vérification des droits et règles métier côté serveur, demande de précisions si nécessaire, récapitulatif, confirmation explicite, appel à l'API métier EXISTANTE, vérification du résultat et journal d'audit. Une action réussie doit se retrouver immédiatement dans le module concerné ; aucun succès fictif, doublon ni contournement de workflow.
+Rédaction IA : page à deux zones (texte/consignes et résultat éditable), types email/courrier/note/compte rendu/communication RH/offre/fiche de poste, actions rédiger/reformuler/corriger/résumer/développer/simplifier, choix du ton et de la longueur, import de documents textuels, variantes, comparaison, copier, export Word/PDF et transfert vers Traduction IA. Ne pas inventer de faits, données personnelles ou références juridiques. Traduction IA : source et résultat côte à côte, saisie/import Word ou PDF textuel, détection et sélection de langue, inversion, ton, traduction, édition, copie et exports Word/PDF ; préserver la terminologie RH, les dates, montants et la structure autant que possible. Ces deux outils doivent être connectés à un moteur réel, ou afficher clairement l'indisponibilité.
+Sécurité et technique : RH_ADMIN sur son périmètre, MANAGER sur son équipe et ses propres données, COLLABORATEUR sur ses propres données. Contrôles d'accès serveur, confidentialité des documents/conversations, restrictions renforcées sur santé, disciplinaire et données sensibles, confirmation des écritures, gestion des erreurs, non-répétition des actions, conservation maîtrisée des échanges/audio. Prévoir une architecture serveur pour le modèle conversationnel, reconnaissance vocale, synthèse vocale et appels d'outils métiers ; signaler les API, licences et coûts externes nécessaires. Ne pas supposer que ChatGPT Plus donne automatiquement accès à une API intégrable.
+K. SANTÉ AU TRAVAIL — NORIA SANTÉ
+Créer le module « Santé au travail », intitulé « Noria Santé » dans son espace, pour la prise de rendez-vous avec le service de prévention et de santé au travail (SPST). Expérience inspirée d'un service de réservation médical, avec cinq cartes de motifs : visite d'embauche, reprise, pré-reprise, suivi/périodique et visite à la demande. Chaque carte affiche un descriptif clair ; la possibilité de réserver doit respecter les conditions applicables au motif, notamment les demandes personnelles confidentielles. Références visuelles : les maquettes Santé au travail du complément Word, distinguant la vue collaborateur et la vue Manager/RH_ADMIN.
+Navigation selon rôle : COLLABORATEUR : « Prendre rendez-vous », « Mes rendez-vous », « Mes visites », « Informations & démarches ». MANAGER et RH_ADMIN : uniquement « Prendre rendez-vous ». Le collaborateur est identifié automatiquement et peut réserver, consulter ses rendez-vous, demander une modification/annulation, voir l'historique administratif autorisé de ses visites et accéder à une FAQ. Le manager sélectionne uniquement un collaborateur de son équipe (id_manager) ; RH_ADMIN recherche dans son périmètre. Les deux profils peuvent lancer une réservation pour les types de visite autorisés, mais ne voient dans Noria Santé ni liste des rendez-vous, ni historique, ni tableau de suivi, ni informations médicales. Après réservation, afficher seulement le résultat de l'opération.
+Parcours : sélectionner le bénéficiaire (si manager/RH), choisir le type de visite, le centre et le professionnel si disponible, consulter un calendrier avec de VRAIS créneaux, choisir date/heure, voir le récapitulatif, confirmer. Ne pas inventer des créneaux ; sans connexion SPST, enregistrer une demande en attente plutôt qu'une réservation confirmée. Éviter les doubles réservations. Notifications au collaborateur pour confirmation, changement, annulation et rappels ; aucune interface de suivi supplémentaire pour manager/RH.
+Synchronisation obligatoire avec le sous-module EXISTANT « Administration du personnel > Visites médicales » : à chaque création, confirmation, modification, annulation ou réalisation confirmée, mettre à jour les seules données administratives communicables (id_collaborateur, type communicable, date/heure si autorisées, statut, réalisation et échéance déterminable, référence). Conserver une seule source de vérité et éviter les doublons ; ne jamais déduire « réalisée » de la seule date passée. Les RH habilités suivent les visites exclusivement dans Administration du personnel. La synchronisation des visites à la demande ou de pré-reprise ne doit pas révéler à l'employeur une démarche médicale confidentielle ; prévoir les restrictions et le circuit SPST appropriés. Ne jamais stocker de diagnostic, compte rendu ou dossier médical dans le SIRH RH.
+Interface : pour collaborateur, page d'accueil Noria Santé, cartes des cinq visites, calendrier, « Mes rendez-vous », « Mes visites » sous forme de frise administrative, « Informations & démarches » avec FAQ ; pour manager/RH, écran épuré de réservation seulement. Reprendre la palette bleu/blanc/bleu clair, les cartes arrondies et la typographie des maquettes, sans remplacer la barre latérale actuelle du SIRH. Contrôles d'accès côté serveur, journalisation technique et confidentialité renforcée. Réutiliser le référentiel de 1 005 collaborateurs, les identifiants, le système de notification et les règles de droits déjà présents.
+L. RECETTE ET RÉFÉRENCES VISUELLES COMPLÉMENTAIRES
+Avant de coder, analyser les modules existants, le chatbot, « Administration du personnel > Visites médicales », les routes, les services, les permissions et les données. Livrer un diagnostic et un plan de modifications, puis développer par lots : 1) navigation et design, 2) Assistant IA et outils Applications RH, 3) connexions métiers/voix et tests, 4) Noria Santé et réservation, 5) synchronisation administrative, 6) tests multi-rôles et non-régression. Préserver les 1 005 dossiers, les historiques et les fonctionnalités des autres modules. Tester la sécurité des API, les erreurs de réservation, la confidentialité des visites, les confirmations et la réalité des actions IA. Fournir pour chaque lot les fichiers modifiés, captures de comparaison, tests et dépendances non configurées.
+Références visuelles du document Word complémentaire : quatre premières captures = Applications RH / Assistant IA / Rédaction IA / Traduction IA ; captures suivantes = structure Santé au travail collaborateur et manager/RH_ADMIN, puis exemples d'écrans complets pour ces profils. Les images guident les couleurs, la disposition et les interactions, jamais les chiffres fictifs ni les règles d'accès. En cas de contradiction, préserver le cahier des charges métier, les autorisations et la confidentialité, et signaler l'arbitrage.
+ANNEXE — MAQUETTES VISUELLES DU DOCUMENT FOURNI
+Captures extraites de « Gouvernance IT -2.docx » jusqu’au début de « Module Application RH ». Les pages de référence citées dans le prompt renvoient aux pages du document d’origine. Les écrans des modules Application RH et Santé au travail ne sont pas inclus car hors périmètre.
+Général — référence visuelle 6
+[IMAGE media/image1.png]
+Référence issue du document de maquettes fourni.
+Recrutement — référence visuelle 15
+[IMAGE media/image1.png]
+Référence issue du document de maquettes fourni.
+Recrutement — référence visuelle 21
+[IMAGE media/image2.png]
+Référence issue du document de maquettes fourni.
+Recrutement — référence visuelle 24
+[IMAGE media/image3.png]
+Référence issue du document de maquettes fourni.
+Recrutement — référence visuelle 28
+[IMAGE media/image4.png]
+Référence issue du document de maquettes fourni.
+Recrutement — référence visuelle 31
+[IMAGE media/image5.png]
+Référence issue du document de maquettes fourni.
+Administration du personnel — référence visuelle 39
+[IMAGE media/image6.png]
+Référence issue du document de maquettes fourni.
+Administration du personnel — référence visuelle 40
+[IMAGE media/image7.png]
+Référence issue du document de maquettes fourni.
+Administration du personnel — référence visuelle 41
+[IMAGE media/image8.png]
+Référence issue du document de maquettes fourni.
+Administration du personnel — référence visuelle 42
+[IMAGE media/image9.png]
+Référence issue du document de maquettes fourni.
+Administration du personnel — référence visuelle 43
+[IMAGE media/image10.png]
+Référence issue du document de maquettes fourni.
+Administration du personnel — référence visuelle 44
+[IMAGE media/image11.png]
+Référence issue du document de maquettes fourni.
+Collaborateurs / Administration — référence visuelle 51
+[IMAGE media/image12.png]
+Référence issue du document de maquettes fourni.
+Collaborateurs / Administration — référence visuelle 54
+[IMAGE media/image13.png]
+Référence issue du document de maquettes fourni.
+Collaborateurs / Administration — référence visuelle 57
+[IMAGE media/image14.png]
+Référence issue du document de maquettes fourni.
+Entretiens & performance — référence visuelle 65
+[IMAGE media/image15.png]
+Référence issue du document de maquettes fourni.
+Entretiens & performance — référence visuelle 67
+[IMAGE media/image16.png]
+Référence issue du document de maquettes fourni.
+Entretiens & performance — référence visuelle 68
+[IMAGE media/image17.png]
+Référence issue du document de maquettes fourni.
+Entretiens & performance — référence visuelle 70
+[IMAGE media/image18.png]
+Référence issue du document de maquettes fourni.
+Entretiens & performance — référence visuelle 71
+[IMAGE media/image19.png]
+Référence issue du document de maquettes fourni.
+Reporting RH — référence visuelle 76
+[IMAGE media/image20.png]
+Référence issue du document de maquettes fourni.
+Reporting RH — référence visuelle 78
+[IMAGE media/image21.png]
+Référence issue du document de maquettes fourni.
+Reporting RH — référence visuelle 80
+[IMAGE media/image22.png]
+Référence issue du document de maquettes fourni.
+Reporting RH — référence visuelle 81
+[IMAGE media/image23.png]
+Référence issue du document de maquettes fourni.
+Temps & activités — référence visuelle 87
+[IMAGE media/image24.png]
+Référence issue du document de maquettes fourni.
+Temps & activités — référence visuelle 92
+[IMAGE media/image25.png]
+Référence issue du document de maquettes fourni.
+Temps & activités — référence visuelle 96
+[IMAGE media/image26.png]
+Référence issue du document de maquettes fourni.
+Temps & activités — référence visuelle 99
+[IMAGE media/image27.png]
+Référence issue du document de maquettes fourni.
+Temps & activités — référence visuelle 100
+[IMAGE media/image28.png]
+Référence issue du document de maquettes fourni.
+Temps & activités — référence visuelle 101
+[IMAGE media/image29.png]
+Référence issue du document de maquettes fourni.
+Temps & activités — référence visuelle 101
+[IMAGE media/image30.png]
+Référence issue du document de maquettes fourni.
+Temps & activités — référence visuelle 101
+[IMAGE media/image31.png]
+Référence issue du document de maquettes fourni.
+Formation — référence visuelle 106
+[IMAGE media/image32.png]
+Référence issue du document de maquettes fourni.
+Formation — référence visuelle 110
+[IMAGE media/image33.png]
+Référence issue du document de maquettes fourni.
+Formation — référence visuelle 111
+[IMAGE media/image34.png]
+Référence issue du document de maquettes fourni.
+Formation — référence visuelle 112
+[IMAGE media/image35.png]
+Référence issue du document de maquettes fourni.
+Formation — référence visuelle 112
+[IMAGE media/image36.png]
+Référence issue du document de maquettes fourni.
+Formation — référence visuelle 112
+[IMAGE media/image37.png]
+Référence issue du document de maquettes fourni.
+Formation — référence visuelle 112
+[IMAGE media/image38.png]
+Référence issue du document de maquettes fourni.
+ANNEXE — RÉFÉRENCES VISUELLES
+Référence visuelle 113 — Applications RH
+[IMAGE media/image39.png]
+Référence visuelle 114 — Applications RH
+[IMAGE media/image40.png]
+Référence visuelle 115 — Applications RH
+[IMAGE media/image41.png]
+Référence visuelle 116 — Applications RH
+[IMAGE media/image42.png]
+Référence visuelle 117 — Santé au travail
+[IMAGE media/image43.png]
+Référence visuelle 118 — Santé au travail
+[IMAGE media/image44.png]
+Référence visuelle 119 — Santé au travail
+[IMAGE media/image45.png]
+Référence visuelle 120 — Santé au travail
+[IMAGE media/image46.png]
