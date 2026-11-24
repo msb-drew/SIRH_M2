@@ -1,8 +1,8 @@
 # SIRH M2
 
-## Correction visuelle Mélina — en attente de validation
+## Correction visuelle Mélina — Preview accessible
 
-La composition des écrans a été reprise sur `ameliorations-sirh`. [Ouvrir les dix comparaisons avant/après](Comparatif_visuel_Melina.html), [modifications et limites](docs/melina/correction-visuelle.md), [vérifications](docs/melina/correction-resultats.json). Cette correction est locale, non publiée sur Vercel. Les captures après montrent la nouvelle interface ; la Preview existante reste sur `0d7b7d7`. La validation tablette reste ouverte.
+La composition des écrans a été reprise sur `ameliorations-sirh`. **[Ouvrir la Preview corrigée](https://sirh-m2-6df1k2euo-msb-drew-team.vercel.app/connexion)** — code `f892db7`, connexion SIRH obligatoire, aucun compte Vercel nécessaire. [Déploiement et tests en ligne](docs/melina/preview-correction-visuelle.md), [dix comparaisons avant/après](Comparatif_visuel_Melina.html), [modifications et limites](docs/melina/correction-visuelle.md). La production et les anciennes Preview sont conservées. La validation tablette reste ouverte.
 
 ## Mission Mélina — 23 novembre 2026
 
