@@ -13,9 +13,16 @@ export async function loadData(section?: string, view?: string) {
   ] as const;
 
   const tableReads = tables.map(async table => {
-    const { data, error } = await (table === 'employees' ? client.rpc('workspace_employees') : client.from(table).select('*'));
-    if (error) throw new Error('Lecture ' + table + ' : ' + error.message);
-    return [table, data ?? []] as const;
+    const rows: Row[] = [];
+    const pageSize = 500;
+    for (let offset = 0; ; offset += pageSize) {
+      const query = table === 'employees' ? client.rpc('workspace_employees') : client.from(table).select('*');
+      const { data, error } = await query.order('id', { ascending: true }).range(offset, offset + pageSize - 1);
+      if (error) throw new Error('Lecture ' + table + ' : ' + error.message);
+      rows.push(...(data ?? []));
+      if (!data || data.length < pageSize) break;
+    }
+    return [table, rows] as const;
   });
   const shouldReadHealth = (section === 'sante' && view === 'mes-visites' && !rh && !manager)
     || ((section === 'administration' || section === 'tableau-de-bord') && rh)

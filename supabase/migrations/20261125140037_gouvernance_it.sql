@@ -365,13 +365,28 @@ grant execute on function public.submit_internal_application(uuid, text, text, t
 -- and login fields stay on the employee's own record and with RH.
 create function sirh_private.workspace_employee_rows()
 returns setof public.employees language sql stable security definer set search_path = '' as $$
-  select e.id, e.nom, e.prenom, e.email,
-    case when public.is_rh() or e.id = (select public.me()) then e.login_email else '' end,
-    e.service, e.poste, e.contrat, e.manager_id, e.role,
-    case when public.is_rh() or e.id = (select public.me()) then e.details
+  with caller as materialized (
+    select (select auth.uid()) as uid, (select public.me()) as employee_id,
+      (select public.my_role()) as role
+  )
+  -- Populate the named employee type so an existing optional avatar column does
+  -- not break the return shape. Unlisted future columns remain null.
+  select (jsonb_populate_record(null::public.employees, jsonb_build_object(
+    'id', e.id, 'nom', e.nom, 'prenom', e.prenom, 'email', e.email,
+    'login_email', case when caller.role = 'RH_ADMIN' or e.id = caller.employee_id then e.login_email else '' end,
+    'service', e.service, 'poste', e.poste, 'contrat', e.contrat,
+    'manager_id', e.manager_id, 'role', e.role,
+    'details', case when caller.role = 'RH_ADMIN' or e.id = caller.employee_id then e.details
       else e.details - array['salaire_brut_mensuel','date_naissance','email','login_email'] end,
-    e.cp_initial, e.rtt_initial, e.schedule, e.created_at
-  from public.employees e where public.can_read(e.id)
+    'cp_initial', e.cp_initial, 'rtt_initial', e.rtt_initial,
+    'schedule', e.schedule, 'created_at', e.created_at,
+    'avatar_path', to_jsonb(e)->'avatar_path'
+  ))).*
+  from public.employees e cross join caller
+  where caller.uid is not null and (
+    caller.role = 'RH_ADMIN' or e.id = caller.employee_id
+    or (caller.role = 'MANAGER' and e.manager_id = caller.employee_id)
+  )
 $$;
 create function public.workspace_employees()
 returns setof public.employees language sql stable security invoker set search_path = '' as $$
