@@ -1,9 +1,7 @@
 'use client';
-import {createContext,useContext,useRef,useTransition,type ReactNode,type ComponentProps} from 'react';
-import {usePathname,useSearchParams} from 'next/navigation';
+import {createContext,useContext,type ReactNode,type ComponentProps} from 'react';
 import Link from 'next/link';
-import {changeLocale} from '@/app/locale-action';
-import {locales,localeNames,translate,type Locale,type TranslationValues} from '@/lib/i18n';
+import {translate,type Locale,type TranslationValues} from '@/lib/i18n';
 const LanguageContext=createContext<Locale>('fr');
 export function LanguageProvider({locale,children}:{locale:Locale;children:ReactNode}){return <LanguageContext.Provider value={locale}>{children}</LanguageContext.Provider>}
 export function useLanguage(){const locale=useContext(LanguageContext);return {locale,t:(key:string,values:TranslationValues={})=>translate(key,locale,values)}}
@@ -19,7 +17,4 @@ export function LSection(props:ComponentProps<'section'>){const {t}=useLanguage(
 export function LDiv(props:ComponentProps<'div'>){const {t}=useLanguage();return <div {...props} aria-label={props['aria-label']?t(props['aria-label']):undefined}/>}
 export function DateValue({iso,long=false,time=false}:{iso?:string;long?:boolean;time?:boolean}){const {locale}=useLanguage();if(!iso)return '—';const date=new Date(time?iso:iso.slice(0,10)+'T12:00Z');if(Number.isNaN(date.getTime()))return '—';return new Intl.DateTimeFormat(locale,{timeZone:'Europe/Paris',...(long?{dateStyle:'full'}:{dateStyle:'short'}),...(time?{timeStyle:'short'}:{})}).format(date)}
 export function NumberValue({value,currency=false}:{value:number;currency?:boolean}){const {locale}=useLanguage();return new Intl.NumberFormat(locale,currency?{style:'currency',currency:'EUR'}:{maximumFractionDigits:2}).format(value)}
-export function LanguageSelector(){
- const {locale,t}=useLanguage(),path=usePathname(),params=useSearchParams(),form=useRef<HTMLFormElement>(null),[pending,startTransition]=useTransition();
- return <form action={changeLocale} ref={form} className="noria-language"><input type="hidden" name="back" value={path+(params.size?'?'+params.toString():'')}/><label><span className="sr-only">{t('Langue de l’interface')}</span><select name="locale" value={locale} aria-label={t('Langue de l’interface')} disabled={pending} onChange={e=>{const values=new FormData(form.current!);values.set('locale',e.currentTarget.value);startTransition(async()=>{await changeLocale(values)})}}>{locales.map(code=><option value={code} key={code} lang={code}>{localeNames[code]}</option>)}</select></label><noscript><button>{t('Appliquer')}</button></noscript></form>;
-}
+export function LanguageSelector(){return <span className="noria-language interface-french" lang="fr">Français</span>}

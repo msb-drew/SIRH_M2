@@ -1,0 +1,353 @@
+{
+  "source": "Gouvernance-IT-SIRH-Codex/PROMPT-CODEX.md",
+  "lines": 1306,
+  "promptSha256": "89c7d61c6de52584f3f30b9ce3f151851d37ea9ee60bf414ed0e3d1241bdeb11",
+  "links": 46,
+  "files": 45,
+  "noCapture": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45
+  ],
+  "images": [
+    {
+      "page": 1,
+      "image": 1,
+      "file": "references-visuelles/page-01-image-01.jpg",
+      "sha256": "9e98428afbdfc02c73ba79b5154b54247973c7ba2505709433c26b19b8ab92a7",
+      "bytes": 221621
+    },
+    {
+      "page": 2,
+      "image": 1,
+      "file": "references-visuelles/page-01-image-01.jpg",
+      "sha256": "9e98428afbdfc02c73ba79b5154b54247973c7ba2505709433c26b19b8ab92a7",
+      "bytes": 221621
+    },
+    {
+      "page": 3,
+      "image": 1,
+      "file": "references-visuelles/page-03-image-01.jpg",
+      "sha256": "a325d351e788367add27df9e4458f06697dd8c0e0b2472b68108fbe6724df1a5",
+      "bytes": 163515
+    },
+    {
+      "page": 3,
+      "image": 2,
+      "file": "references-visuelles/page-03-image-02.jpg",
+      "sha256": "408507a6cbeb85c1201c0a9975b02e8945a9a777b3a3ef650cb6c07055b59c22",
+      "bytes": 174660
+    },
+    {
+      "page": 4,
+      "image": 1,
+      "file": "references-visuelles/page-04-image-01.jpg",
+      "sha256": "f8d6ca5cb08541e80f9ab5c88294eb5bf834ebff374393f53a4ee84c47e4e45b",
+      "bytes": 60976
+    },
+    {
+      "page": 4,
+      "image": 2,
+      "file": "references-visuelles/page-04-image-02.jpg",
+      "sha256": "2d9532382d1b54d736b3d170a1302f3959dfc7a93d0c9f01bb75d1875ef4abf1",
+      "bytes": 151472
+    },
+    {
+      "page": 5,
+      "image": 1,
+      "file": "references-visuelles/page-05-image-01.jpg",
+      "sha256": "8896e342c52f7e0989f37a7ed41b4b1ecba5b121eb5ce1c932e13434cff8c154",
+      "bytes": 170038
+    },
+    {
+      "page": 5,
+      "image": 2,
+      "file": "references-visuelles/page-05-image-02.jpg",
+      "sha256": "58e40d56c04c24d29c828b15340bb521b8fc570c81ef8e027cb290eca8541811",
+      "bytes": 180804
+    },
+    {
+      "page": 6,
+      "image": 1,
+      "file": "references-visuelles/page-06-image-01.jpg",
+      "sha256": "f7d7bd27d3bd6ae89b3c8adfbbe06c8afd88fa757f8cd5c83bdf3ef954ac20f7",
+      "bytes": 198043
+    },
+    {
+      "page": 6,
+      "image": 2,
+      "file": "references-visuelles/page-06-image-02.jpg",
+      "sha256": "4b52f04789ea4db474144d87862cc4cba7c3c05ced1ed77f54e56d75a2e2c043",
+      "bytes": 157025
+    },
+    {
+      "page": 7,
+      "image": 1,
+      "file": "references-visuelles/page-07-image-01.jpg",
+      "sha256": "effc0535b3bf0aadcaf5976c14e5af06b34dcc3a1048f2263cc2cca559b1143d",
+      "bytes": 196299
+    },
+    {
+      "page": 7,
+      "image": 2,
+      "file": "references-visuelles/page-07-image-02.jpg",
+      "sha256": "92f65d88bc80a2ef76787430e071c163d55670669e4572b98af00acade653499",
+      "bytes": 176965
+    },
+    {
+      "page": 8,
+      "image": 1,
+      "file": "references-visuelles/page-08-image-01.jpg",
+      "sha256": "28fd1116a12e5f5b4f60a8498e71f350c4cda995fd492fd1800782a397989b50",
+      "bytes": 209447
+    },
+    {
+      "page": 8,
+      "image": 2,
+      "file": "references-visuelles/page-08-image-02.jpg",
+      "sha256": "72e959855e763285331b4ce76b82ff83c39b206467200c64688dc3569dcf250d",
+      "bytes": 178107
+    },
+    {
+      "page": 9,
+      "image": 1,
+      "file": "references-visuelles/page-09-image-01.jpg",
+      "sha256": "454509ab29cf9939e73d5a938ae15b2b11466fb79591980641c51c1f29037933",
+      "bytes": 154640
+    },
+    {
+      "page": 10,
+      "image": 1,
+      "file": "references-visuelles/page-10-image-01.jpg",
+      "sha256": "887dacc7abeac392b7598d99a23b2341f2befe18defbd5ddadbf74d08d1ba72c",
+      "bytes": 190524
+    },
+    {
+      "page": 10,
+      "image": 2,
+      "file": "references-visuelles/page-10-image-02.jpg",
+      "sha256": "f635d59ff5d424e7a73bc839d62c148a853621904a930589563f4797d1cffdf6",
+      "bytes": 209331
+    },
+    {
+      "page": 11,
+      "image": 1,
+      "file": "references-visuelles/page-11-image-01.jpg",
+      "sha256": "1732f4ac46d2e17e3bfd7fdfc49ea031144cf1b741b308da4842683b2deeaa7e",
+      "bytes": 201466
+    },
+    {
+      "page": 11,
+      "image": 2,
+      "file": "references-visuelles/page-11-image-02.jpg",
+      "sha256": "764a4bf38caba0f596eb9e2c9d4e8cfc8719d0dc4ca9176097183cbf41d4f074",
+      "bytes": 204676
+    },
+    {
+      "page": 12,
+      "image": 1,
+      "file": "references-visuelles/page-12-image-01.jpg",
+      "sha256": "2a8d06841f6e49d94c51512babc70bd716c24b8a5f12df0fcaf4af834232ee21",
+      "bytes": 192799
+    },
+    {
+      "page": 12,
+      "image": 2,
+      "file": "references-visuelles/page-12-image-02.jpg",
+      "sha256": "6418436065f96cfadeaea3cfac1064246f12d0d30d4395a417b1da49555c9d03",
+      "bytes": 194075
+    },
+    {
+      "page": 13,
+      "image": 1,
+      "file": "references-visuelles/page-13-image-01.jpg",
+      "sha256": "78de7d0fa2cd690129ea8108185300bf09b295d97dc04bf2cf4efa2002f7dd47",
+      "bytes": 220104
+    },
+    {
+      "page": 13,
+      "image": 2,
+      "file": "references-visuelles/page-13-image-02.jpg",
+      "sha256": "2eec3c2d40b57e92943af0e1d9cf8e4fdd7cdc2db2022d979e008f09ca100fa6",
+      "bytes": 212209
+    },
+    {
+      "page": 14,
+      "image": 1,
+      "file": "references-visuelles/page-14-image-01.jpg",
+      "sha256": "00db1e9e648021d4f58b5f83ba9457e145fa0c0f6970bfcf74499dbe2842b16b",
+      "bytes": 208802
+    },
+    {
+      "page": 14,
+      "image": 2,
+      "file": "references-visuelles/page-14-image-02.jpg",
+      "sha256": "d02ccd5c205d791ab3a3c0484661c504c2a5d21579eaea2a718316af5b4804b8",
+      "bytes": 48829
+    },
+    {
+      "page": 15,
+      "image": 1,
+      "file": "references-visuelles/page-15-image-01.jpg",
+      "sha256": "2616867cc0bab88de548f019d583a8d9e5ea133de7d6f08f163355ab02633bac",
+      "bytes": 167651
+    },
+    {
+      "page": 16,
+      "image": 1,
+      "file": "references-visuelles/page-16-image-01.jpg",
+      "sha256": "3246b511ff9044fcae7f484ee8873f098b15b516c48c94b9000d62f66ccc46db",
+      "bytes": 136731
+    },
+    {
+      "page": 16,
+      "image": 2,
+      "file": "references-visuelles/page-16-image-02.jpg",
+      "sha256": "366d74ba6bb10c346835d83f6e008e978c7ed5de67aa1f908307b486c1fa46bf",
+      "bytes": 162418
+    },
+    {
+      "page": 17,
+      "image": 1,
+      "file": "references-visuelles/page-17-image-01.jpg",
+      "sha256": "d92faf1df96841586162197623b887de96087d0a567ada3c902e9274cf1fd240",
+      "bytes": 149638
+    },
+    {
+      "page": 17,
+      "image": 2,
+      "file": "references-visuelles/page-17-image-02.jpg",
+      "sha256": "d5a1b028896e4ec1af8c6c7d6cc77cbae90ed7bdb9a31f1e0f6049a3216bc5e8",
+      "bytes": 167107
+    },
+    {
+      "page": 18,
+      "image": 1,
+      "file": "references-visuelles/page-18-image-01.jpg",
+      "sha256": "052a2341a950294b62d71310e109390605c238a585df5c0b955a88f0a6b4a7f5",
+      "bytes": 176310
+    },
+    {
+      "page": 18,
+      "image": 2,
+      "file": "references-visuelles/page-18-image-02.jpg",
+      "sha256": "e278e2e0223f6c49c0c1e9e8e759f8f5a62357e3e9bc6086cfd4070caf2b4bbd",
+      "bytes": 46399
+    },
+    {
+      "page": 19,
+      "image": 1,
+      "file": "references-visuelles/page-19-image-01.jpg",
+      "sha256": "a472480daf39dbec488bf6915fcff9794b0257e15fcfc8f402422883c3f7b321",
+      "bytes": 246944
+    },
+    {
+      "page": 19,
+      "image": 2,
+      "file": "references-visuelles/page-19-image-02.jpg",
+      "sha256": "20086f6782c8ad14a803cfbb5bae82bc53ddd86d7c4761c1c639b9439e93989c",
+      "bytes": 173374
+    },
+    {
+      "page": 20,
+      "image": 1,
+      "file": "references-visuelles/page-20-image-01.jpg",
+      "sha256": "5dfc3899447f89b62e539861bf1d96881615692f4a1e8a5e1c4eb4e480d926da",
+      "bytes": 195165
+    },
+    {
+      "page": 20,
+      "image": 2,
+      "file": "references-visuelles/page-20-image-02.jpg",
+      "sha256": "1f37a86fecd1046f0442b421d7093c6e6f72722c6a6e428bc380821bfd939d7e",
+      "bytes": 192320
+    },
+    {
+      "page": 21,
+      "image": 1,
+      "file": "references-visuelles/page-21-image-01.jpg",
+      "sha256": "22aec129e639a9da0cd3a1b38f055c28f49771e2d317e2cd0d92aa0ebfaf2103",
+      "bytes": 191942
+    },
+    {
+      "page": 21,
+      "image": 2,
+      "file": "references-visuelles/page-21-image-02.jpg",
+      "sha256": "2466180e67b3c1a9db44c5da63264b2d4be607f72a415705d8ab68150b8fb753",
+      "bytes": 185758
+    },
+    {
+      "page": 22,
+      "image": 1,
+      "file": "references-visuelles/page-22-image-01.jpg",
+      "sha256": "f0a2801505be1ef69dcd23649b026b2dbe11904749b3317643001cbe56253de6",
+      "bytes": 181657
+    },
+    {
+      "page": 22,
+      "image": 2,
+      "file": "references-visuelles/page-22-image-02.jpg",
+      "sha256": "dd658e8d444b7083ac91e58e6943396b18a2caa29c15e87f324649152c431392",
+      "bytes": 174511
+    },
+    {
+      "page": 23,
+      "image": 1,
+      "file": "references-visuelles/page-23-image-01.jpg",
+      "sha256": "1e0506930b0e40b7bd1ffc207c43f84d33a255e72cb87223922ddbcf0408c529",
+      "bytes": 195838
+    },
+    {
+      "page": 23,
+      "image": 2,
+      "file": "references-visuelles/page-23-image-02.jpg",
+      "sha256": "f5fe5fd5a5553f8c3379ce0cb6cda812045cac9074bcf40642e99e71ce741b67",
+      "bytes": 190334
+    },
+    {
+      "page": 30,
+      "image": 1,
+      "file": "references-visuelles/page-30-image-01.jpg",
+      "sha256": "094bef1e6c4a1314e618ba6687152afe7161c0acc57807c58df293a92125a448",
+      "bytes": 36307
+    },
+    {
+      "page": 30,
+      "image": 2,
+      "file": "references-visuelles/page-30-image-02.jpg",
+      "sha256": "0aa37b26024c3ad4380275646f837db31b0ef6cf4fb74150104b3100c424ab47",
+      "bytes": 22217
+    },
+    {
+      "page": 44,
+      "image": 1,
+      "file": "references-visuelles/page-44-image-01.jpg",
+      "sha256": "41ff24ef4f31762dd088e9e83e978f63f5087baf5b8b6548af9e44b692dd41fe",
+      "bytes": 192880
+    },
+    {
+      "page": 46,
+      "image": 1,
+      "file": "references-visuelles/page-46-image-01.jpg",
+      "sha256": "04b6dff8f9ab1bbf48b073d4e5e7f1fbaccd014a5c51d810e60eaa76667e1a39",
+      "bytes": 210652
+    }
+  ]
+}

@@ -6,6 +6,7 @@ export const trainingReferences=[
 export function trainingView(d:{courses:Row[];sessions:Row[];enrollments:Row[];employees:Employee[];current:string},p:Record<string,string>){
  const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const courses=d.courses.filter(c=>(!p.q||normalize(c.title+' '+c.provider+' '+c.objectives).includes(normalize(p.q)))&&(!p.hours||Number(c.hours)<=Number(p.hours))&&(!p.domain||c.domain===p.domain)&&(!p.provider||c.provider===p.provider)&&(!p.format||c.format===p.format));
+ courses.sort((a,b)=>p.tri==='titre'?String(a.title).localeCompare(String(b.title),'fr'):p.tri==='duree'?Number(a.hours)-Number(b.hours):(p.tri==='recent'?String(b.published_on||'').localeCompare(String(a.published_on||'')):0)||String(a.title).localeCompare(String(b.title),'fr'));
  const employees=d.employees.filter(e=>!p.service||e.service===p.service),employeeIds=new Set(employees.map(e=>e.id)),courseIds=new Set(courses.map(c=>c.id));
  const sessions=d.sessions.filter(s=>courseIds.has(s.course_id)&&(!p.session||s.id===p.session)&&(!p.annee||s.date.startsWith(p.annee)));
  const sessionMap=new Map(sessions.map(s=>[s.id,s])),courseMap=new Map(courses.map(c=>[c.id,c]));

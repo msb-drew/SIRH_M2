@@ -1,0 +1,249 @@
+{
+  "at": "2026-11-24T20:50:38.795Z",
+  "target": "http://127.0.0.1:3005",
+  "viewportTested": [
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 1024,
+      "height": 768
+    }
+  ],
+  "productionTouched": false,
+  "results": [
+    {
+      "test": "Absence : saisie dates, jours fériés, demi-journée, soumission",
+      "result": "PASS",
+      "detail": "0,5 jour créé dans la démonstration ; validation et annulation vérifiées côté base, solde restitué."
+    },
+    {
+      "test": "Agenda recrutement",
+      "result": "PASS",
+      "detail": "Semaine/mois, période en URL, horaires Paris ; entretien hors plage conservé et signalé."
+    },
+    {
+      "test": "Catalogue tablette 1024 × 768",
+      "result": "PASS",
+      "detail": "Recherche Excel + domaine Bureautique : 3 résultats ; retour de fiche conservant les filtres ; pas de débordement horizontal global."
+    },
+    {
+      "test": "RH : pipeline filtrable",
+      "path": "/recrutement/kanban",
+      "result": "PASS",
+      "heading": "Kanban des candidatures"
+    },
+    {
+      "test": "Dossier candidat depuis le pipeline",
+      "result": "PASS",
+      "detail": "Identité, contact, offre, comparaison textuelle, pièces et historique ; aucune étape modifiée."
+    },
+    {
+      "test": "RH : parcours d’intégration",
+      "path": "/recrutement/integration",
+      "result": "PASS",
+      "heading": "Intégration des nouveaux salariés"
+    },
+    {
+      "test": "RH : statistiques de recrutement",
+      "path": "/recrutement/statistiques",
+      "result": "PASS",
+      "heading": "Statistiques de recrutement"
+    },
+    {
+      "test": "RH : graphiques administratifs",
+      "path": "/administration/statistiques",
+      "result": "PASS",
+      "heading": "Statistiques RH"
+    },
+    {
+      "test": "RH : graphiques GTA",
+      "path": "/gta/statistiques",
+      "result": "PASS",
+      "heading": "Tableau de bord GTA"
+    },
+    {
+      "test": "RH : graphiques du bilan formation",
+      "path": "/formation/bilan",
+      "result": "PASS",
+      "heading": "Bilan formation"
+    },
+    {
+      "test": "RH : reporting et légendes",
+      "path": "/reporting",
+      "result": "PASS",
+      "heading": "Reporting RH"
+    },
+    {
+      "test": "RH : simulation et graphiques avant/après",
+      "path": "/reporting/simulations",
+      "result": "PASS",
+      "heading": "Analyse et simulations RH"
+    },
+    {
+      "test": "Simulation interactive",
+      "result": "PASS",
+      "detail": "Modification du nombre de postes : résultats et graphiques recalculés ; aucune hypothèse enregistrée."
+    },
+    {
+      "test": "RH : campagnes existantes",
+      "path": "/entretiens/campagnes",
+      "result": "PASS",
+      "heading": "Campagnes d’entretiens"
+    },
+    {
+      "test": "RH : matrice et confidentialité",
+      "path": "/entretiens/9-box",
+      "result": "PASS",
+      "heading": "Matrice 9-box"
+    },
+    {
+      "test": "RH : demande SPST et récapitulatif",
+      "path": "/sante-au-travail/rendez-vous",
+      "result": "PASS",
+      "heading": "Noria Santé"
+    },
+    {
+      "test": "Santé RH : bénéficiaire et confidentialité",
+      "result": "PASS",
+      "detail": "Récapitulatif actualisé, motif personnel désactivé, aucune réservation ou demande créée."
+    },
+    {
+      "test": "RH : accès aux applications",
+      "path": "/applications-rh",
+      "result": "PASS",
+      "heading": "Applications RH"
+    },
+    {
+      "test": "RH : rédaction et export",
+      "path": "/applications-rh/redaction",
+      "result": "PASS",
+      "heading": "Rédaction IA"
+    },
+    {
+      "test": "RH : traduction, état non connecté",
+      "path": "/applications-rh/traduction",
+      "result": "PASS",
+      "heading": "Traduction IA"
+    },
+    {
+      "test": "RH : documents types existants",
+      "path": "/administration/documents",
+      "result": "PASS",
+      "heading": "Documents et attestations"
+    },
+    {
+      "test": "Connexion et sélection du profil manager",
+      "result": "PASS"
+    },
+    {
+      "test": "Manager : entretiens autorisés",
+      "path": "/entretiens/equipe",
+      "result": "PASS",
+      "heading": "Entretiens de mon équipe"
+    },
+    {
+      "test": "Entretien manager : navigation par sections",
+      "result": "PASS",
+      "detail": "Ouverture d’un brouillon autorisé, accès direct aux objectifs ; aucune note ou évaluation enregistrée."
+    },
+    {
+      "test": "Manager : annuaire du périmètre",
+      "path": "/collaborateurs",
+      "result": "PASS",
+      "heading": "Dossiers salariés"
+    },
+    {
+      "test": "Manager : demandes de l’équipe",
+      "path": "/gta/validations",
+      "result": "PASS",
+      "heading": "Demandes de l’équipe à valider"
+    },
+    {
+      "test": "Connexion du collaborateur",
+      "result": "PASS"
+    },
+    {
+      "test": "Collaborateur : dossier personnel",
+      "path": "/collaborateurs/1013",
+      "result": "PASS",
+      "heading": "Julien LECOMTE"
+    },
+    {
+      "test": "Collaborateur : formulaire et soldes propres",
+      "path": "/gta/nouvelle-demande",
+      "result": "PASS",
+      "heading": "Nouvelle demande d’absence"
+    },
+    {
+      "test": "Formulaire collaborateur tablette",
+      "result": "PASS",
+      "formWidth": 961,
+      "height": 768,
+      "scrollWidth": 1009,
+      "width": 1024
+    },
+    {
+      "test": "Collaborateur : dossier hors périmètre refusé dans le navigateur",
+      "result": "PASS",
+      "detail": "1012 indisponible pour le collaborateur 1013."
+    },
+    {
+      "test": "Collaborateur : santé personnelle",
+      "path": "/sante-au-travail/rendez-vous",
+      "result": "PASS",
+      "heading": "Noria Santé"
+    },
+    {
+      "test": "RH : gestion du catalogue et champ de publication",
+      "path": "/formation/gestion",
+      "result": "PASS",
+      "heading": "Gestion du catalogue"
+    },
+    {
+      "test": "Publication des formations",
+      "result": "PASS",
+      "detail": "Champ visible dans le formulaire RH de création ; 36 éditions et aucun champ dans les habilitations. Aucune date enregistrée."
+    },
+    {
+      "test": "RH : annuaire, données conservées",
+      "path": "/collaborateurs",
+      "result": "PASS",
+      "heading": "Dossiers salariés"
+    },
+    {
+      "test": "RH : fiche individuelle",
+      "path": "/collaborateurs/1012",
+      "result": "PASS",
+      "heading": "Maxime DURAND"
+    },
+    {
+      "test": "Manager : validations limitées à l’équipe directe",
+      "path": "/gta/validations",
+      "result": "PASS",
+      "heading": "Demandes de l’équipe à valider"
+    },
+    {
+      "test": "Manager : ouverture de la préparation finale",
+      "path": "/entretiens/equipe",
+      "result": "PASS",
+      "heading": "Entretiens de mon équipe"
+    },
+    {
+      "test": "Entretien manager : desktop et tablette",
+      "result": "PASS",
+      "detail": "Formulaire élargi sur ordinateur ; navigation et champs lisibles à 1024 px, sans débordement global.",
+      "form": 915,
+      "scroll": 1009,
+      "sections": 698,
+      "viewport": 1024
+    },
+    {
+      "test": "RH : contrôle final des graphiques",
+      "path": "/reporting",
+      "result": "PASS",
+      "heading": "Reporting RH"
+    }
+  ]
+}

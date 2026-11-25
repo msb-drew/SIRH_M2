@@ -42,7 +42,18 @@ export async function loadReport(p:Record<string,string>){
  }else{
   const requests=await readPages((from,to)=>client.from('hr_requests').select('id,employee_id,category,status,created_at').order('id').range(from,to)),list=requests.filter(r=>ids.has(r.employee_id)&&inPeriod(r.created_at));metrics=[{label:'Demandes visibles',value:num(list.length)},{label:'À traiter',value:num(list.filter(r=>['Soumise','En cours'].includes(r.status)).length)},{label:'Validées',value:num(list.filter(r=>r.status==='Validée').length)}];headers=['Collaborateur','Catégorie','Statut','Création'];rows=list.map(r=>[nameOf(d.by.get(r.employee_id)),r.category,r.status,dateFR(r.created_at)]);distribution=[...new Set(list.map(r=>r.status))].map(label=>({label,value:list.filter(r=>r.status===label).length}));
  }
+ // Monthly flows are derived from dated records, never reconstructed historical headcounts.
+ const monthly=new Map<string,number>();
+ for(let m=start.slice(0,7);m<=end.slice(0,7);){monthly.set(m,0);const [year,month]=m.split('-').map(Number);m=new Date(Date.UTC(year,month,1)).toISOString().slice(0,7);}
+ let flowDates:string[]=[],trendTitle='Embauches enregistrées sur la période';
+ if(category==='effectifs')flowDates=people.map(e=>e.details.date_embauche);
+ else if(category==='absences'){flowDates=d.absences.filter(x=>ids.has(x.employee_id)&&x.status==='Validée').map(x=>x.start_date);trendTitle='Débuts d’absences validées';}
+ else if(category==='formation'){flowDates=d.enrollments.filter(e=>ids.has(e.employee_id)&&e.status==='Suivie').map(e=>d.sessions.find(s=>s.id===e.session_id)?.date||'');trendTitle='Participations suivies par mois';}
+ else if(category==='recrutement'){const jobs=new Set(d.jobs.filter(j=>(!p.service||j.service===p.service)&&(!p.contrat||j.contrat===p.contrat)).map(j=>j.id));flowDates=d.applications.filter(a=>jobs.has(a.job_id)).map(a=>a.created_at);trendTitle='Candidatures reçues par mois';}
+ for(const date of flowDates)if(inPeriod(date)&&monthly.has(date.slice(0,7)))monthly.set(date.slice(0,7),monthly.get(date.slice(0,7))!+1);
+ const trend=flowDates.length||['effectifs','absences','formation','recrutement'].includes(category)?[...monthly].map(([month,value])=>({label:new Intl.DateTimeFormat('fr-FR',{month:'short',year:'2-digit',timeZone:'UTC'}).format(new Date(month+'-01T12:00Z')),value})):[];
+ const contractDistribution=category==='effectifs'?[...new Set(people.map(e=>e.contrat))].map(label=>({label,value:people.filter(e=>e.contrat===label).length})):[];
  const allHeaders=[...headers],selected=(p.colonnes||'').split(',').filter(x=>/^\d+$/.test(x)).map(Number).filter((x,i,a)=>x<headers.length&&a.indexOf(x)===i).sort((a,b)=>a-b);
  if(selected.length){headers=selected.map(i=>headers[i]);rows=rows.map(row=>selected.map(i=>row[i]));}
- return {allHeaders,contract:p.contrat||'',role:p.role||'',category,title:reportCategories[category],start,end,service:p.service||'',services:[...new Set(d.employees.map(e=>e.service))].sort(),rh:d.rh,headers,rows,metrics,distribution};
+ return {allHeaders,contract:p.contrat||'',role:p.role||'',category,title:reportCategories[category],start,end,service:p.service||'',services:[...new Set(d.employees.map(e=>e.service))].sort(),rh:d.rh,headers,rows,metrics,distribution,trend,trendTitle,contractDistribution};
 }

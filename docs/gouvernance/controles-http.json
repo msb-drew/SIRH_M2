@@ -1,0 +1,30 @@
+{
+  "at": "2026-11-24T20:32:50.654Z",
+  "businessWrites": false,
+  "results": [
+    {
+      "name": "RH : les écrans recomposés répondent avec leurs données",
+      "result": "PASS"
+    },
+    {
+      "name": "Annuaire : 1 005 dossiers, page 2 et filtres conservés",
+      "result": "PASS"
+    },
+    {
+      "name": "Manager : dossier propre et équipe, absence des dossiers hors équipe",
+      "result": "PASS"
+    },
+    {
+      "name": "Collaborateur : Accueil, dossier et modules autorisés ; dossier RH refusé",
+      "result": "PASS"
+    },
+    {
+      "name": "Texte : export Word/PDF et réimport Unicode après correction PDF",
+      "result": "PASS"
+    },
+    {
+      "name": "La connexion reste obligatoire et les origines étrangères sont refusées",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 'use server';
+import {coursePublication} from '@/lib/course-publication';
 import {interviewForm,checkInterview} from '@/lib/interview-form';
 import {jobForm} from '@/lib/job-form';
 import {actifEnabled} from '@/lib/actif';
@@ -37,8 +38,8 @@ export async function act(f:FormData){
  case 'period':rh();await insert('pay_periods',{month:text(f,'month')+'-01'});break;
  case 'variable':rh();await rpc('save_variable',{pid:text(f,'period_id'),eid:number(f,'employee_id'),b:number(f,'bonus'),l:text(f,'label'),h:number(f,'overtime'),r:number(f,'rate'),u:number(f,'unpaid_days')});break;
  case 'period_validate':rh();await rpc('validate_period',{pid:text(f,'id')});break;
- case 'course':rh();await insert('courses',{title:text(f,'title'),objectives:text(f,'objectives'),hours:number(f,'hours'),cost:number(f,'cost'),provider:text(f,'provider'),domain:text(f,'domain'),format:text(f,'format')});break;
- case 'course_edit':{rh();const {error}=await client.from('courses').update({title:text(f,'title'),objectives:text(f,'objectives'),hours:number(f,'hours'),cost:number(f,'cost'),provider:text(f,'provider'),domain:text(f,'domain'),format:text(f,'format'),status:text(f,'status')}).eq('id',text(f,'id'));if(error)throw new Error(error.message);break;}
+ case 'course':rh();await insert('courses',{title:text(f,'title'),objectives:text(f,'objectives'),hours:number(f,'hours'),cost:number(f,'cost'),provider:text(f,'provider'),domain:text(f,'domain'),format:text(f,'format'),...coursePublication(f)});break;
+ case 'course_edit':{rh();const {error}=await client.from('courses').update({title:text(f,'title'),objectives:text(f,'objectives'),hours:number(f,'hours'),cost:number(f,'cost'),provider:text(f,'provider'),domain:text(f,'domain'),format:text(f,'format'),status:text(f,'status'),...coursePublication(f)}).eq('id',text(f,'id'));if(error)throw new Error(error.message);break;}
  case 'session_edit':rh();await rpc('edit_session',{sid:text(f,'id'),session_date:text(f,'date'),places:number(f,'capacity')});break;
  case 'job_status':{rh();const {error}=await client.from('jobs').update({status:text(f,'status')}).eq('id',text(f,'id'));if(error)throw new Error(error.message);break;}
  case 'session':rh();await insert('sessions',{course_id:text(f,'course_id'),date:text(f,'date'),capacity:number(f,'capacity')});break;

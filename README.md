@@ -1,5 +1,11 @@
 # SIRH M2
 
+## Gouvernance IT — recette locale du 24 novembre, compte rendu du 25 novembre 2026
+
+Les nouvelles modifications sont sur `ameliorations-sirh` et **ne sont pas publiées sur Vercel**. [Comparatif autonome avant/après](Comparatif_Gouvernance_IT.html), [changements, tests et limites](docs/gouvernance/resultats.md), [correspondance avec les 45 images](docs/gouvernance/journal-et-correspondance.md). La recette locale est accessible à `http://127.0.0.1:3005/connexion` sur l’ordinateur hébergeant le serveur.
+
+79 tests automatisés réussis, compilation Next.js/TypeScript réussie, 40 contrôles navigateur documentés et 6 groupes HTTP réussis. Une demi-journée de congé a été créée depuis le navigateur, validée puis annulée avec restitution exacte du solde dans la démonstration. Le champ facultatif de publication des formations a été ajouté à cette seule base après accord explicite. La production et les droits restent préservés. La validation graphique finale, les dates historiques, le service IA et l’agenda SPST restent à traiter comme indiqué dans le compte rendu.
+
 ## Correction visuelle Mélina — Preview accessible
 
 La composition des écrans a été reprise sur `ameliorations-sirh`. **[Ouvrir la Preview corrigée](https://sirh-m2-6df1k2euo-msb-drew-team.vercel.app/connexion)** — code `f892db7`, connexion SIRH obligatoire, aucun compte Vercel nécessaire. [Déploiement et tests en ligne](docs/melina/preview-correction-visuelle.md), [dix comparaisons avant/après](Comparatif_visuel_Melina.html), [modifications et limites](docs/melina/correction-visuelle.md). La production et les anciennes Preview sont conservées. La validation tablette reste ouverte.

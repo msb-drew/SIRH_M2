@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {coursePublication} from '../src/lib/course-publication';
+test('Publication : aucune date inventée et anciennes bases compatibles',()=>{const f=new FormData();assert.deepEqual(coursePublication(f),{});f.set('published_on','');assert.deepEqual(coursePublication(f),{published_on:null});f.set('published_on','2026-11-24');assert.deepEqual(coursePublication(f),{published_on:'2026-11-24'});});
+test('Publication : dates impossibles ou texte refusés',()=>{for(const value of ['2026-02-31','24/11/2026','demain']){const f=new FormData();f.set('published_on',value);assert.throws(()=>coursePublication(f),/Date de publication invalide/);}});
