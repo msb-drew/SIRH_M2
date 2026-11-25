@@ -4,6 +4,7 @@ import {v3Enabled,v3Tables} from './v3';
 import { identity } from './auth';
 import type { Row,Employee } from './types';
 import {dataTables,tablesFor} from './data-scope';
+import {readMedicalVisits} from './medical-visits';
 export async function loadData(section?:string,employeeId?:number,tab?:string){
  const {client,employee,user}=await identity();
  const tables=tablesFor(section,tab);
@@ -11,12 +12,9 @@ export async function loadData(section?:string,employeeId?:number,tab?:string){
  const placesPromise=v3Enabled()&&(section==='formation'||section==='dossier')?client.rpc('session_places'):Promise.resolve({data:[],error:null});
  const labelsPromise=readPages((from,to)=>client.rpc("manager_labels").order("employee_id").range(from,to));
  const results=await Promise.all(tables.map(async table=>{
-  // The demo exposes medical visits through an audited, role-scoped RPC.
-  // Direct table SELECT is intentionally revoked; never restore it to load a page.
+  if(table==='medical_visits')return [table,await readMedicalVisits(employeeId)] as const;
   const data=await readPages((from,to)=>{
-   let query=table==='medical_visits'&&v3Enabled()
-    ?client.rpc('audited_health_visits')
-    :table==='employees'&&v3Enabled()?client.rpc('employee_snapshot'):client.from(table).select('*');
+   let query=table==='employees'&&v3Enabled()?client.rpc('employee_snapshot'):client.from(table).select('*');
    if(employeeId!==undefined){if(table==='employees')query=query.eq('id',employeeId);else if(['absences','balance_movements','enrollments','employee_qualifications','documents','medical_visits'].includes(table))query=query.eq('employee_id',employeeId);}
    return query.order('id').range(from,to);
   });

@@ -1,0 +1,1525 @@
+{
+  "at": "2026-11-25T20:17:41.494Z",
+  "origin": "https://sirh-m2-evwgw3l3r-msb-drew-team.vercel.app",
+  "project": "edlhjlnxtmagrsogoppa",
+  "businessWrites": false,
+  "auditedHealthReads": true,
+  "results": [
+    {
+      "role": "RH_ADMIN",
+      "path": "/collaborateurs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3239
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/tableau-de-bord",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 5111
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/administration/documents",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2063
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/administration/alertes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2643
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/administration/visites-medicales",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1907
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/collaborateurs/organigramme",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2902
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/administration/statistiques",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1437
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/gta/planning",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2858
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/gta/compteurs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4165
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/gta/demandes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4185
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/gta/validations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3959
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/gta/statistiques",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4101
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/gta/nouvelle-demande",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2973
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/gta/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3907
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/catalogue",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2463
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/mes-demandes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2544
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/habilitations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2213
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/bilan",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2504
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/a-venir",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2168
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/en-cours",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2401
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/terminees",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1997
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/obligatoires",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2294
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/emargement",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2197
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2516
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/support",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3660
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/sessions",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 7006
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/inscriptions",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 8324
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/formation/gestion",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 9088
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/entretiens/equipe",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2385
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/entretiens/campagnes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2425
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/entretiens/objectifs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 7032
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/entretiens/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 7690
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/entretiens/a-venir",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3829
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/entretiens/preparer",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4252
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/entretiens/souhaits-formation",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2849
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/entretiens/feedback",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4572
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/entretiens/9-box",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1873
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/entretiens/pilotage",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2355
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/offres",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2169
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/kanban",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2258
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/entretiens",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1726
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/integration",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1887
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/postes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1559
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/statistiques",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1744
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/mes-candidatures",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1513
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/mes-cooptations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1736
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/conservation",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1986
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/alertes-emploi",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1989
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/ouvertures",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1582
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/candidatures",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1626
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/recrutement/messages",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2046
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3347
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/applications-rh/assistant",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1604
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting/simulations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4644
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/applications-rh/traduction",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1425
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/applications-rh/redaction",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1437
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/sante-au-travail/rendez-vous",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1650
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/applications-rh",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1708
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/mes-demandes-rh/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1593
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/mes-demandes-rh",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1642
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/actualites",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1303
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/demandes-rh",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1677
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/import",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1925
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/acces",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3824
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/notifications",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3730
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/parametres",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 9264
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/assistance-rh/mes-tickets",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2413
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/assistance-rh/nouveau",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2637
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/assistance-rh/faq",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3781
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/assistance-rh/suivi",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 6664
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/collaborateurs/1012?onglet=visites",
+      "result": "FAIL",
+      "error": "Erreur React serveur : :E{\"digest\":\"3375601413\"}\\n\"])</script><script>$RX=function(b,c,d,e,f){var a=document.getElementById(b);a&&(b=a.previousSibling,b.data=\"$!\",a=a.dataset,null!=c&&(a"
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/collaborateurs/1012",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 15820
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/assistance-rh/pilotage",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2614
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/assistance-rh/gestion",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2883
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/assistance-rh/parametres",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2049
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=effectifs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3276
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=formation",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 6055
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=absences",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 6173
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=entretiens",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4807
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=recrutement",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4840
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=administration",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4129
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=soldes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4244
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=habilitations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 7182
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=objectifs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 7771
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=sante",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3929
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=echeances",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3934
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=demandes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3169
+    },
+    {
+      "role": "MANAGER",
+      "path": "/collaborateurs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 8231
+    },
+    {
+      "role": "MANAGER",
+      "path": "/tableau-de-bord",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 9625
+    },
+    {
+      "role": "MANAGER",
+      "path": "/administration/documents",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1374
+    },
+    {
+      "role": "MANAGER",
+      "path": "/administration/alertes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1443
+    },
+    {
+      "role": "MANAGER",
+      "path": "/collaborateurs/organigramme",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1365
+    },
+    {
+      "role": "MANAGER",
+      "path": "/administration/statistiques",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1406
+    },
+    {
+      "role": "MANAGER",
+      "path": "/gta/demandes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4849
+    },
+    {
+      "role": "MANAGER",
+      "path": "/gta/planning",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 5213
+    },
+    {
+      "role": "MANAGER",
+      "path": "/gta/validations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4750
+    },
+    {
+      "role": "MANAGER",
+      "path": "/gta/compteurs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4936
+    },
+    {
+      "role": "MANAGER",
+      "path": "/gta/statistiques",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 5303
+    },
+    {
+      "role": "MANAGER",
+      "path": "/gta/nouvelle-demande",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 5360
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/catalogue",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 5619
+    },
+    {
+      "role": "MANAGER",
+      "path": "/gta/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 6389
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/mes-demandes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1976
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/habilitations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2044
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/a-venir",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1981
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/bilan",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2067
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/en-cours",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1841
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/terminees",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2076
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2045
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/obligatoires",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2092
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/emargement",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1632
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/support",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1721
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/sessions",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1734
+    },
+    {
+      "role": "MANAGER",
+      "path": "/formation/inscriptions",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1767
+    },
+    {
+      "role": "MANAGER",
+      "path": "/entretiens/objectifs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1788
+    },
+    {
+      "role": "MANAGER",
+      "path": "/entretiens/equipe",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1887
+    },
+    {
+      "role": "MANAGER",
+      "path": "/entretiens/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1835
+    },
+    {
+      "role": "MANAGER",
+      "path": "/entretiens/a-venir",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1901
+    },
+    {
+      "role": "MANAGER",
+      "path": "/entretiens/preparer",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1888
+    },
+    {
+      "role": "MANAGER",
+      "path": "/entretiens/feedback",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2293
+    },
+    {
+      "role": "MANAGER",
+      "path": "/entretiens/souhaits-formation",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1848
+    },
+    {
+      "role": "MANAGER",
+      "path": "/entretiens/campagnes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1868
+    },
+    {
+      "role": "MANAGER",
+      "path": "/entretiens/pilotage",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1965
+    },
+    {
+      "role": "MANAGER",
+      "path": "/entretiens/9-box",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1973
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/kanban",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1269
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/offres",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1935
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/entretiens",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1335
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/integration",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1337
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/statistiques",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1277
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/postes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1326
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/mes-cooptations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1356
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/mes-candidatures",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1660
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/conservation",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1146
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/alertes-emploi",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1482
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/candidatures",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1188
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/ouvertures",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1203
+    },
+    {
+      "role": "MANAGER",
+      "path": "/recrutement/messages",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1568
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3368
+    },
+    {
+      "role": "MANAGER",
+      "path": "/applications-rh/assistant",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1081
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting/simulations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3369
+    },
+    {
+      "role": "MANAGER",
+      "path": "/applications-rh/traduction",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1297
+    },
+    {
+      "role": "MANAGER",
+      "path": "/applications-rh/redaction",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1327
+    },
+    {
+      "role": "MANAGER",
+      "path": "/sante-au-travail/rendez-vous",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1131
+    },
+    {
+      "role": "MANAGER",
+      "path": "/applications-rh",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1159
+    },
+    {
+      "role": "MANAGER",
+      "path": "/mes-demandes-rh/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1116
+    },
+    {
+      "role": "MANAGER",
+      "path": "/mes-demandes-rh",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1231
+    },
+    {
+      "role": "MANAGER",
+      "path": "/actualites",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1112
+    },
+    {
+      "role": "MANAGER",
+      "path": "/notifications",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3056
+    },
+    {
+      "role": "MANAGER",
+      "path": "/assistance-rh/nouveau",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1185
+    },
+    {
+      "role": "MANAGER",
+      "path": "/assistance-rh/mes-tickets",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1330
+    },
+    {
+      "role": "MANAGER",
+      "path": "/assistance-rh/suivi",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1072
+    },
+    {
+      "role": "MANAGER",
+      "path": "/assistance-rh/faq",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1189
+    },
+    {
+      "role": "MANAGER",
+      "path": "/collaborateurs/1016?onglet=visites",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1312
+    },
+    {
+      "role": "MANAGER",
+      "path": "/collaborateurs/1016",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1318
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting?categorie=effectifs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4717
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting?categorie=absences",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4777
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting?categorie=formation",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 6271
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting?categorie=entretiens",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 6289
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting?categorie=recrutement",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 5530
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting?categorie=administration",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 5805
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting?categorie=soldes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 7541
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting?categorie=habilitations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 7719
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting?categorie=echeances",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 8091
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting?categorie=objectifs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 8507
+    },
+    {
+      "role": "MANAGER",
+      "path": "/administration/visites-medicales",
+      "check": "Accès interdit",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "path": "/parametres",
+      "check": "Accès interdit",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "path": "/collaborateurs/1012",
+      "check": "Accès interdit",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/collaborateurs/1013",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2565
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/tableau-de-bord",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4724
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/administration/documents",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1557
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/collaborateurs/organigramme",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1713
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/collaborateurs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1275
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/gta/planning",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3884
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/gta/demandes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4568
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/gta/compteurs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 4589
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/gta/nouvelle-demande",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 6724
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/gta/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 7246
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/formation/mes-demandes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1796
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/formation/catalogue",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1862
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/formation/habilitations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1655
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/formation/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1723
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/formation/a-venir",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1811
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/formation/en-cours",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1831
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/formation/obligatoires",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1675
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/formation/terminees",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1787
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/formation/emargement",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1720
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/formation/support",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1741
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/entretiens/objectifs",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2140
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/entretiens/a-venir",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2141
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/entretiens/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1737
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/entretiens/preparer",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1860
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/entretiens/souhaits-formation",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1849
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/entretiens/feedback",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2188
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/recrutement/offres",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1412
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/recrutement/postes",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1530
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/recrutement/mes-candidatures",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2455
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/recrutement/mes-cooptations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2508
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/applications-rh/assistant",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1024
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/recrutement/alertes-emploi",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1199
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/applications-rh/traduction",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 983
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/applications-rh/redaction",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1154
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/applications-rh",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 974
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/sante-au-travail/rendez-vous",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1014
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/sante-au-travail/mes-visites",
+      "result": "FAIL",
+      "error": "Erreur React serveur : :E{\"digest\":\"683406059\"}\\n20:\"static/chunks/3932-cef787bf0cdca9df.js\"\\n21:\"static/chunks/app/(workspace)/layout-5669332cf6ca2c5a.js\"\\n22:I[1396,[\"6192\",\"$6\",\"3932\""
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/sante-au-travail/mes-rendez-vous",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1934
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/sante-au-travail/informations",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2679
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/mes-demandes-rh",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 3114
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/actualites",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1017
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/mes-demandes-rh/historique",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1115
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/assistance-rh/nouveau",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2832
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/notifications",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 5347
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/assistance-rh/mes-tickets",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2093
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/assistance-rh/suivi",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 2117
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/assistance-rh/faq",
+      "status": 200,
+      "result": "PASS",
+      "durationMs": 1265
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/collaborateurs/1013?onglet=visites",
+      "result": "FAIL",
+      "error": "Erreur React serveur : :E{\"digest\":\"3375601413\"}\\n\"])</script><script>$RX=function(b,c,d,e,f){var a=document.getElementById(b);a&&(b=a.previousSibling,b.data=\"$!\",a=a.dataset,null!=c&&(a"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/reporting",
+      "check": "Accès interdit",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/administration/visites-medicales",
+      "check": "Accès interdit",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/parametres",
+      "check": "Accès interdit",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/collaborateurs/1012",
+      "check": "Accès interdit",
+      "result": "PASS"
+    }
+  ]
+}
