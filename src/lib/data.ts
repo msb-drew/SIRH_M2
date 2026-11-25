@@ -10,7 +10,18 @@ export async function loadData(section?:string,employeeId?:number,tab?:string){
  const extraResults=v3Enabled()?Promise.all(v3Tables.filter(t=>!section||section==='tableau-de-bord'||(section==='recrutement'?['job_requests','candidate_retention','message_history','referrals'].includes(t):section==='gta'?['planning_events','meal_allocations','absence_corrections','payroll_items','payroll_transmissions','notifications'].includes(t):false)).map(async table=>{const data=await readPages((from,to)=>{let query=client.from(table).select('*').order('id');if(employeeId!==undefined&&['planning_events','meal_allocations','absence_corrections','payroll_items'].includes(table))query=query.eq('employee_id',employeeId);return query.range(from,to)});return [table,data] as const;})):Promise.resolve([]);
  const placesPromise=v3Enabled()&&(section==='formation'||section==='dossier')?client.rpc('session_places'):Promise.resolve({data:[],error:null});
  const labelsPromise=readPages((from,to)=>client.rpc("manager_labels").order("employee_id").range(from,to));
- const results=await Promise.all(tables.map(async table=>{const data=await readPages((from,to)=>{let query=table==='employees'&&v3Enabled()?client.rpc('employee_snapshot'):client.from(table).select('*');if(employeeId!==undefined){if(table==='employees')query=query.eq('id',employeeId);else if(['absences','balance_movements','enrollments','employee_qualifications','documents','medical_visits'].includes(table))query=query.eq('employee_id',employeeId);}return query.order('id').range(from,to)});return [table,data] as const}));
+ const results=await Promise.all(tables.map(async table=>{
+  // The demo exposes medical visits through an audited, role-scoped RPC.
+  // Direct table SELECT is intentionally revoked; never restore it to load a page.
+  const data=await readPages((from,to)=>{
+   let query=table==='medical_visits'&&v3Enabled()
+    ?client.rpc('audited_health_visits')
+    :table==='employees'&&v3Enabled()?client.rpc('employee_snapshot'):client.from(table).select('*');
+   if(employeeId!==undefined){if(table==='employees')query=query.eq('id',employeeId);else if(['absences','balance_movements','enrollments','employee_qualifications','documents','medical_visits'].includes(table))query=query.eq('employee_id',employeeId);}
+   return query.order('id').range(from,to);
+  });
+  return [table,data] as const;
+ }));
  const labelsResult=await labelsPromise;const managerNames=new Map<number,string>(labelsResult.map(x=>[x.employee_id,x.manager_name]));
  const data=Object.fromEntries(dataTables.map(table=>[table,results.find(([name])=>name===table)?.[1]??[]])) as Record<typeof dataTables[number],Row[]>;
  const employees=data.employees as Employee[];const by=new Map(employees.map(e=>[e.id,e]));
