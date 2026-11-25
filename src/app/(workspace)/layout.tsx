@@ -1,8 +1,31 @@
-import {NavLink} from '@/components/nav-link';
-import Link from 'next/link';
-import { identity } from '@/lib/auth';
+import { LogOut } from 'lucide-react';
 import { logout } from '@/app/actions';
-import { LayoutDashboard,Users,CalendarDays,Wallet,GraduationCap,BriefcaseBusiness,FolderClosed,Settings,Upload,LogOut } from 'lucide-react';
+import { WorkspaceNavigation } from '@/components/workspace-navigation';
+import { identity } from '@/lib/auth';
+import { productName } from '@/lib/product';
 import { nameOf } from '@/lib/types';
-const nav=[['/tableau-de-bord','Vue d’ensemble',LayoutDashboard],['/collaborateurs','Collaborateurs',Users],['/gta','Temps et absences',CalendarDays],['/evp','Variables de paie',Wallet],['/formation','Formation',GraduationCap],['/recrutement','Recrutement',BriefcaseBusiness],['/administration','Administration',FolderClosed]] as const;
-export default async function Workspace({children}:{children:React.ReactNode}){const {employee,user}=await identity();return <div className="app-shell"><a className="skip" href="#contenu">Aller au contenu</a><aside className="sidebar"><Link href="/tableau-de-bord" className="brand"><span className="mark">rh</span><span>SIRH <b>M2</b></span></Link><div className="workspace-label">Entreprise pédagogique<br/><small>Espace de démonstration</small></div><nav aria-label="Navigation principale">{nav.map(([href,label,Icon])=><NavLink href={href} key={href}><Icon size={18} aria-hidden="true"/>{label}</NavLink>)}{employee.role==='RH_ADMIN'&&<><div className="nav-label">Pilotage</div><NavLink href="/import"><Upload size={18}/>Importer le CSV</NavLink><NavLink href="/parametres"><Settings size={18}/>Paramètres et audit</NavLink></>}</nav><div className="profile"><span className="avatar">{employee.prenom[0]}{employee.nom[0]}</span><div><strong>{user.user_metadata.display_name||nameOf(employee)}</strong><small>{employee.role==='RH_ADMIN'?'Administration RH':employee.role==='MANAGER'?'Manager':'Collaborateur'}</small></div><form action={logout}><button aria-label="Se déconnecter" className="icon-button"><LogOut size={17}/></button></form></div></aside><div className="workspace"><header className="topbar"><span>Master 2 <span className="muted">/</span> Ressources humaines</span><span className="demo-dot">Démonstration · données fictives</span></header><main id="contenu" className="canvas">{children}</main><footer className="footer">SIRH M2 · Projet pédagogique · {employee.service}</footer></div></div>}
+
+const roleLabels = {
+  RH_ADMIN: 'RH ADMIN',
+  MANAGER: 'Manager',
+  COLLABORATEUR: 'Collaborateur',
+};
+
+export default async function Workspace({ children }: { children: React.ReactNode }) {
+  const { employee, user } = await identity();
+  const role = roleLabels[employee.role];
+
+  return <WorkspaceNavigation product={productName()} role={employee.role}
+    header={<>
+      <span className="workspace-context">{employee.service || 'Ressources humaines'}</span>
+      <span className="environment-label">Données d’exercice</span>
+      <span className="role-flag">{role}</span>
+    </>}
+    profile={<div className="profile">
+      <span className="avatar" aria-hidden="true">{employee.prenom[0]}{employee.nom[0]}</span>
+      <div className="profile-identity"><strong>{user.user_metadata.display_name || nameOf(employee)}</strong><small>{role}</small></div>
+      <form action={logout}><button aria-label="Se déconnecter" className="icon-button"><LogOut size={17} /></button></form>
+    </div>}>
+    {children}
+  </WorkspaceNavigation>;
+}

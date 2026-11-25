@@ -1,12 +1,41 @@
 import { NextRequest } from 'next/server';
 import { loadData } from '@/lib/data';
+import { reportData } from '@/lib/reporting';
 import { identity } from '@/lib/auth';
+import { isSameOrigin } from '@/lib/http';
 import { reportPDF } from '@/lib/pdf';
 import { dateFR,nameOf,money,num } from '@/lib/types';
 export const dynamic='force-dynamic';
 const csvValue=(s:unknown)=>'"'+String(s??'').replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"';
-async function generate(req:NextRequest){const d=await loadData();const p=req.nextUrl.searchParams;const kind=p.get('kind');let title='Rapport RH';let lines:string[]=[];let rows:unknown[][]=[];let archive:number|null=null;
+async function generate(req:NextRequest){const p=req.nextUrl.searchParams;const kind=p.get('kind');const d=await loadData(kind==='medical'?'administration':undefined);let title='Rapport RH';let lines:string[]=[];let rows:unknown[][]=[];let archive:number|null=null;
  switch(kind){
+ case 'reporting': {
+  if(!d.rh&&!d.manager)return new Response('Accès refusé',{status:403});
+  const {client}=await identity();
+  const {data,error}=await client.from('performance_reviews').select('employee_id,scheduled_for,status');
+  if(error)return new Response('Indicateurs indisponibles',{status:503});
+  const filters=Object.fromEntries(['annee','service','contrat','population'].map(key=>[key,p.get(key)||undefined]));
+  const report=reportData(d,filters,data??[]);
+  rows=[['Indicateur','Valeur','Calcul ou unité','Début','Fin'],...report.metrics.map(metric=>[...metric,report.from,report.to])];
+  lines=report.metrics.map(([label,value,definition])=>label+' : '+value+' ('+definition+')');
+  title='Reporting RH';
+  break;
+ }
+ case 'entretien': {
+  const id=p.get('id');
+  if(!id||!(/^[0-9a-f-]{36}$/.test(id)))return new Response('Entretien introuvable',{status:404});
+  const {client}=await identity();
+  const {data,error}=await client.from('performance_reviews').select('employee_id,campaign_id,scheduled_for,assessment,rating,potential,status')
+    .eq('id',id).eq('status','Validé').maybeSingle();
+  if(error||!data)return new Response('Entretien introuvable ou accès refusé',{status:404});
+  const campaign=await client.from('performance_campaigns').select('title').eq('id',data.campaign_id).maybeSingle();
+  if(campaign.error)return new Response('Campagne indisponible',{status:503});
+  title='Compte rendu d’entretien';
+  lines=[nameOf(d.by.get(data.employee_id)),campaign.data?.title||'Campagne',dateFR(data.scheduled_for),
+    'Performance '+data.rating+'/5','Potentiel '+data.potential+'/5','Validation RH enregistrée',data.assessment];
+  rows=[['Information'],...lines.map(line=>[line])];
+  break;
+ }
  case 'evp':{const period=d.pay_periods.find(x=>x.id===p.get('period'));if(!period)return new Response('Période introuvable',{status:404});rows=[['matricule','collaborateur','mois','prime_eur','libelle','heures_supplementaires','coefficient','jours_non_remuneres'],...d.pay_variables.filter(v=>v.period_id===period.id).map(v=>[v.employee_id,nameOf(d.by.get(v.employee_id)),period.month,v.bonus,v.label,v.overtime,v.rate,v.unpaid_days])];break;}
  case 'catalogue':rows=[['formation','objectifs','organisme','domaine','modalite','heures','cout_eur'],...d.courses.map(c=>[c.title,c.objectives,c.provider,c.domain,c.format,c.hours,c.cost])];break;
  case 'medical':if(!d.rh)return new Response('Accès refusé',{status:403});rows=[['matricule','collaborateur','date_visite','type','prochaine_echeance'],...d.medical_visits.map(v=>[v.employee_id,nameOf(d.by.get(v.employee_id)),v.date,v.kind,v.next_date])];break;
@@ -24,4 +53,4 @@ async function generate(req:NextRequest){const d=await loadData();const p=req.ne
 }
 
 export async function GET(req:NextRequest){if(req.nextUrl.searchParams.get("kind")==="attestation")return new Response("Utilisez le formulaire de generation",{status:405});return generate(req)}
-export async function POST(req:NextRequest){if(req.headers.get("origin")!==req.nextUrl.origin)return new Response("Origine refusee",{status:403});return generate(req)}
+export async function POST(req:NextRequest){if(!isSameOrigin(req))return new Response("Origine refusee",{status:403});return generate(req)}

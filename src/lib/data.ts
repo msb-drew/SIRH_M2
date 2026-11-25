@@ -1,15 +1,42 @@
 import { identity } from './auth';
-import type { Row,Employee } from './types';
-export async function loadData(){
- const {client,employee,user}=await identity();
- const tables=['employees','absences','balance_movements','pay_periods','pay_variables','courses','sessions','enrollments','qualifications','employee_qualifications','jobs','candidates','applications','application_events','interviews','onboarding','documents','medical_visits','settings'] as const;
- const labelsPromise=client.rpc("manager_labels");
- const results=await Promise.all(tables.map(async table=>{const {data,error}=await client.from(table).select('*');if(error)throw new Error(`Lecture ${table} : ${error.message}`);return [table,data??[]] as const}));
- const labelsResult=await labelsPromise;if(labelsResult.error)throw new Error(labelsResult.error.message);const managerNames=new Map<number,string>((labelsResult.data??[]).map((x:{employee_id:number;manager_name:string})=>[x.employee_id,x.manager_name]));
- const data=Object.fromEntries(results) as Record<typeof tables[number],Row[]>;
- const employees=data.employees as Employee[];const by=new Map(employees.map(e=>[e.id,e]));
- const balance=(id:number,kind:string)=>Number(by.get(id)?.[kind==='CP'?'cp_initial':'rtt_initial']??0)+data.balance_movements.filter(m=>m.employee_id===id&&m.kind===kind).reduce((s,m)=>s+Number(m.amount),0);
- const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'});const current=data.settings[0]?.demo_date||today;
- return {...data,managerNames,employees,employee,user,by,balance,today,current,rh:employee.role==='RH_ADMIN',manager:employee.role==='MANAGER'};
+import type { Row, Employee } from './types';
+
+export async function loadData(section?: string, view?: string) {
+  const { client, employee, user } = await identity();
+  const rh = employee.role === 'RH_ADMIN';
+  const manager = employee.role === 'MANAGER';
+  const tables = [
+    'employees', 'absences', 'balance_movements', 'pay_periods', 'pay_variables',
+    'courses', 'sessions', 'enrollments', 'qualifications', 'employee_qualifications',
+    'jobs', 'candidates', 'applications', 'application_events', 'interviews',
+    'onboarding', 'documents', 'settings',
+  ] as const;
+
+  const tableReads = tables.map(async table => {
+    const { data, error } = await (table === 'employees' ? client.rpc('workspace_employees') : client.from(table).select('*'));
+    if (error) throw new Error('Lecture ' + table + ' : ' + error.message);
+    return [table, data ?? []] as const;
+  });
+  const shouldReadHealth = (section === 'sante' && view === 'mes-visites' && !rh && !manager)
+    || ((section === 'administration' || section === 'tableau-de-bord') && rh)
+    || (section === 'collaborateur' && !manager);
+  const [results, labels, medical] = await Promise.all([
+    Promise.all(tableReads),
+    client.rpc('manager_labels'),
+    shouldReadHealth ? client.rpc('audited_health_visits') : Promise.resolve({ data: [], error: null }),
+  ]);
+  if (labels.error) throw new Error(labels.error.message);
+  if (medical.error) throw new Error(medical.error.message);
+  const managerNames = new Map<number, string>((labels.data ?? []).map((row: { employee_id: number; manager_name: string }) => [row.employee_id, row.manager_name]));
+  const data = Object.fromEntries(results) as Record<typeof tables[number], Row[]>;
+  const employees = data.employees as Employee[];
+  const by = new Map(employees.map(item => [item.id, item]));
+  const balance = (id: number, kind: string) => Number(by.get(id)?.[kind === 'CP' ? 'cp_initial' : 'rtt_initial'] ?? 0)
+    + data.balance_movements.filter(movement => movement.employee_id === id && movement.kind === kind)
+      .reduce((sum, movement) => sum + Number(movement.amount), 0);
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' });
+  const current = data.settings[0]?.demo_date || today;
+  return { ...data, medical_visits: (medical.data ?? []) as Row[], managerNames, employees, employee, user, by, balance, today, current, rh, manager };
 }
-export type Data=Awaited<ReturnType<typeof loadData>>;
+
+export type Data = Awaited<ReturnType<typeof loadData>>;

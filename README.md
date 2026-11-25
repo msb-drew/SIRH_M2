@@ -74,3 +74,13 @@ La préparation EVP ne calcule pas de bulletin, de cotisations ou de net. Les pa
 - [Rapport de tests](docs/recette.md)
 
 Les documents n’attribuent aucune validation métier au groupe sans retour explicite des étudiantes.
+
+## Branche Gouvernance IT SIRH
+
+Les écrans utilisent les rôles et données du projet Supabase. Appliquez les migrations à un environnement de validation dédié avant d’y exécuter la nouvelle application. La migration Gouvernance IT ajoute le suivi des candidatures internes, les alertes emploi, les entretiens de performance, les demandes de rendez-vous et les opérations de lecture cloisonnées. Elle n’insère aucune offre, identité, évaluation ou disponibilité médicale.
+
+- `SIRH_PRODUCT_NAME` permet de remplacer l’intitulé affiché. La valeur par défaut est SIRH M2.
+- `SIRH_SPST_BOOKING_URL` pointe vers le portail HTTPS du service de prévention et de santé au travail. Une demande enregistrée dans le SIRH reste « À transmettre ». Le portail du SPST confirme les réservations.
+- `SIRH_AI_ENDPOINT` désigne l’adresse HTTPS d’un service autorisé compatible avec Chat Completions. Configurez aussi `SIRH_AI_MODEL`, `SIRH_AI_TOKEN` côté serveur et, si nécessaire, `SIRH_AI_ROLES` (par défaut RH_ADMIN). Le service reçoit uniquement le texte saisi et l’historique de la conversation en cours. Les fiches du SIRH restent dans l’application.
+
+Avant une mise en service, vérifiez les données d’exercice, les trois profils et les paramètres des services dans l’environnement de validation.
