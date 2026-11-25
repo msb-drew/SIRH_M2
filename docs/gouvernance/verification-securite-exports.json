@@ -1,0 +1,106 @@
+{
+  "at": "2026-11-25T20:30:58.380Z",
+  "origin": "https://sirh-m2-6ldtir8ab-msb-drew-team.vercel.app",
+  "project": "edlhjlnxtmagrsogoppa",
+  "businessWrites": false,
+  "auditedHealthReads": true,
+  "results": [
+    {
+      "role": "RH_ADMIN",
+      "check": "Périmètre Supabase et salaires limités au rôle",
+      "result": "PASS",
+      "rows": 1005
+    },
+    {
+      "role": "RH_ADMIN",
+      "check": "Lecture directe médicale interdite et lecture auditée disponible",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "check": "Export csv",
+      "result": "PASS",
+      "bytes": 83436
+    },
+    {
+      "role": "RH_ADMIN",
+      "check": "Export pdf",
+      "result": "PASS",
+      "bytes": 61256
+    },
+    {
+      "role": "RH_ADMIN",
+      "check": "Export médical réservé RH",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "check": "Périmètre Supabase et salaires limités au rôle",
+      "result": "PASS",
+      "rows": 4
+    },
+    {
+      "role": "MANAGER",
+      "check": "Lecture directe médicale interdite et lecture auditée disponible",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "check": "Export csv",
+      "result": "PASS",
+      "bytes": 388
+    },
+    {
+      "role": "MANAGER",
+      "check": "Export pdf",
+      "result": "PASS",
+      "bytes": 1721
+    },
+    {
+      "role": "MANAGER",
+      "check": "Export médical réservé RH",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "check": "Périmètre Supabase et salaires limités au rôle",
+      "result": "PASS",
+      "rows": 1
+    },
+    {
+      "role": "COLLABORATEUR",
+      "check": "Lecture directe médicale interdite et lecture auditée disponible",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "check": "Export csv",
+      "result": "PASS",
+      "bytes": 299
+    },
+    {
+      "role": "COLLABORATEUR",
+      "check": "Export pdf",
+      "result": "PASS",
+      "bytes": 1624
+    },
+    {
+      "role": "COLLABORATEUR",
+      "check": "Export médical réservé RH",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "check": "Export reporting RH refusé",
+      "result": "PASS"
+    },
+    {
+      "check": "Accès externe sans Vercel et authentification SIRH obligatoire",
+      "result": "PASS"
+    },
+    {
+      "check": "Ancienne production toujours disponible",
+      "result": "PASS"
+    }
+  ]
+}

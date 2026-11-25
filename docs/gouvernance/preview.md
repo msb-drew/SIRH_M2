@@ -2,6 +2,12 @@
 
 ## Lien actuel après correction des chargements
 
+**Lien actuel : https://sirh-m2-6ldtir8ab-msb-drew-team.vercel.app/connexion** — code `390679fdaf6c9515744a3544bc78c3f37159589a`, déploiement `dpl_AFYdqa2d1GLWvVLGaToD6dX3sNyn`, Ready / Preview, build 1 min 1 s. Exception de protection approuvée et appliquée pour ce seul domaine ; les douze anciennes exceptions et le partage V2 ont été conservés. Aucun compte Vercel nécessaire, connexion SIRH obligatoire.
+
+La recette complète sur cette URL passe : **218 contrôles de pages et restrictions, 18 contrôles de sécurité et d'exports**, plus les parcours navigateur des trois rôles. [Preuves, diagnostic et limites](verification-complete.md). Les anciens liens immuables ne reçoivent pas automatiquement ce correctif ; utiliser le lien ci-dessus.
+
+## Historique : premier correctif ciblé
+
 **https://sirh-m2-evwgw3l3r-msb-drew-team.vercel.app/connexion** — code `39ee53d`, déploiement `dpl_BpuPW7MFr29cXjNYHpxux1583TTm`, Ready / Preview, compilation Vercel 57 secondes. Connexion SIRH obligatoire ; aucun compte Vercel requis après l'exception explicitement approuvée pour ce domaine. Les onze anciennes exceptions et le partage V2 ont été conservés.
 
 Les anciennes Preview `e0rwbkdw0` et `r53gb0izf` conservent l'ancienne méthode de lecture médicale, désormais interdite dans la démonstration. Utiliser le nouveau lien pour les tests. [Correction et vérifications](correctif-chargement.md) ; [22 contrôles en ligne réussis](correctif-chargement-preview.json). Aucune migration ni modification de production pour ce correctif.

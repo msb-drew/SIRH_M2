@@ -24,6 +24,21 @@ Diagnostic sur la Preview signalée : **218 contrôles**, dont **3 échecs** : f
 
 ## Publication et limites
 
-Publication autorisée en Preview sur le projet existant `sirh-m2`, branche `ameliorations-sirh`. La nouvelle URL et la recette distante seront consignées après vérification. Les contrôles locaux ne doivent pas être présentés comme des contrôles de cette future URL.
+**URL finale : https://sirh-m2-6ldtir8ab-msb-drew-team.vercel.app/connexion**.
+
+- Projet Vercel existant `sirh-m2`, branche `ameliorations-sirh`, code `390679fdaf6c9515744a3544bc78c3f37159589a`, déploiement `dpl_AFYdqa2d1GLWvVLGaToD6dX3sNyn`, Ready / Preview, compilation 1 min 1 s.
+- Exception approuvée et appliquée uniquement au domaine final. Les douze exceptions précédentes, le partage V2 et la protection générale restent présents. Connexion SIRH obligatoire ; aucun compte Vercel nécessaire.
+- **218 contrôles distants réussis** : les 211 pages des menus/sous-modules et les 7 refus attendus. [Résultats](verification-complete-preview.json). Les trois échecs du diagnostic initial passent sur cette URL.
+- **18 contrôles supplémentaires réussis** : périmètre réel de `employee_snapshot` (RH 1 005 dossiers, manager 1016 propre dossier et 3 collaborateurs directs, collaborateur seul), salaire de l'équipe masqué, lecture médicale directe interdite et lecture auditée disponible, exports CSV et PDF pour chaque profil, export médical refusé hors RH, reporting RH refusé au collaborateur. [Résultats](verification-securite-exports.json).
+- L'accès anonyme ouvre la connexion sans redirection Vercel ; reporting et export imposent la connexion SIRH. L'ancienne production répond HTTP 200. Aucun domaine de production assigné ni promotion effectuée.
+- Navigateur en ligne : RH, manager 1006 et collaborateur 1013 connectés séparément. Accueil et clics réels dans Documents / Échéances / Statistiques / Reporting pour les profils autorisés ; onglet médical RH et deux vues médicales personnelles du collaborateur. Pas d'erreur console sur les parcours de cette campagne. L'espace RH a été rétabli dans l'onglet de livraison et l'onglet de l'utilisatrice a été ouvert sur les Documents de la nouvelle Preview.
+- Après recette, filtre Vercel du seul nouveau déploiement, niveau Error, fenêtre **21:01–21:31 Europe/Paris** : **Error 0**, « No Runtime Logs Match Your Filters ». Ce constat porte sur cette fenêtre et ce filtre, pas sur une absence absolue de panne future.
+- Récupération testée en local avec une période volontairement inversée : erreur contrôlée, clic Réessayer et seconde exécution serveur confirmée dans les journaux, puis navigation vers un rapport valide. Aucun formulaire métier ni donnée de base modifié pour ce test. Cette erreur volontaire n'a pas été déclenchée sur Vercel.
+
+Les identifiants et mots de passe restent inchangés. La base est toujours la seule démonstration `edlhjlnxtmagrsogoppa`, séparée de la production. Aucune migration ni modification de droits pour cette correction.
 
 La campagne couvre les entrées de navigation et sous-modules du build, pas chaque salarié, chaque combinaison de filtre ou chaque transition d'écriture. Les comptes aux trois profils sont vérifiés, pas les 1 000 connexions individuelles. Aucune visite administrative n'est présente dans ce jeu lors de cette campagne : aucun résultat fictif n'est inséré pour remplir les vues. Service IA et agenda SPST restent non configurés. Aucune promesse d'absence absolue de panne réseau n'est faite.
+
+## Journal de l'itération
+
+Demande : reprendre les chargements interrompus et vérifier l'ensemble des profils manager, collaborateur et RH. Travail : inspection de la session signalée, recherche des erreurs dans Vercel, diagnostic avant correction, centralisation des lectures médicales autorisées, correction de la relance serveur, recette locale puis distante sur les menus réels et les droits, publication limitée à Preview après accord pour son accès externe. Résultat technique : 218 contrôles de pages et restrictions, 18 contrôles de sécurité/exports et 79 tests automatisés réussis. La validation d'usage par les étudiantes reste distincte de ces vérifications techniques.
