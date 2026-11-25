@@ -1,0 +1,124 @@
+{
+  "at": "2026-11-25T18:51:40.844Z",
+  "origin": "http://127.0.0.1:3005",
+  "project": "edlhjlnxtmagrsogoppa",
+  "businessWrites": false,
+  "auditedHealthReads": true,
+  "results": [
+    {
+      "role": "RH_ADMIN",
+      "check": "Lecture directe interdite ; lecture auditée et cloisonnée disponible",
+      "result": "PASS",
+      "rows": 0
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/tableau-de-bord",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/administration/alertes",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/administration/documents",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/administration/visites-medicales",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/administration/statistiques",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting?categorie=sante",
+      "result": "PASS"
+    },
+    {
+      "role": "RH_ADMIN",
+      "path": "/reporting/simulations",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "check": "Lecture directe interdite ; lecture auditée et cloisonnée disponible",
+      "result": "PASS",
+      "rows": 0
+    },
+    {
+      "role": "MANAGER",
+      "path": "/tableau-de-bord",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "path": "/administration/alertes",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "path": "/administration/documents",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "path": "/reporting",
+      "result": "PASS"
+    },
+    {
+      "role": "MANAGER",
+      "path": "/administration/visites-medicales",
+      "check": "Accès refusé",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "check": "Lecture directe interdite ; lecture auditée et cloisonnée disponible",
+      "result": "PASS",
+      "rows": 0
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/tableau-de-bord",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/administration/documents",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/gta/demandes",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/administration/visites-medicales",
+      "check": "Accès refusé",
+      "result": "PASS"
+    },
+    {
+      "role": "COLLABORATEUR",
+      "path": "/reporting",
+      "check": "Accès refusé",
+      "result": "PASS"
+    },
+    {
+      "check": "Connexion publique disponible ; reporting anonyme refusé",
+      "result": "PASS"
+    }
+  ]
+}

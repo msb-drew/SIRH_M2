@@ -1,5 +1,13 @@
 # Preview Gouvernance IT — 25 novembre 2026
 
+## Lien actuel après correction des chargements
+
+**https://sirh-m2-evwgw3l3r-msb-drew-team.vercel.app/connexion** — code `39ee53d`, déploiement `dpl_BpuPW7MFr29cXjNYHpxux1583TTm`, Ready / Preview, compilation Vercel 57 secondes. Connexion SIRH obligatoire ; aucun compte Vercel requis après l'exception explicitement approuvée pour ce domaine. Les onze anciennes exceptions et le partage V2 ont été conservés.
+
+Les anciennes Preview `e0rwbkdw0` et `r53gb0izf` conservent l'ancienne méthode de lecture médicale, désormais interdite dans la démonstration. Utiliser le nouveau lien pour les tests. [Correction et vérifications](correctif-chargement.md) ; [22 contrôles en ligne réussis](correctif-chargement-preview.json). Aucune migration ni modification de production pour ce correctif.
+
+## Historique de la publication précédente
+
 URL à partager : **https://sirh-m2-r53gb0izf-msb-drew-team.vercel.app/connexion**.
 
 Cette nouvelle compilation remplace, pour les nouveaux tests, le lien `e0rwbkdw0`, qui reste accessible. Elle a été demandée après un signalement d'écart avec le comparatif. Les deux versions ont été inspectées après connexion : leur accueil RH comporte bien les cartes et le graphique du « après ». La cause de l'affichage différent constaté par l'utilisatrice n'a pas été reproduite ; aucun problème de cache n'est établi.
