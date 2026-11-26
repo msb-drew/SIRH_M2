@@ -1,4 +1,4 @@
-export type OrgPerson={id:number;nom:string;prenom:string;service:string;poste:string;manager_id:number|null;has_photo:boolean;can_open:boolean};
+export type OrgPerson={id:number;nom:string;prenom:string;service:string;poste:string;manager_id:number|null;has_photo:boolean;can_open:boolean;email?:string;phone?:string;contract?:string;hired?:string};
 export function orgForest(people:OrgPerson[]){
  const by=new Map(people.map(p=>[p.id,p])),children=new Map<number,number[]>(),roots:number[]=[],cycles=new Set<number>();
  for(const p of people){if(p.manager_id===null||!by.has(p.manager_id)||p.manager_id===p.id){roots.push(p.id);if(p.manager_id===p.id)cycles.add(p.id);}else{const list=children.get(p.manager_id)||[];list.push(p.id);children.set(p.manager_id,list);}}

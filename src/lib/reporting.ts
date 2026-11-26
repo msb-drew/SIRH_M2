@@ -4,11 +4,11 @@ import {qualificationRows,shiftDay} from './people-view';
 import {z} from 'zod';
 import {notFound} from 'next/navigation';import {identity} from './auth';import {loadData} from './data';import {requireActif,loadActif} from './actif-data';import {readPages} from './read-pages';import {nameOf,num,money,dateFR} from './types';import {absenceStatistics} from './people-view';
 export const reportCategories:Record<string,string>={effectifs:'Effectifs',absences:'Temps et absences',formation:'Formation et budget',entretiens:'Entretiens et performance',recrutement:'Recrutement',administration:'Administration du personnel',demandes:'Demandes RH',soldes:'Soldes CP et RTT',habilitations:'Habilitations',objectifs:'Objectifs',echeances:'Échéances contractuelles',sante:'Santé administrative agrégée'};
-const reportData=cache(()=>loadData());
+const reportData=cache((category:string)=>loadData('report-'+category));
 export async function loadReport(p:Record<string,string>){
  requireActif();const {employee,client}=await identity();if(!['RH_ADMIN','MANAGER'].includes(employee.role))notFound();
  const category=p.categorie&&reportCategories[p.categorie]?p.categorie:'effectifs';if(['demandes','sante'].includes(category)&&employee.role!=='RH_ADMIN')notFound();
- const [d,a]=await Promise.all([reportData(),['entretiens','objectifs'].includes(category)?loadActif('reviews'):category==='formation'?loadActif('training'):Promise.resolve({} as Record<string,import('./types').Row[]>)]);
+ const [d,a]=await Promise.all([reportData(category),['entretiens','objectifs'].includes(category)?loadActif('reviews'):category==='formation'?loadActif('training'):Promise.resolve({} as Record<string,import('./types').Row[]>)]);
  const start=/^\d{4}-\d{2}-\d{2}$/.test(p.debut||'')?p.debut:d.current.slice(0,4)+'-01-01',end=/^\d{4}-\d{2}-\d{2}$/.test(p.fin||'')?p.fin:d.current;
  if(!z.iso.date().safeParse(start).success||!z.iso.date().safeParse(end).success||!Number.isFinite(Date.parse(start))||!Number.isFinite(Date.parse(end))||end<start||(+new Date(end)-+new Date(start))/86400000>730)throw Error('Choisissez une période valide de 730 jours maximum.');
  const people=d.employees.filter(e=>(!p.service||e.service===p.service)&&(!p.contrat||e.contrat===p.contrat)&&(!p.role||e.role===p.role)&&(!d.manager||e.manager_id===d.employee.id&&e.id!==d.employee.id)),ids=new Set(people.map(e=>e.id)),inPeriod=(date:string)=>date?.slice(0,10)>=start&&date?.slice(0,10)<=end;

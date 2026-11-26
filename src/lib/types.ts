@@ -1,5 +1,5 @@
 export type Role='RH_ADMIN'|'MANAGER'|'COLLABORATEUR';
-export type Employee={id:number;nom:string;prenom:string;email:string;login_email:string;service:string;poste:string;contrat:string;manager_id:number|null;role:Role;details:Record<string,string>;cp_initial:number;rtt_initial:number;schedule:number[];avatar_path?:string|null};
+export type Employee={id:number;nom:string;prenom:string;email:string;login_email:string;service:string;poste:string;contrat:string;manager_id:number|null;role:Role;details:Record<string,string>;cp_initial:number;rtt_initial:number;schedule:number[];avatar_path?:string|null;created_at?:string};
 export type Row=Record<string,any>;
 export const nameOf=(e?:Row)=>e?`${e.prenom} ${e.nom}`:'—';
 export const money=(n:number)=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
