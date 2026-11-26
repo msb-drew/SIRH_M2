@@ -1,4 +1,5 @@
 import {trainingView} from '@/lib/training-v3';
+import {GET as recruitmentExport} from '../recruitment-export/route';
 import {actifEnabled} from '@/lib/actif';
 import { isReadOnlyPreview } from '@/lib/preview';
 import { NextRequest } from 'next/server';
@@ -26,5 +27,5 @@ async function generate(req:NextRequest){const d=await loadData();const p=req.ne
  return new Response(Buffer.from(bytes),{headers:{'Content-Type':'application/pdf','Content-Disposition':`attachment; filename="sirh-${kind}.pdf"`,'Cache-Control':'private, no-store'}});
 }
 
-export async function GET(req:NextRequest){if(req.nextUrl.searchParams.get("kind")==="attestation")return new Response("Utilisez le formulaire de generation",{status:405});return generate(req)}
+export async function GET(req:NextRequest){if(req.nextUrl.searchParams.get('kind')==='recrutement')return recruitmentExport(req);if(req.nextUrl.searchParams.get("kind")==="attestation")return new Response("Utilisez le formulaire de generation",{status:405});return generate(req)}
 export async function POST(req:NextRequest){if(actifEnabled()&&req.nextUrl.searchParams.get('kind')==='attestation'){const form=await req.formData();if(form.get('confirmed')!=='yes')return new Response('Confirmez les informations et l’archivage depuis l’aperçu du document.',{status:400});}if(isReadOnlyPreview())return new Response('Prévisualisation en lecture seule : données initiales préservées.',{status:403});if(req.headers.get("origin")!==req.nextUrl.origin)return new Response("Origine refusee",{status:403});return generate(req)}

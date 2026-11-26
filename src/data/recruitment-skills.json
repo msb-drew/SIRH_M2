@@ -1,0 +1,553 @@
+{
+  "source": "data/collaborateurs.csv",
+  "sha256": "42696a010bd8b8e365482e48cdd05cdfe8c0d92226ea8c989039907de7006494",
+  "field": "competences_cles",
+  "roles": [
+    {
+      "title": "Acheteuruse",
+      "skills": [
+        "ERP",
+        "Gestion fournisseurs",
+        "Négociation",
+        "SAP",
+        "Sourcing"
+      ]
+    },
+    {
+      "title": "Administrateurtrice systèmes",
+      "skills": [
+        "Agile",
+        "Azure",
+        "Cybersécurité",
+        "Linux",
+        "Python",
+        "React"
+      ]
+    },
+    {
+      "title": "Agent logistique",
+      "skills": [
+        "ERP",
+        "Excel",
+        "Logistique",
+        "SST",
+        "Supply Chain",
+        "Transport"
+      ]
+    },
+    {
+      "title": "Assistant comptable",
+      "skills": [
+        "Comptabilité générale",
+        "Contrôle de gestion",
+        "Excel",
+        "Fiscalité",
+        "Sage"
+      ]
+    },
+    {
+      "title": "Assistant RH",
+      "skills": [
+        "Droit social",
+        "Formation",
+        "Gestion admin RH",
+        "PowerPoint",
+        "Recrutement",
+        "SIRH"
+      ]
+    },
+    {
+      "title": "Assistante comptable",
+      "skills": [
+        "Comptabilité générale",
+        "Excel",
+        "Fiscalité",
+        "Trésorerie"
+      ]
+    },
+    {
+      "title": "Assistante de direction",
+      "skills": [
+        "Anglais",
+        "Management",
+        "PowerPoint",
+        "Stratégie"
+      ]
+    },
+    {
+      "title": "Chargé de recrutement",
+      "skills": [
+        "Communication",
+        "Excel",
+        "Formation",
+        "GPEC",
+        "PowerPoint",
+        "Recrutement"
+      ]
+    },
+    {
+      "title": "Chargée de comptes",
+      "skills": [
+        "Anglais",
+        "CRM",
+        "Gestion de comptes",
+        "Négociation",
+        "Prospection"
+      ]
+    },
+    {
+      "title": "Chargée de mission SIRH",
+      "skills": [
+        "Communication",
+        "Excel",
+        "Gestion admin RH",
+        "PowerPoint",
+        "Recrutement"
+      ]
+    },
+    {
+      "title": "Cheffe d'entrepôt",
+      "skills": [
+        "CACES",
+        "ERP",
+        "Excel",
+        "Gestion des stocks",
+        "Logistique",
+        "SST",
+        "Supply Chain",
+        "Transport",
+        "WMS"
+      ]
+    },
+    {
+      "title": "Cheffe de produit",
+      "skills": [
+        "Adobe Suite",
+        "Analyse de données",
+        "Anglais",
+        "CRM",
+        "Inbound Marketing",
+        "Réseaux sociaux",
+        "SEO"
+      ]
+    },
+    {
+      "title": "Commercial terrain",
+      "skills": [
+        "Anglais",
+        "Excel",
+        "Négociation",
+        "PowerPoint",
+        "Prospection"
+      ]
+    },
+    {
+      "title": "Commerciale terrain",
+      "skills": [
+        "Gestion de comptes",
+        "PowerPoint",
+        "Prospection"
+      ]
+    },
+    {
+      "title": "Community Manager",
+      "skills": [
+        "Anglais",
+        "CRM",
+        "Canva",
+        "Google Ads",
+        "Inbound Marketing",
+        "SEO"
+      ]
+    },
+    {
+      "title": "Contrôleureuse de gestion",
+      "skills": [
+        "Audit",
+        "Contrôle de gestion",
+        "Excel",
+        "Fiscalité",
+        "IFRS",
+        "SAP",
+        "Sage",
+        "Trésorerie"
+      ]
+    },
+    {
+      "title": "Contrôleuruse de gestion",
+      "skills": [
+        "Audit",
+        "Contrôle de gestion",
+        "Excel",
+        "Fiscalité",
+        "SAP"
+      ]
+    },
+    {
+      "title": "Coordinateurtrice transport",
+      "skills": [
+        "CACES",
+        "Excel",
+        "Gestion des stocks",
+        "SST",
+        "Supply Chain",
+        "WMS"
+      ]
+    },
+    {
+      "title": "Data Analyst",
+      "skills": [
+        "AWS",
+        "Agile",
+        "Cybersécurité",
+        "DevOps",
+        "Docker",
+        "Linux",
+        "Node.js",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "title": "Développeureuse Full-Stack",
+      "skills": [
+        "Azure",
+        "Linux",
+        "Node.js"
+      ]
+    },
+    {
+      "title": "Développeuruse Full-Stack",
+      "skills": [
+        "Azure",
+        "Java",
+        "Node.js",
+        "Scrum"
+      ]
+    },
+    {
+      "title": "DevOps Engineer",
+      "skills": [
+        "AWS",
+        "Linux",
+        "Node.js",
+        "PostgreSQL",
+        "Python"
+      ]
+    },
+    {
+      "title": "Directeurtrice achats",
+      "skills": [
+        "Anglais",
+        "Gestion fournisseurs",
+        "Négociation"
+      ]
+    },
+    {
+      "title": "Directeurtrice commercial",
+      "skills": [
+        "Anglais",
+        "CRM",
+        "Gestion de comptes",
+        "Management",
+        "Négociation",
+        "PowerPoint",
+        "Prospection",
+        "Salesforce"
+      ]
+    },
+    {
+      "title": "Directeurtrice commerciale",
+      "skills": [
+        "Excel",
+        "Gestion de comptes",
+        "Management"
+      ]
+    },
+    {
+      "title": "Directeurtrice général",
+      "skills": [
+        "Anglais",
+        "PowerPoint",
+        "Stratégie"
+      ]
+    },
+    {
+      "title": "Directeurtrice juridique",
+      "skills": [
+        "Droit des affaires",
+        "Droit des contrats",
+        "Droit social",
+        "Rédaction juridique"
+      ]
+    },
+    {
+      "title": "Directeurtrice marketing",
+      "skills": [
+        "Adobe Suite",
+        "CRM",
+        "Canva",
+        "Google Ads",
+        "Inbound Marketing"
+      ]
+    },
+    {
+      "title": "DRH",
+      "skills": [
+        "Communication",
+        "Droit social",
+        "PowerPoint",
+        "Recrutement"
+      ]
+    },
+    {
+      "title": "DSI",
+      "skills": [
+        "AWS",
+        "Agile",
+        "Cybersécurité",
+        "Java",
+        "Node.js",
+        "PostgreSQL",
+        "React"
+      ]
+    },
+    {
+      "title": "Gestionnaire administration du personnel",
+      "skills": [
+        "Communication",
+        "Droit social",
+        "Excel",
+        "Gestion admin RH",
+        "Paie",
+        "PowerPoint"
+      ]
+    },
+    {
+      "title": "Gestionnaire paie",
+      "skills": [
+        "Communication",
+        "GPEC",
+        "Gestion admin RH",
+        "Recrutement",
+        "SIRH"
+      ]
+    },
+    {
+      "title": "Gestionnaire stocks",
+      "skills": [
+        "CACES",
+        "ERP",
+        "Excel",
+        "Gestion des stocks",
+        "SST",
+        "WMS"
+      ]
+    },
+    {
+      "title": "Graphiste",
+      "skills": [
+        "Adobe Suite",
+        "Analyse de données",
+        "Anglais",
+        "CRM",
+        "Canva",
+        "Google Ads",
+        "Inbound Marketing",
+        "Réseaux sociaux"
+      ]
+    },
+    {
+      "title": "Ingénieur commercial",
+      "skills": [
+        "CRM",
+        "Excel",
+        "Gestion de comptes",
+        "Management",
+        "Négociation",
+        "PowerPoint",
+        "Prospection",
+        "Salesforce"
+      ]
+    },
+    {
+      "title": "Ingénieure commerciale",
+      "skills": [
+        "Anglais",
+        "Excel",
+        "Négociation",
+        "PowerPoint",
+        "Salesforce"
+      ]
+    },
+    {
+      "title": "Juriste contrats",
+      "skills": [
+        "Anglais juridique",
+        "Droit des affaires",
+        "Droit des contrats",
+        "Droit social",
+        "Rédaction juridique"
+      ]
+    },
+    {
+      "title": "Paralégale",
+      "skills": [
+        "Droit des affaires",
+        "Droit des contrats",
+        "Droit social",
+        "RGPD",
+        "Rédaction juridique"
+      ]
+    },
+    {
+      "title": "PDG",
+      "skills": [
+        "Anglais",
+        "Communication",
+        "Excel",
+        "Gestion de projet",
+        "Management",
+        "PowerPoint"
+      ]
+    },
+    {
+      "title": "Préparateurtrice de commandes",
+      "skills": [
+        "CACES",
+        "ERP",
+        "Excel",
+        "Logistique",
+        "SST",
+        "Transport"
+      ]
+    },
+    {
+      "title": "Responsable commercial",
+      "skills": [
+        "Anglais",
+        "CRM",
+        "Gestion de comptes",
+        "Négociation",
+        "PowerPoint",
+        "Prospection",
+        "Salesforce"
+      ]
+    },
+    {
+      "title": "Responsable commerciale",
+      "skills": [
+        "CRM",
+        "Gestion de comptes",
+        "PowerPoint",
+        "Prospection"
+      ]
+    },
+    {
+      "title": "Responsable comptabilité",
+      "skills": [
+        "Audit",
+        "Comptabilité générale",
+        "Excel",
+        "Fiscalité",
+        "IFRS",
+        "SAP"
+      ]
+    },
+    {
+      "title": "Responsable cybersécurité",
+      "skills": [
+        "AWS",
+        "DevOps",
+        "Docker",
+        "Java",
+        "Linux",
+        "Node.js",
+        "PostgreSQL",
+        "React"
+      ]
+    },
+    {
+      "title": "Responsable digital",
+      "skills": [
+        "Adobe Suite",
+        "Anglais",
+        "Canva",
+        "Google Ads",
+        "SEO"
+      ]
+    },
+    {
+      "title": "Responsable formation",
+      "skills": [
+        "Communication",
+        "Excel",
+        "Formation",
+        "GPEC",
+        "Gestion admin RH",
+        "Paie",
+        "SIRH"
+      ]
+    },
+    {
+      "title": "Responsable grands comptes",
+      "skills": [
+        "Anglais",
+        "Excel",
+        "Gestion de comptes",
+        "Management",
+        "Négociation",
+        "PowerPoint",
+        "Prospection",
+        "Salesforce"
+      ]
+    },
+    {
+      "title": "Responsable logistique",
+      "skills": [
+        "ERP",
+        "Logistique",
+        "Supply Chain"
+      ]
+    },
+    {
+      "title": "Responsable sourcing",
+      "skills": [
+        "Analyse des coûts",
+        "Anglais",
+        "ERP",
+        "Excel",
+        "Gestion fournisseurs",
+        "Négociation",
+        "SAP",
+        "Sourcing"
+      ]
+    },
+    {
+      "title": "Support informatique",
+      "skills": [
+        "AWS",
+        "Azure",
+        "Cybersécurité",
+        "DevOps",
+        "Docker",
+        "Java",
+        "Linux",
+        "Node.js",
+        "PostgreSQL",
+        "Python",
+        "React",
+        "Scrum"
+      ]
+    },
+    {
+      "title": "Trésorier",
+      "skills": [
+        "Audit",
+        "Contrôle de gestion",
+        "IFRS",
+        "SAP",
+        "Sage"
+      ]
+    }
+  ]
+}

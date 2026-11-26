@@ -1,6 +1,7 @@
 'use server';
 import {coursePublication} from '@/lib/course-publication';
-import {interviewForm,checkInterview} from '@/lib/interview-form';
+import {interviewForm} from '@/lib/interview-form';
+import {skillList} from '@/lib/candidate-skills';
 import {jobForm} from '@/lib/job-form';
 import {actifEnabled} from '@/lib/actif';
 import {handleV3Action} from '@/lib/v3-actions';
@@ -48,10 +49,11 @@ export async function act(f:FormData){
  case 'enrollment_decision':await rpc('decide_enrollment',{eid:text(f,'id'),decision:text(f,'decision'),motif:text(f,'reason')});break;
  case 'qualification':rh();await insert('qualifications',{title:text(f,'title'),validity_months:number(f,'validity_months'),service:text(f,'service')||null,poste:text(f,'poste')||null});break;
  case 'qualification_obtained':rh();await insert('employee_qualifications',{qualification_id:text(f,'qualification_id'),employee_id:number(f,'employee_id'),obtained:text(f,'obtained')});break;
- case 'job':case 'job_edit':{rh();const values=jobForm(f);const manager=await client.from('employees').select('id').eq('id',values.manager_id).maybeSingle();if(manager.error||!manager.data)throw Error('Sélectionnez un manager autorisé.');if(type==='job')await insert('jobs',values);else{const result=await client.from('jobs').update(values).eq('id',text(f,'id')).select('id').single();if(result.error||!result.data)throw Error('L’offre ne peut pas être modifiée.');}break;}
- case 'candidate':{rh();const {data,error}=await client.from('candidates').insert({nom:text(f,'nom'),prenom:text(f,'prenom'),email:text(f,'email'),phone:text(f,'phone'),source:text(f,'source'),skills:text(f,'skills')}).select('id').single();if(error)throw new Error(error.message);await insert('applications',{candidate_id:data.id,job_id:text(f,'job_id')});break;}
+ case 'job':case 'job_edit':{rh();const values=jobForm(f);const manager=await (v3Enabled()?client.rpc('employee_snapshot').select('id'):client.from('employees').select('id')).eq('id',values.manager_id).maybeSingle();if(manager.error||!manager.data)throw Error('Sélectionnez un manager autorisé.');if(type==='job')await insert('jobs',values);else{const result=await client.from('jobs').update(values).eq('id',text(f,'id')).select('id').single();if(result.error||!result.data)throw Error('L’offre ne peut pas être modifiée.');}break;}
+ case 'candidate':{rh();await rpc('ats_create_candidate',{jid:text(f,'job_id'),details:{nom:text(f,'nom'),prenom:text(f,'prenom'),email:text(f,'email'),phone:text(f,'phone'),source:text(f,'source'),skills:text(f,'skills')}});break;}
+ case 'candidate_skills':{if(!['RH_ADMIN','MANAGER'].includes(employee.role)||text(f,'confirmed')!=='yes')throw Error('Vérification du recruteur requise.');const a=await client.from('applications').select('candidate_id').eq('id',text(f,'application_id')).single();if(a.error)throw Error('Candidature inaccessible.');const skills=skillList(text(f,'skills')).join(' | ');if(skills.length>10000)throw Error('Compétences limitées à 10 000 caractères.');const result=await client.from('candidates').update({skills}).eq('id',a.data.candidate_id).select('id').single();if(result.error)throw Error('Enregistrement des compétences refusé.');break;}
  case 'move':await rpc('move_application',{aid:text(f,'id'),target:text(f,'stage'),motif:text(f,'reason')});break;
- case 'interview':{const value=interviewForm(f),application=text(f,'application_id');await checkInterview(client,value,application);await insert('interviews',{application_id:application,...value});break;}
+ case 'interview':{const value=interviewForm(f);await rpc('ats_schedule_interview',{aid:text(f,'application_id'),starts_at:value.date,minutes:value.duration,mode:value.kind,participants:value.interviewer_ids});break;}
  case 'onboarding':{const {error}=await client.from('onboarding').update({done:text(f,'done')==='true'}).eq('id',text(f,'id'));if(error)throw new Error(error.message);break;}
  case 'note':await rpc('note_application',{aid:text(f,'application_id'),note:text(f,'reason')});break;
  case 'medical':{rh();let next=text(f,'next_date');if(!next){const {data,error}=await client.from('settings').select('medical_months').eq('id',true).single();if(error)throw new Error(error.message);const date=new Date(text(f,'date')+'T12:00Z');date.setUTCMonth(date.getUTCMonth()+Number(data.medical_months));next=date.toISOString().slice(0,10);}await insert('medical_visits',{employee_id:number(f,'employee_id'),date:text(f,'date'),kind:text(f,'kind'),next_date:next});break;}
