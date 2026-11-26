@@ -19,3 +19,5 @@ Corrections ciblées de l'existant, identité visuelle et 30 modèles conservés
 90 tests unitaires, 33 assertions SQL dans une transaction annulée, 36 tests HTTP ATS et 219 contrôles des pages/rôles réussis. Trois profils connectés/déconnectés dans le navigateur. PDF d'intégration téléchargé et comparé à la checklist, PDF recrutement rendu, XLSX importé/rendu avec l'outil tableur. Référence CSV contrôlée et agrégée sans données personnelles dans le nouveau JSON. Limite du test tablette explicitement signalée.
 
 Le tableau détaillé avec constats initiaux, corrections, preuves et limites figure dans `bilan-conformite.md`. L'isolation est documentée dans `nettoyage-propose.md`. Les preuves contenant des données de démonstration ou des paramètres d'accès restent privées, hors Git.
+
+Publication finale : accord explicite reçu pour la seule URL `sirh-m2-hn2jgxqzz-msb-drew-team.vercel.app`, exception appliquée et accès sans cookie vérifié. Les 219 contrôles généraux et 36 contrôles ATS HTTP ont également réussi sur cette URL. Production et anciens liens conservés. Détails dans `publication.md` ; commit applicatif déployé `c6e0474`.
