@@ -18,7 +18,7 @@ export function isolateRecruitmentRows(table:string,rows:Row[]):Row[]{
  if(table==='actif_recruitment_documents')return rows.filter(r=>!requests.has(r.request_id));
  if(table==='message_history')return rows.filter(r=>!applications.has(r.application_id)&&!candidates.has(r.candidate_id));
  if(table==='job_requests')return rows.filter(r=>!jobs.has(r.job_id));
- if(table==='actif_notifications')return rows.filter(r=>!isIsolatedRecruitmentLink(String(r.href||'')));
+ if(table==='actif_notifications')return rows.filter(r=>!isIsolatedRecruitmentLink(String(r.href||'')+' '+String(r.event_key||'')));
  return rows;
 }
 export function isIsolatedRecruitmentLink(href:string){return [...jobs,...applications,...requests,...candidates].some(id=>href.includes(id));}

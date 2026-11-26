@@ -62,10 +62,12 @@ Modifications principales : `src/lib/recruitment-statistics.ts`, `recruitment-wo
 
 Deux migrations approuvées et appliquées exclusivement à `edlhjlnxtmagrsogoppa` : `202611260001_ats_reliability.sql` et `202611260002_ats_compatibility.sql`. Sauvegardes privées vérifiées avant chaque migration. Comparaison des 14 tables avant/après : mêmes lignes et valeurs initiales ; seuls les nouveaux champs d'entretiens ont reçu leur valeur de compatibilité. Le projet de production `xhazxqssmwdvpwfjhkib` n'a pas été modifié.
 
+Le contrôle final des notifications recoupe leurs liens **et leurs clés d'événement** : cinq notifications liées aux dossiers de recette déjà autorisés sont isolées, y compris quatre accusés de soumission dont le lien est générique. Le compteur non lu et la liste appliquent le même filtre ; les notifications d'autres modules restent intactes. Un test de régression couvre ce cas.
+
 Preuves détaillées hors Git dans `private/ats/` : sauvegardes, 33 assertions SQL annulées, résultats des 36 tests ATS HTTP et 219 contrôles généraux, résultats unitaires, inspection/rendus PDF/XLSX et captures navigateur. Aucun mot de passe dans ce rapport ou dans le dépôt.
 
 ## Compatibilité vérifiée
 
 Next.js 16.4.5/React 19 : build webpack et TypeScript réussis. Réutilisation de pdf-parse et fflate déjà installés ; pas de dépendance d'IA ajoutée. Le parseur PDF est chargé seulement à l'analyse. La limite applicative de 4 Mo reste volontairement inférieure à la limite standard des requêtes Vercel ; aucune option payante ou bêta n'est activée. Sources techniques : [limites Vercel Functions](https://vercel.com/docs/functions/limitations), [taille des requêtes](https://vercel.com/docs/errors/function_payload_too_large). Les vérifications juridiques restent distinctes de cette recette technique ; voir le [guide recrutement CNIL](https://www.cnil.fr/sites/cnil/files/atoms/files/guide_referentiel_recrutement.pdf).
 
-Prévisualisation Vercel : publication et accès externe à confirmer après la recette locale. La production observée dans le tableau de bord reste sur `codex/sirh-m2`, commit `4379c010df21bca3a7a95fffc33aff0a4ba2ae75`.
+Prévisualisation Vercel : le build intermédiaire `7c87971` est Ready (1 min 7 s) ; connexion RH, statistiques et analyse d'un PDF textuel vérifiées sur l'hébergement réel. La version intégrant le dernier contrôle des notifications et son accès externe seront consignés dans le compte rendu de publication. La production observée dans le tableau de bord reste sur `codex/sirh-m2`, commit `4379c010df21bca3a7a95fffc33aff0a4ba2ae75`.

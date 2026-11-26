@@ -36,3 +36,14 @@ Aucune donnée n’a été supprimée. Les lectures de la nouvelle version appli
 Isolation réversible par identifiants précis dans les lectures serveur et listes de recrutement, statistiques et exports ; masquage des dossiers internes et notifications associés. Aucune suppression de ligne, fichier, compte ou collaborateur ; toutes les relations et pièces restent intactes. Pas de recherche globale par mot-clé au moment du masquage. Une restauration consiste à retirer les identifiants de la liste d’isolation. Les candidats ayant une candidature légitime hors périmètre restent conservés.
 
 Sauvegarde privée complète : private/ats/before-ats.json ; SHA-256 : 2281447fe87364c45320e5afcb5b535dcc39e36b143fbb3649d6ab91e19d80a8. La liste technique détaillée privée est dans private/ats/cleanup-proposed.json.
+
+## Notifications dépendantes : contrôle final
+
+Le croisement par clé d’événement complète le croisement par lien pour les mêmes quatre dossiers internes autorisés. Les notifications suivantes sont incluses dans leur isolation réversible (sans suppression en base) :
+
+- 0559db1a-bf79-4aa4-8345-b066b630d7b1 → dossier 309809eb-ad6b-4dc1-a5bf-c6664528f2cf
+- 7a0a7d4b-d70a-4b42-a398-58feb4fa9c39 → dossier 585eb585-bd31-413d-8f76-ed2c4e66b3ae
+- 026127bf-8cfa-4ed8-830e-86a72a678930 → dossier 01308f77-2438-4b37-8332-0156d34266fd
+- 85702d29-03d2-4eaf-8224-74aaa1f33aaf → dossier af74830d-6d97-4ea5-ad2c-cba10694f0cf
+
+Avec la notification d’alerte déjà identifiée, le lot comporte donc cinq notifications dépendantes. Le compteur non lu applique le même filtre. Les autres demandes RH et leurs notifications restent visibles.
