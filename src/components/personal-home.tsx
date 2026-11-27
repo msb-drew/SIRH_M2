@@ -1,3 +1,4 @@
+import type {ReactNode} from 'react';
 import {HomeGreeting,HomeBalance} from './melina-home-parts';
 
 import {NumberValue,DateValue} from '@/components/i18n';
@@ -10,13 +11,13 @@ import type {Data} from '@/lib/data';
 import {nameOf} from '@/lib/types';
 import {qualificationRows} from '@/lib/people-view';
 import {hrRequestsEnabled} from '@/lib/hr-requests';
-export function PersonalHome({d,unread}:{d:Data;unread:number}){
+export function PersonalHome({d,unread,priorityAlerts}:{d:Data;unread:number;priorityAlerts?:ReactNode}){
  const own=d.employee.id,first=String(d.user.user_metadata.display_name||d.employee.prenom).split(' ')[0].toLocaleLowerCase('fr').replace(/(^|[-\s])\p{L}/gu,c=>c.toLocaleUpperCase('fr'))||'à vous',myAbsences=d.absences.filter(a=>a.employee_id===own).sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,3);
  const sessions=d.enrollments.filter(e=>e.employee_id===own&&['Confirmée','RH','Manager'].includes(e.status)).map(e=>({enrollment:e,session:d.sessions.find(s=>s.id===e.session_id)})).filter(x=>x.session&&x.session.date>=d.current).sort((a,b)=>a.session!.date.localeCompare(b.session!.date)).slice(0,3);
  const alerts=qualificationRows(d).filter(q=>['Expirée','À renouveler'].includes(q.status));const pending=d.absences.filter(a=>a.status==='En attente'&&a.employee_id!==own&&(d.rh||d.manager&&d.by.get(a.employee_id)?.manager_id===own));
  const nextWeek=new Date(d.current+'T12:00Z');nextWeek.setUTCDate(nextWeek.getUTCDate()+7);const interviews=d.interviews.filter(i=>i.date.slice(0,10)>=d.current&&i.date.slice(0,10)<=nextWeek.toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date));
  const actions=[{title:'Demander une absence',sub:'Congés et autres absences',href:'/gta/nouvelle-demande',Icon:CalendarPlus,tone:'blue'},{title:'Mes formations',sub:'Mon parcours et mes inscriptions',href:'/formation/mes-formations',Icon:GraduationCap,tone:'lavender'},{title:'Mes documents',sub:'Mon dossier personnel',href:'/collaborateurs/'+own+'?onglet=documents',Icon:FolderClosed,tone:'green'},...(hrRequestsEnabled()?[{title:'Mes demandes RH',sub:unread?`${unread} notification(s) à consulter`:'Transport, acompte, arrêt…',href:'/mes-demandes-rh',Icon:Inbox,tone:'peach'}]:[])];
- return <div className="personal-home"><HomeGreeting d={d} first={first} description="Votre espace RH, pour avancer simplement dans vos démarches."/>
+ return <div className="personal-home"><HomeGreeting d={d} first={first} description="Votre espace RH, pour avancer simplement dans vos démarches."/>{priorityAlerts}
  <div className="personal-actions">{actions.map(({title,sub,href,Icon,tone})=><Link className={'personal-action '+tone} key={href} href={href}><Icon size={22}/><span><strong><T k={title}/></strong><small>{href==='/mes-demandes-rh'&&unread>0?<T k="{count} notification(s) à consulter" values={{count:unread}}/>:<T k={sub}/>}</small></span><ArrowRight size={16}/></Link>)}</div>
  <div className="personal-grid"><section className="panel personal-balance"><div className="panel-heading"><h2><CalendarDays size={19}/><T k={"Mes congés"}/></h2><Link href="/gta/compteurs"><T k={"Voir mes compteurs →"}/></Link></div><HomeBalance cp={d.balance(own,'CP')} rtt={d.balance(own,'RTT')}/><p className="muted"><T k={"Les soldes sont mis à jour après validation des demandes."}/></p><Link href="/gta/planning"><T k={"Consulter le planning →"}/></Link></section>
  <section className="panel"><div className="panel-heading"><h2><GraduationCap size={19}/><T k={"Mes inscriptions à venir"}/></h2><Link href="/formation/mes-formations"><T k={"Tout voir →"}/></Link></div>{sessions.length?sessions.map(({enrollment:e,session:s})=>{const c=d.courses.find(c=>c.id===s!.course_id);return <Link className="personal-row" href={'/formations/'+s!.course_id} key={e.id}><span><strong>{c?.title||<T k={"Formation"}/>}</strong><small>{<DateValue iso={s!.date}/>} · <T k={c?.format||""}/></small></span><span className="badge"><T k={trainingStatus(e.status)}/></span></Link>}):<><p><T k={"Aucune formation à venir dans vos inscriptions."}/></p><Link href="/formation/catalogue"><T k={"Découvrir le catalogue →"}/></Link></>}</section>

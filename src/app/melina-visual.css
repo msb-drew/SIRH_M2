@@ -303,3 +303,17 @@
 @media(max-width:1100px) { .melina .directory-filters,.melina .directory-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } .melina-balance-display { flex-wrap:wrap; gap:16px; } }
 @media(max-width:680px) { .melina .catalogue-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } .catalogue-advanced>div { inset-inline-start:0; inset-inline-end:auto; width:250px; } }
 @media(max-width:760px) { .melina .melina-login { display:flex; flex-direction:column; } .melina .melina-login .login-intro { display:none; } .melina .melina-login .login-card { width:calc(100% - 32px); max-width:480px; margin:28px auto; } }
+/* Sephora: overview of all events on one row, existing editor below. */
+.melina .planning-overview caption{text-align:left;padding:12px 16px;background:#f7f9fd;color:#52647a;font-size:12px;white-space:normal;caption-side:top}
+.melina .planning-overview.mode-semaine td,.melina .planning-overview.mode-semaine th:not(.planning-person){min-width:112px}
+.melina .planning-overview .planning-day-content{padding:8px;display:flex;flex-direction:column;gap:6px;min-height:90px;align-items:stretch;justify-content:center}
+.melina .planning-overview .planning-code{white-space:normal;text-align:center;line-height:1.5;text-decoration:none;min-height:28px}
+.melina .planning-overview .planning-code small{display:block;font-size:10px}
+.melina .planning-overview .planning-add{display:block;text-align:center;font-size:11px;color:#285b9a;border:1px dashed #bfd0e6;border-radius:4px;padding:5px;min-height:28px;text-decoration:none}
+.melina .planning-overview .planning-add:hover,.melina .planning-overview .planning-add:focus-visible{background:#e8f0fd;outline:2px solid #2563eb;outline-offset:1px}
+.melina .planning-overview .planning-scheduled{text-align:center;font-size:11px;color:#5e6f86}
+.melina .planning-overview th[aria-current=date]{background:#e4eefc;color:#184f9c}
+.melina .melina-planning-workspace:has(.planning-overview){grid-template-columns:minmax(0,1fr)}
+.melina .melina-planning-workspace:has(.planning-overview) .melina-planning-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.melina .planning-overview.mode-semaine td,.melina .planning-overview.mode-semaine th:not(.planning-person){min-width:96px}
+@media(max-width:680px){.melina .melina-planning-workspace:has(.planning-overview) .melina-planning-rail{grid-template-columns:minmax(0,1fr)}}

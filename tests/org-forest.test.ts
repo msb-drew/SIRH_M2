@@ -1,4 +1,5 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {orgForest,orgMatches,type OrgPerson} from '../src/lib/org-forest';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {orgForest,orgMatches,orgTeam,type OrgPerson} from '../src/lib/org-forest';
 const p=(id:number,manager_id:number|null,prenom='Personne',service='RH')=>({id,manager_id,prenom,nom:String(id),service,poste:'Poste',has_photo:false,can_open:false}) satisfies OrgPerson;
 test('Les racines hors périmètre et les cycles ne font perdre aucune personne',()=>{const a=orgForest([p(1,99),p(2,1),p(3,4),p(4,3)]);assert.deepEqual(a.roots,[1,3]);assert.ok(a.cycles.has(3));assert.equal(a.by.size,4);});
 test('La recherche conserve les ancêtres autorisés sans ajouter de personnes absentes du périmètre',()=>{const a=orgMatches([p(1,null),p(2,1,'Lina','IT'),p(3,2,'Noé','IT')],'Noé','IT');assert.deepEqual([...a.matches],[3]);assert.deepEqual([...a.context].sort(),[1,2,3]);});
+test('Le centrage équipe exclut les branches étrangères et résiste aux cycles',()=>{const people=[p(1,null),p(2,1),p(3,2),p(4,1),p(5,6),p(6,5)];assert.deepEqual(orgTeam(people,2).map(p=>p.id),[2,3]);assert.deepEqual(orgTeam(people,5).map(p=>p.id),[5,6]);assert.deepEqual(orgTeam(people,99),[]);});
