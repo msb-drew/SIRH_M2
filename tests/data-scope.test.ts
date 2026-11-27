@@ -1,4 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {dataTables,tablesFor} from '../src/lib/data-scope';
+test('Les listes GTA évitent les documents et les modules étrangers',()=>{assert.deepEqual(tablesFor('gta-lists'),['employees','absences','balance_movements','settings']);});
 test('Un dossier général ne charge pas les modules étrangers',()=>{assert.deepEqual(tablesFor('dossier','general'),['employees','balance_movements','settings','documents']);assert.ok(!tablesFor('dossier','contrat').includes('candidates'));assert.ok(tablesFor('dossier','documents').includes('documents'));assert.ok(tablesFor('dossier','formation').includes('enrollments'));});
 test('Les routes chargent les dépendances métier nécessaires',()=>{assert.ok(tablesFor('formation').includes('employee_qualifications'));assert.ok(tablesFor('gta').includes('absences'));assert.ok(tablesFor('recrutement').includes('application_events'));assert.ok(tablesFor('evp').includes('pay_variables'));assert.deepEqual(tablesFor(),dataTables);});

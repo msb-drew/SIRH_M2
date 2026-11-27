@@ -11,6 +11,7 @@ import './melina-visual.css';
 import './gouvernance.css';
 import './adp.css';
 import './training.css';
+import './gta-corrections.css';
 import {actifEnabled,productName} from '@/lib/actif';
 import type { Metadata } from 'next';
 import {currentLocale} from '@/lib/i18n/server';

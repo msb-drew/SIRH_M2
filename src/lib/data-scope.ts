@@ -1,6 +1,7 @@
 export const dataTables=['employees','absences','balance_movements','pay_periods','pay_variables','courses','sessions','enrollments','qualifications','employee_qualifications','jobs','candidates','applications','application_events','interviews','onboarding','documents','medical_visits','settings'] as const;
 export type DataTable=typeof dataTables[number];
 const sections:Record<string,readonly DataTable[]>={
+ 'gta-lists':['employees','absences','balance_movements','settings'],
  collaborateurs:['employees','balance_movements','settings'],
  gta:['employees','absences','balance_movements','enrollments','sessions','courses','pay_periods','pay_variables','documents','settings'],
  evp:['employees','pay_periods','pay_variables','absences','settings'],

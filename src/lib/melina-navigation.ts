@@ -8,7 +8,7 @@ export function melinaNavigation(role:Role,employeeId:number):NavigationGroup[]{
  return [
   {title:'Accueil',icon:'home',items:[item('Mon accueil','/tableau-de-bord')]},
   {title:'Administration du personnel',icon:'folder',items:[item(role==='COLLABORATEUR'?'Mon dossier':'Dossiers salariés',role==='COLLABORATEUR'?'/collaborateurs/'+employeeId:'/collaborateurs'),item('Alertes & échéances','/administration/alertes',management),item('Documents types','/administration/documents'),item('Organigramme','/collaborateurs/organigramme'),item('Visites médicales','/administration/visites-medicales',rh),item('Tableau de bord RH','/administration/statistiques',management)]},
-  {title:'Temps et activités',icon:'calendar',items:[item('Planning','/gta/planning'),item('Demandes','/gta/demandes'),item('Compteurs','/gta/compteurs'),item('Équipe & validations','/gta/validations',management),item('Tableau de bord','/gta/statistiques',management)]},
+  {title:'Temps et activités',icon:'calendar',items:[item('Planning','/gta/planning'),item('Demandes','/gta/demandes'),item('Compteurs','/gta/compteurs'),item('Tableau de bord','/gta/statistiques',management),item('Nouvelle absence','/gta/nouvelle-demande'),item('Historique','/gta/historique'),item('Équipe & validations','/gta/validations',rh)]},
   {title:'Formation',icon:'training',items:[item('Catalogue','/formation/catalogue'),item('Demandes & inscriptions',role==='COLLABORATEUR'?'/formation/mes-demandes':'/formation/inscriptions'),item('Habilitations','/formation/habilitations'),item('Bilan & suivi',role==='COLLABORATEUR'?'/formation/historique':'/formation/bilan')]},
   {title:'Entretiens & performance',icon:'performance',items:[item('Campagnes','/entretiens/campagnes',rh),item('Entretiens',role==='COLLABORATEUR'?'/entretiens/a-venir':'/entretiens/equipe'),item('Objectifs','/entretiens/objectifs'),item('Historique & 9-box','/entretiens/historique')]},
   {title:'Recrutement',icon:'jobs',items:[item('Offres d’emploi','/recrutement/offres'),item('Candidats','/recrutement/kanban',management),item('Entretiens','/recrutement/entretiens',management),item('Intégration','/recrutement/integration',management),item('Statistiques','/recrutement/statistiques',management)]},
@@ -24,6 +24,6 @@ export function moduleLinks(path:string,role:Role,employeeId:number){
  const group=groups.find(g=>g.icon===key)!;
  const legacy=actifNavigation().filter(g=>g.icon===key||(key==='folder'&&g.icon==='people')).flatMap(g=>g.items);
  const extras:NavigationItem[]=key==='apps'?[item('Toutes les applications','/applications-rh')]:key==='performance'?[item('Matrice 9-box','/entretiens/9-box',management)]:[];
- const all=[...group.items,...legacy,...extras].filter(i=>(!i.roles||i.roles.includes(role))&&(role==='RH_ADMIN'||i.href!=='/administration/visites-medicales'));
+ const all=[...group.items,...legacy,...extras].filter(i=>(!i.roles||i.roles.includes(role))&&(role!=='MANAGER'||i.href!=='/gta/validations')&&(role==='RH_ADMIN'||i.href!=='/administration/visites-medicales'));
  return {...group,items:all.filter((x,i)=>all.findIndex(y=>y.href===x.href)===i)};
 }

@@ -1,0 +1,54 @@
+/* GTA only. 12-column canvas: 8 form columns + 4 preview columns, 20px gutters. */
+.melina .canvas:has(.gta-page){width:100%;max-width:none;box-sizing:border-box;min-width:0}
+.gta-page,.canvas:has(.gta-page)>.module-navigation{width:100%;max-width:1320px;margin-inline:auto;min-width:0}
+.gta-page .hr-heading p{color:#64748b;font-size:14px;line-height:1.6;margin-top:12px}
+.gta-page .gta-workspace.individual-planning{width:100%;grid-template-columns:minmax(0,1fr)}
+.gta-page .absence-request-layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:start;width:100%}
+.gta-page .absence-request-layout>.panel{grid-column:span 8;min-width:0;margin:0}
+.gta-page .absence-request-layout>aside{grid-column:span 4;min-width:0}
+.gta-page .absence-request-layout .hr-form{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:none;margin:0;gap:20px}
+.gta-page .absence-request-layout .hr-form-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%}
+.gta-page .absence-request-layout .hr-form label{display:grid;gap:8px;min-width:0;font-size:14px}
+.gta-page .absence-request-layout :is(input,select,textarea){width:100%;box-sizing:border-box;min-width:0;max-width:100%;font:inherit}
+.gta-page .absence-request-layout textarea{resize:vertical;min-height:110px}
+.gta-page .absence-balance-cards{grid-template-columns:minmax(0,1fr)}
+.gta-page .absence-balance-cards>div{padding:20px;background:#eaf2ff;border:1px solid #e2e8f0;border-radius:12px;gap:10px}
+.gta-page .absence-balance-cards>div:nth-child(2){background:#f4f7fb}
+.gta-page .absence-balance-cards span{font-size:14px;color:#142b4a}
+.gta-page .absence-balance-cards strong{font-size:30px;color:#142b4a;font-variant-numeric:tabular-nums;line-height:1.2}
+.gta-page .absence-balance-cards small{display:inline;font-size:14px;font-weight:400;margin-left:4px}
+.gta-page .absence-balance-cards>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px}
+.gta-page .gta-request-preview .definition{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.gta-page .gta-request-preview .definition dt{font-size:12px;color:#64748b;margin-top:10px}
+.gta-page .gta-request-preview .definition dd{margin:0;overflow-wrap:anywhere;font-size:14px}
+.gta-insufficient-alert{display:flex;gap:12px;width:100%;box-sizing:border-box;padding:18px;margin:20px 0;background:#fff1f2;border:1px solid #fecaca;border-radius:10px;color:#1e293b;line-height:1.6;overflow-wrap:anywhere}
+.gta-insufficient-alert>svg{color:#b91c1c;flex-shrink:0;margin-top:3px}
+.gta-page .gta-insufficient-alert h3{color:#991b1b;font-size:16px;margin:0 0 10px;font-weight:700}
+.gta-insufficient-alert p{margin:8px 0 0;font-size:14px}
+.gta-submit-blocked{color:#991b1b;background:#fff1f2;border-radius:8px;padding:12px 14px;font-size:14px;margin:0;line-height:1.5}
+.melina .canvas .gta-page button.primary:disabled,.melina .canvas .gta-page button.primary:disabled:hover{background:#e2e8f0;color:#475569;border-color:#cbd5e1;cursor:not-allowed;opacity:1}
+.gta-beneficiary{display:grid;gap:8px;margin:0;font-size:14px}
+.gta-status{display:inline-flex;align-items:center;white-space:nowrap;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;line-height:1.4}
+.gta-status-pending{background:#fff4df;color:#92400e}.gta-status-approved{background:#e5f7ed;color:#166534}.gta-status-rejected{background:#fff1f2;color:#991b1b}.gta-status-cancelled{background:#f1f5f9;color:#475569}
+.gta-page .table-wrap{width:100%;min-width:0;max-width:100%;overflow:auto;overscroll-behavior:contain}
+.gta-page .gta-register table{width:100%;min-width:880px}
+.gta-page .gta-register th{white-space:nowrap}.gta-page .gta-register td{padding-block:16px;vertical-align:top;font-size:13px}
+.gta-page .gta-register td small{display:block;margin-top:5px}
+.gta-number{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gta-row-comment{min-width:150px;max-width:300px;overflow-wrap:anywhere;white-space:pre-wrap}
+.gta-register-filters{display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin:20px 0}
+.gta-register-filters>label{display:grid;gap:7px;flex:1 1 150px;min-width:0;font-size:13px}
+.gta-register-filters>label:first-child{flex-basis:220px}
+.gta-register-filters>details{flex:1 1 160px;min-width:0}.gta-register-filters summary{min-height:40px;display:list-item;cursor:pointer;padding:10px;border:1px solid #c6d5e7;border-radius:8px;background:#fff;font-size:13px}
+.gta-register-filters details label{display:grid;gap:8px;margin-top:10px;max-width:100%}
+.gta-register-filters :is(input,select){width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.gta-register-filters>button{min-height:40px}.gta-register-filters>a{padding-block:12px}
+.gta-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;margin:8px 0;color:#64748b;font-size:13px}
+.gta-pagination>div{display:flex;gap:20px}.gta-pagination a{padding:7px 0;color:#2563eb}
+.gta-decision{display:flex;flex-wrap:wrap;gap:8px;min-width:200px}.gta-decision label{display:grid;gap:7px;width:100%}
+.gta-page :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+@media(max-width:680px){.melina .gta-page .planning-editor-panel>.hr-filters{grid-template-columns:minmax(0,1fr)}.gta-page .planning-filter-actions{flex-wrap:wrap}.gta-page .planning-editor-panel>.panel-heading{flex-wrap:wrap;gap:12px}.gta-page .planning-editor-panel>.panel-heading>div{display:flex;flex-wrap:wrap;gap:8px}.gta-page .planning-motif-picker>summary{flex-wrap:wrap}.gta-page .planning-motif-picker>summary>span{flex-basis:100%;margin-inline-start:0}.gta-page .interactive-planning{max-width:100%;min-width:0;overflow:auto}}
+@media(min-width:1025px) and (max-width:1280px){.gta-page .absence-request-layout>.panel{grid-column:span 7}.gta-page .absence-request-layout>aside{grid-column:span 5}}
+@media(max-width:1024px){.gta-page .absence-request-layout>.panel,.gta-page .absence-request-layout>aside{grid-column:1/-1}.gta-page .absence-request-layout aside{grid-template-columns:minmax(0,1fr);align-items:start}.gta-page .absence-request-layout .hr-form-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.gta-page .absence-request-layout aside,.gta-page .absence-request-layout .hr-form-pair{grid-template-columns:minmax(0,1fr)}.gta-register-filters>label,.gta-register-filters>label:first-child,.gta-register-filters>details{flex-basis:100%}.gta-register-filters>button{width:100%}.gta-page .absence-request-layout .panel{padding:16px}.gta-insufficient-alert{padding:14px}.gta-page .hr-heading h1{font-size:24px}.gta-page .gta-request-preview h2{overflow-wrap:anywhere}}
+@media(max-width:400px){.app-shell:has(.gta-page) .refonte-topbar .interface-french{display:none}.app-shell:has(.gta-page) .refonte-topbar{gap:6px;padding-inline:10px}.app-shell:has(.gta-page) .refonte-topbar .brand{min-width:0}.app-shell:has(.gta-page) .refonte-topbar .refonte-account>div{max-width:calc(100vw - 20px)}}
