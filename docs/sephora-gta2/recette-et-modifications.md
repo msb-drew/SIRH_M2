@@ -90,7 +90,15 @@ La première exécution avait détecté un ancien raccourci dans le planning man
 
 **15 contrôles de non-régression réussis** : Accueil, catalogue Formation, offres Recrutement et documents ADP pour chacun des trois profils ; PDF Formation de deux pages paysage pour RH et manager, export collectif refusé au collaborateur. Aucune écriture métier pendant ces contrôles. Preuve privée : `private/sephora-gta2/integration-local.json`.
 
-Les références du déploiement seront ajoutées après son exécution.
+Preview créée dans le projet existant `sirh-m2`, environnement **Preview**, état **Ready** :
+
+- URL : https://sirh-m2-rmgi6n5m4-msb-drew-team.vercel.app/connexion
+- Commit applicatif : `5d478dfb706d22f80fb453ef98cf2c6a3c1a211c`, branche `ameliorations-sirh`.
+- Déploiement : `dpl_EWey6Gr2En5CooER44sAPfFX85ZS`.
+- Connexion RH réelle, choix du profil, Historique et Nouvelle absence vérifiés dans le navigateur sur cette URL. L’historique affiche les dates 27/11/2025–27/11/2026, 25 lignes et aucun bouton de décision. Captures en ligne conservées dans le dossier privé.
+- Sans cookie Vercel, le lien redirige encore vers la connexion Vercel. **L’exception de ce nouveau domaine est en attente de l’accord demandé à l’utilisatrice.** Il ne faut pas annoncer ce lien comme ouvert aux collègues avant application et vérification de cet accord. Les tests HTTP authentifiés des trois rôles ont été effectués localement ; leur répétition sur la Preview reste à faire après l’ouverture du domaine.
+
+La production `sirh-m2.vercel.app` répond en HTTP 200 et conserve son domaine sur le déploiement `58RW9HchfR1AAgDyfrP7Q6Qgd4AA`, commit `4379c010df21bca3a7a95fffc33aff0a4ba2ae75`. La branche d’origine reste à `e0eb1ed3e0b5de862ab67a60709588f8ba56072d`. Le commit de sauvegarde `ac13cd42f39f270431b6df76fae12988e1e80a04` existe. Aucun domaine ni ancien lien n’a été remplacé.
 
 ## Journal de prompts
 
