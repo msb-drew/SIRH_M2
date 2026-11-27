@@ -1,5 +1,7 @@
 # Lot d’enrichissement ADP proposé
 
+État au 27 novembre 2026 : lot expressément approuvé, appliqué et vérifié sur la démonstration uniquement ; les 3015 documents sont confirmés archivés. Le texte ci-dessous conserve la proposition soumise à autorisation.
+
 Destination exclusive : SIRH_M2_V3_DEMO, edlhjlnxtmagrsogoppa. Le lot n’est pas appliqué sans accord. Manifeste complet privé : private/adp/enrichment-manifest.json ; insertion SQL : private/adp/enrichment.sql ; archivage des PDF : private/adp/enrich-documents.ts.
 
 ## Adresses

@@ -1,5 +1,7 @@
 # Administration du personnel — analyse et évolution proposée
 
+État au 27 novembre 2026 : proposition approuvée puis appliquée à la démonstration exclusivement. Le présent document conserve l'analyse préalable ; le bilan réel est dans bilan-conformite.md et la publication dans publication.md.
+
 Source : Prompt ADP Melina.docx, lu avec les sept références décrites en texte ; aucune image intégrée. Autorisation de mise en œuvre reçue. Base du travail : ameliorations-sirh, commit 86181a8. Production et branche d'origine préservées.
 
 ## Constats vérifiés

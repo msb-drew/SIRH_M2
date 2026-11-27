@@ -35,6 +35,16 @@ Les comptes, mots de passe, rôles et soldes ne sont pas modifiés par ce lot. L
 
 La recette finale et la publication sont consignées dans publication.md une fois effectivement vérifiées.
 
+## Résultat final du build e98f7b5
+
+Build optimisé et TypeScript : réussis. Après les correctifs, les 219 contrôles d'accès ont tous réussi : 88 pages RH, 76 manager, 48 collaborateur et sept accès explicitement interdits. Le journal RH et le reporting des objectifs manager ne présentent plus d'erreur dans cette recette. Quinze tests ciblés ADP/chargement ont également été rejoués avec succès.
+
+Sur Vercel : connexion RH, nouveau dossier à six cartes, adresse restaurée et aperçu PDF A4 vérifiés. La fiche a été mesurée à 320/375/390/768/1024/1440 px, sans débordement horizontal après correction. La modification RH du complément d'adresse du seul salarié fictif 1013 a persisté après rechargement ; la valeur initiale « Bâtiment C » a ensuite été restaurée et relue. Les deux opérations restent auditables.
+
+Le fichier Excel est importable et ses dix feuilles sont lisibles ; le PDF et l'aperçu ont été vérifiés. L'archivage d'une attestation officielle avec un employeur renseigné n'a pas été testé dans l'interface : aucune identité d'employeur n'a été inventée pour contourner les champs obligatoires. Les contrôles SQL transactionnels et le lot approuvé vérifient séparément le stockage et les états documentaires.
+
+Après déploiement et ouverture autorisée du domaine final, les 57 contrôles ADP et 34 contrôles ATS ont été rejoués sur Vercel avec succès. L'accès anonyme à la connexion SIRH répond HTTP 200, sans connexion Vercel. Les anciennes URL et la production restent accessibles.
+
 ## À faire valider par les RH
 
 La raison sociale, les coordonnées de l'employeur et le signataire ne sont pas fournis : l'archivage d'un document officiel reste bloqué tant que les champs indispensables ne sont pas complétés. Les modèles sont préparatoires et non signés ; le contenu juridique des avenants et convocations doit être adapté et validé par les RH. Aucun faux historique mensuel d'effectifs n'est créé.
