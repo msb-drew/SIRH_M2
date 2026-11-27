@@ -2,6 +2,16 @@
 
 Branche `ameliorations-sirh`, à la suite des versions Recrutement, ADP et Sephora. La branche d’origine, la sauvegarde initiale et la production ne sont pas modifiées.
 
+## Prévisualisation
+
+Application : https://sirh-m2-qwtngou2f-msb-drew-team.vercel.app/connexion — commit applicatif `95cf808d2a34d695efe69abd5b036eb2a035afea`, déploiement `dpl_HSBuV47vrCGG69EhLPy1U3nYgRve`, environnement **Preview**, état Vercel **Ready**. Projet existant `sirh-m2`, aucun nouveau projet ni abonnement.
+
+L’exception de protection a été appliquée après accord explicite pour ce seul domaine. Vérification HTTP indépendante sans cookie : page de connexion SIRH accessible en 200, sans écran de connexion Vercel. Les comptes SIRH existants restent nécessaires. Le partage V2 et les anciennes exceptions restent conservés.
+
+Les 54 contrôles HTTP ont également été rejoués avec succès sur cette URL Vercel : trois profils, pages, anciens et nouveaux liens PDF, PDF filtrés et refus des exports collectifs au collaborateur. La connexion RH et le filtre de durée ont aussi été vus dans le navigateur sur la Preview. Le téléchargement par clic navigateur a rencontré un blocage de l’outil ; le téléchargement HTTP réel sur Vercel a réussi et ses deux pages ont été analysées.
+
+La production https://sirh-m2.vercel.app/connexion répond toujours en 200 ; aucune promotion en production, fusion ou modification de sa branche n’a été effectuée. La branche distante d’origine reste à `e0eb1ed3e0b5de862ab67a60709588f8ba56072d`.
+
 ## Références examinées
 
 Lecture intégrale de `Prompt msb Module Formation.docx` et `Module Formation_A prompter pour Codex.docx`. Les trois images intégrées de ce dernier ont été extraites et ouvertes individuellement : catalogue et filtres, historique individuel, graphiques du bilan. Le CDC a été consulté pour sa section 5 uniquement comme référence métier. Les valeurs des captures ne sont pas réutilisées.
