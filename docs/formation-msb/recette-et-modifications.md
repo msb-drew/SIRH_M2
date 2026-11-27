@@ -4,6 +4,8 @@ Branche `ameliorations-sirh`, à la suite des versions Recrutement, ADP et Sepho
 
 ## Prévisualisation
 
+Mise à jour suivante : bilan PDF en paysage, Preview https://sirh-m2-ibgkhe72i-msb-drew-team.vercel.app/connexion. Voir `bilan-paysage.md` pour les vérifications et le commit de cet ajustement. La Preview ci-dessous correspond à la recette initiale Formation et reste disponible.
+
 Application : https://sirh-m2-qwtngou2f-msb-drew-team.vercel.app/connexion — commit applicatif `95cf808d2a34d695efe69abd5b036eb2a035afea`, déploiement `dpl_HSBuV47vrCGG69EhLPy1U3nYgRve`, environnement **Preview**, état Vercel **Ready**. Projet existant `sirh-m2`, aucun nouveau projet ni abonnement.
 
 L’exception de protection a été appliquée après accord explicite pour ce seul domaine. Vérification HTTP indépendante sans cookie : page de connexion SIRH accessible en 200, sans écran de connexion Vercel. Les comptes SIRH existants restent nécessaires. Le partage V2 et les anciennes exceptions restent conservés.
