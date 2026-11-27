@@ -1,3 +1,4 @@
+import {qualificationExpiry} from './training-history';
 import { absenceDaysInRange, holidays, weekBounds, workingDays } from './calendar';
 import type { Employee, Row } from './types';
 
@@ -30,7 +31,7 @@ export function absenceStatistics(employees:Employee[],absences:Row[],start:stri
 export function qualificationRows(d:{qualifications:Row[];employee_qualifications:Row[];employees:Employee[];current:string}) {
  return d.qualifications.flatMap(q=>d.employees.filter(e=>(!q.service||q.service===e.service)&&(!q.poste||q.poste===e.poste)).map(e=>{
   const last=d.employee_qualifications.filter(x=>x.employee_id===e.id&&x.qualification_id===q.id&&x.obtained<=d.current).sort((a,b)=>b.obtained.localeCompare(a.obtained))[0];
-  let expiry='';if(last){const x=new Date(last.obtained+'T12:00Z'),day=x.getUTCDate();x.setUTCDate(1);x.setUTCMonth(x.getUTCMonth()+Number(q.validity_months));x.setUTCDate(Math.min(day,new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate()));expiry=x.toISOString().slice(0,10);}
+  const expiry=qualificationExpiry(last?.obtained,q.validity_months);
   const status=!expiry?'Non renseignée':expiry<d.current?'Expirée':expiry<=shiftDay(d.current,90)?'À renouveler':'Valide';return {q,e,last,expiry,status};
  }));
 }
