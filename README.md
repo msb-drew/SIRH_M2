@@ -6,7 +6,7 @@ Lot cumulatif sur `ameliorations-sirh` : organigramme progressif et panneau indi
 
 124 tests automatisés réussis et compilation optimisée vérifiée. [Compte rendu et limites](docs/adp-general/compte-rendu.md), [mesures avant/après](docs/adp-general/performances.md), [journal de prompts](docs/adp-general/journal-prompts.md). **La migration de correction des profils reste proposée, non appliquée avant accord sur la seule démonstration** : [détail des changements](docs/adp-general/profils-proposes.md). Aucun déploiement de production ni changement de mot de passe. Les liens ci-dessous documentent des livraisons précédentes et ne désignent pas automatiquement ce dernier lot.
 
-[État de la publication](docs/adp-general/deploiement.md) : code enregistré sur GitHub ; vérification Vercel par e-mail requise avant de contrôler les valeurs d'environnement et créer la nouvelle Preview.
+[État de la publication](docs/adp-general/deploiement.md) : la [Preview ADP et général Mélina](https://sirh-m2-9xuewr0p2-msb-drew-team.vercel.app/connexion) est Ready, commit `5399581`, avec les trois connexions et quinze pages contrôlées en ligne. Sa protection Vercel reste active dans l'attente de l'accord pour le domaine exact ; ce lien n'est pas encore présenté comme accessible sans compte Vercel.
 
 ## Gouvernance IT — Preview du 25 novembre 2026
 
