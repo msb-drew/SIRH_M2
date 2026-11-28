@@ -1,4 +1,5 @@
 'use server';
+import {retiredOperations} from '@/lib/retired-modules';
 import {employeeForm} from '@/lib/employee-form';
 import {redirect} from 'next/navigation';import {revalidatePath} from 'next/cache';import {z} from 'zod';
 import {identity} from '@/lib/auth';import {requireActif} from '@/lib/actif-data';import {isReadOnlyPreview} from '@/lib/preview';import {actifReturn,actifResult} from '@/lib/actif-routes';
@@ -8,6 +9,7 @@ async function writable(){requireActif();const auth=await identity();if(isReadOn
 export async function actifAction(f:FormData){
  let target=actifReturn(text(f,'back',2048)),error='';
  try{
+ if(retiredOperations.has(text(f,'operation',100)))throw Error('Ce module a été retiré de cette version.');
  const {client,employee}=await writable();const call=async(name:string,args:Record<string,unknown>)=>{const r=await client.rpc(name,args);if(r.error)throw Error(r.error.message);return r.data;};
  switch(text(f,'operation',100)){
  case 'adp_address':{if(employee.role!=='RH_ADMIN')throw Error('Modification réservée aux RH.');const p_data=Object.fromEntries(['adresse_postale','complement_adresse','code_postal','ville','pays'].map(k=>[k,text(f,k,k==='code_postal'?30:k==='ville'?150:k==='pays'?100:300)]));await call('noria_save_address',{p_employee:integer(f,'employee_id'),p_data});break;}

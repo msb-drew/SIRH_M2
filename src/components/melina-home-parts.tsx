@@ -9,13 +9,13 @@ export function WorkspaceIllustration(){
 }
 
 export function HomeGreeting({d,first,description}:{d:Data;first:string;description:string}){
- return <header className="personal-greeting melina-home-greeting"><div><p><DateValue iso={d.current} long/>{d.demoClock?' · date pédagogique':''}</p><h1><T k="Bonjour"/> {first},</h1><span><T k={description}/></span><Link href={'/collaborateurs/'+d.employee.id}>Mon profil <ArrowRight size={15}/></Link></div><WorkspaceIllustration/></header>;
+ return <header className="personal-greeting melina-home-greeting"><div><p><DateValue iso={d.current} long/>{d.demoClock?' · date pédagogique':''}</p><h1><T k="Bonjour"/> {first},</h1><span><T k={description}/></span><Link href={'/collaborateurs/'+d.employee.id}><T k={"Mon profil"}/> <ArrowRight size={15}/></Link></div><WorkspaceIllustration/></header>;
 }
 
 export function HomeBalance({cp,rtt,collective=false}:{cp:number;rtt:number;collective?:boolean}){
  // CP and RTT are separate balances, not a percentage of an invented annual allowance.
  const total=cp+rtt;
- return <div className="melina-balance-display"><div className="melina-balance-total"><CalendarDays size={22}/><strong><NumberValue value={total}/></strong><span>{collective?'jours cumulés':'jours disponibles'}</span></div><dl><div><dt><span className="balance-dot"/>Congés payés</dt><dd><NumberValue value={cp}/> <small>jours</small></dd></div><div><dt><span className="balance-dot rtt"/>RTT</dt><dd><NumberValue value={rtt}/> <small>jours</small></dd></div></dl></div>;
+ return <div className="melina-balance-display"><div className="melina-balance-total"><CalendarDays size={22}/><strong><NumberValue value={total}/></strong><span>{<T k={collective?'jours cumulés':'jours disponibles'}/>}</span></div><dl><div><dt><span className="balance-dot"/><T k={"Congés payés"}/></dt><dd><NumberValue value={cp}/> <small><T k={"jours"}/></small></dd></div><div><dt><span className="balance-dot rtt"/><T k={"RTT"}/></dt><dd><NumberValue value={rtt}/> <small><T k={"jours"}/></small></dd></div></dl></div>;
 }
 
 export function HomeSession({title,date,subtitle,href}:{title:string;date:string;subtitle:string;href:string}){
@@ -23,5 +23,5 @@ export function HomeSession({title,date,subtitle,href}:{title:string;date:string
 }
 
 export function HomeTeam({d,people,absent}:{d:Data;people:Data['employees'];absent:number}){
- return <section className="panel melina-home-team"><div className="panel-heading"><h2><Users size={19}/> {d.rh?'Les équipes':'Mon équipe'}</h2><Link href="/collaborateurs">Annuaire <ArrowRight size={14}/></Link></div><div className="home-team-total"><strong><NumberValue value={people.length}/></strong><span>collaborateurs<br/>dans votre périmètre</span></div><div className="home-team-split"><span><strong>{new Set(people.map(e=>e.service)).size}</strong> services</span><Link href="/gta/planning"><strong>{absent}</strong> absents aujourd’hui <ArrowRight size={13}/></Link></div></section>;
+ return <section className="panel melina-home-team"><div className="panel-heading"><h2><Users size={19}/> {<T k={d.rh?'Les équipes':'Mon équipe'}/>}</h2><Link href="/collaborateurs"><T k={"Annuaire"}/> <ArrowRight size={14}/></Link></div><div className="home-team-total"><strong><NumberValue value={people.length}/></strong><span><T k={"collaborateurs"}/><br/><T k={"dans votre périmètre"}/></span></div><div className="home-team-split"><span><strong>{new Set(people.map(e=>e.service)).size}</strong> <T k={"services"}/></span><Link href="/gta/planning"><strong>{absent}</strong> <T k={"absents aujourd’hui"}/> <ArrowRight size={13}/></Link></div></section>;
 }

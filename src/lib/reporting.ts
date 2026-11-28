@@ -3,10 +3,10 @@ import {wholeYears} from './calendar';
 import {qualificationRows,shiftDay} from './people-view';
 import {z} from 'zod';
 import {notFound} from 'next/navigation';import {identity} from './auth';import {loadData} from './data';import {requireActif,loadActif} from './actif-data';import {readPages} from './read-pages';import {nameOf,num,money,dateFR} from './types';import {absenceStatistics} from './people-view';
-export const reportCategories:Record<string,string>={effectifs:'Effectifs',absences:'Temps et absences',formation:'Formation et budget',entretiens:'Entretiens et performance',recrutement:'Recrutement',administration:'Administration du personnel',demandes:'Demandes RH',soldes:'Soldes CP et RTT',habilitations:'Habilitations',objectifs:'Objectifs',echeances:'Échéances contractuelles',sante:'Santé administrative agrégée'};
+export const reportCategories:Record<string,string>={effectifs:'Effectifs',absences:'Temps et absences',formation:'Formation et budget',recrutement:'Recrutement',administration:'Administration du personnel',demandes:'Demandes RH',soldes:'Soldes CP et RTT',habilitations:'Habilitations',echeances:'Échéances contractuelles',sante:'Santé administrative agrégée'};
 const reportData=cache((category:string)=>loadData('report-'+category));
 export async function loadReport(p:Record<string,string>){
- requireActif();const {employee,client}=await identity();if(!['RH_ADMIN','MANAGER'].includes(employee.role))notFound();
+ requireActif();if(['entretiens','objectifs'].includes(p.categorie))notFound();const {employee,client}=await identity();if(!['RH_ADMIN','MANAGER'].includes(employee.role))notFound();
  const category=p.categorie&&reportCategories[p.categorie]?p.categorie:'effectifs';if(['demandes','sante'].includes(category)&&employee.role!=='RH_ADMIN')notFound();
  const [d,a]=await Promise.all([reportData(category),['entretiens','objectifs'].includes(category)?loadActif('reviews'):category==='formation'?loadActif('training'):Promise.resolve({} as Record<string,import('./types').Row[]>)]);
  const start=/^\d{4}-\d{2}-\d{2}$/.test(p.debut||'')?p.debut:d.current.slice(0,4)+'-01-01',end=/^\d{4}-\d{2}-\d{2}$/.test(p.fin||'')?p.fin:d.current;

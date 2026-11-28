@@ -1,8 +1,9 @@
 import messages from './messages.json';
-export const locales=['fr','en','ar','es','zh-Hans'] as const;
+export const locales=['fr','en','ar','es','zh-CN'] as const;
 export type Locale=typeof locales[number];
-export const localeNames:Record<Locale,string>={fr:'Français',en:'English',ar:'العربية',es:'Español','zh-Hans':'简体中文'};
+export const localeNames:Record<Locale,string>={fr:'Français',en:'English',ar:'العربية',es:'Español','zh-CN':'简体中文'};
 export const isLocale=(value:unknown):value is Locale=>typeof value==='string'&&(locales as readonly string[]).includes(value);
+export const normalizeLocale=(value:unknown):Locale|undefined=>value==='zh-Hans'?'zh-CN':isLocale(value)?value:undefined;
 export type TranslationValues=Record<string,string|number>;
 type Message=Partial<Record<Locale,string>>;
 const dictionary:Record<string,Message>=messages;
@@ -14,7 +15,7 @@ export function translate(key:string,locale:Locale,values:TranslationValues={}){
 }
 export function browserLocale(header:string|null):Locale{
  const preferences=(header||'').split(',').map((entry,index)=>{const [tag,...options]=entry.trim().split(';');const quality=options.find(value=>value.trim().startsWith('q='));const q=quality?Number(quality.trim().slice(2)):1;return {code:tag.toLowerCase(),q,index}}).filter(p=>Number.isFinite(p.q)&&p.q>0&&p.q<=1).sort((a,b)=>b.q-a.q||a.index-b.index);
- for(const {code} of preferences){if(/^zh(?:-|$)/.test(code))return 'zh-Hans';const short=code.split('-')[0];if(isLocale(short))return short;}
+ for(const {code} of preferences){if(/^zh(?:-|$)/.test(code))return 'zh-CN';const short=code.split('-')[0];if(isLocale(short))return short;}
  return 'fr';
 }
 

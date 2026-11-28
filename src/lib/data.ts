@@ -17,7 +17,7 @@ export async function loadData(section?:string,employeeId?:number,tab?:string){
   const data=await readPages((from,to)=>{
    let query=table==='employees'&&v3Enabled()?client.rpc('employee_snapshot'):client.from(table).select('*');
    if(table==='documents'&&section==='recrutement')query=query.not('candidate_id','is',null);
-   if(table==='documents'&&section==='tableau-de-bord')query=query.eq('employee_id',employee.id);
+   if(table==='documents'&&['tableau-de-bord','accueil'].includes(section||''))query=query.eq('employee_id',employee.id);
    if(employeeId!==undefined){if(table==='employees')query=query.eq('id',employeeId);else if(['absences','balance_movements','enrollments','employee_qualifications','documents','medical_visits'].includes(table))query=query.eq('employee_id',employeeId);}
    return query.order('id').range(from,to);
   });

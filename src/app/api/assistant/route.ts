@@ -30,7 +30,7 @@ export async function POST(req:NextRequest){
   try{return await respond(await answerCommand({client,employee},command))}
   catch{return NextResponse.json({message:'Votre espace ne peut pas être consulté pour le moment. Réessayez dans quelques instants.',links:[]},{status:503,headers:{'Cache-Control':'private, no-store'}})}
  }
- let answer:AssistantAnswer={message:'Je peux vous guider sur vos congés, formations, entretiens, documents et demandes RH. Choisissez un sujet ci-dessous.',links:[{label:'Aide et support',href:'/aide'}]};
+ let answer:AssistantAnswer={message:'Je peux vous guider sur vos congés, formations, documents et demandes RH. Choisissez un sujet ci-dessous.',links:[{label:'Aide et support',href:'/aide'}]};
  if(topic==='solde'){
   const movements=await readPages((from,to)=>client.from('balance_movements').select('id,kind,amount').eq('employee_id',own).order('id').range(from,to));
   const amount=(kind:string)=>Number(kind==='CP'?employee.cp_initial:employee.rtt_initial)+movements.filter(m=>m.kind===kind).reduce((total,m)=>total+Number(m.amount),0);
@@ -40,12 +40,11 @@ export async function POST(req:NextRequest){
   const result=await client.from('enrollments').select('id',{count:'exact',head:true}).eq('employee_id',own).in('status',['Manager','RH','Confirmée']);if(result.error)throw Error('Lecture indisponible');
   answer={message:'Vous avez {count} inscription(s) en attente ou confirmée(s). Retrouvez vos dates de formation et votre parcours obligatoire dans votre espace formation.',values:{count:result.count??0},links:[{label:'Mes formations',href:'/formation/a-venir'},{label:'Mes formations obligatoires',href:'/formation/obligatoires'},{label:'Catalogue',href:'/formation/catalogue'}]};
  }else if(topic==='entretien'){
-  const result=await client.from('actif_reviews').select('id',{count:'exact',head:true}).eq('employee_id',own).neq('status','Signé');if(result.error)throw Error('Lecture indisponible');
-  answer={message:'Vous avez {count} entretien(s) personnel(s) non finalisé(s). Préparez votre bilan, vos souhaits et votre autoévaluation depuis le dossier de l’entretien.',values:{count:result.count??0},links:[{label:'Mes entretiens',href:'/entretiens/a-venir'},{label:'Objectifs et autoévaluation',href:'/entretiens/objectifs'}]};
+  answer={message:'Ce module n’est plus disponible dans cette version. Je peux vous guider vers les congés, formations, documents et demandes RH.',links:[{label:'Aide et support',href:'/aide'}]};
  }else if(topic==='documents'){
   const result=await client.from('documents').select('id',{count:'exact',head:true}).eq('employee_id',own);if(result.error)throw Error('Lecture indisponible');
   answer={message:'Votre dossier contient {count} document(s) accessible(s). Les attestations et les documents déposés restent accessibles selon vos autorisations.',values:{count:result.count??0},links:[{label:'Mes documents',href:'/administration/documents?collaborateur='+own}]};
  }else if(topic==='demandes')answer={message:'Une question administrative ou un justificatif à transmettre ? Créez une demande RH et suivez sa réponse dans votre historique. Les pièces restent privées.',links:[{label:'Mes demandes RH',href:'/mes-demandes-rh'}]};
- else if(topic==='equipe')answer=employee.role==='COLLABORATEUR'?{message:'L’organigramme présente les liens de votre équipe. Il ne donne pas accès aux dossiers confidentiels de vos collègues.',links:[{label:'Mon équipe',href:'/collaborateurs/organigramme'}]}:{message:'Votre profil actif détermine votre périmètre. Retrouvez les demandes et les entretiens autorisés dans les pages de gestion de l’équipe.',links:[{label:'Validations de l’équipe',href:'/gta/validations'},{label:'Entretiens de l’équipe',href:'/entretiens/equipe'}]};
+ else if(topic==='equipe')answer=employee.role==='COLLABORATEUR'?{message:'L’organigramme présente les liens de votre équipe. Il ne donne pas accès aux dossiers confidentiels de vos collègues.',links:[{label:'Mon équipe',href:'/collaborateurs/organigramme'}]}:{message:'Votre profil actif détermine votre périmètre. Retrouvez les demandes autorisées dans le tableau de bord de votre équipe.',links:[{label:'Tableau de bord GTA',href:'/gta/statistiques'}]};
  return respond(answer);
 }

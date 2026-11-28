@@ -13,7 +13,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/supabase';
 import { identity } from '@/lib/auth';
-import { cookies } from 'next/headers';import {isLocale} from '@/lib/i18n';
+import { cookies } from 'next/headers';import {isLocale,normalizeLocale} from '@/lib/i18n';
 import { decodeCSV,inspectCSV } from '@/lib/import';
 const text=(f:FormData,k:string)=>String(f.get(k)??'').trim();
 const number=(f:FormData,k:string)=>{const v=Number(text(f,k));if(!Number.isFinite(v))throw new Error('Valeur numérique invalide : '+k);return v};
@@ -21,7 +21,7 @@ export async function login(f:FormData){
  const jar=await cookies();jar.set('sirh-remember',f.get('remember')==='yes'?'yes':'no',{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',...(f.get('remember')==='yes'?{maxAge:60*60*24*30}:{})});
  const client=await db();const {error}=await client.auth.signInWithPassword({email:text(f,'email').replace(/\s+/g,' ').toLowerCase()==='marie suzanne'?(v3Enabled()?'v3.1012@example.test':'marie.suzanne@example.test'):text(f,'email'),password:String(f.get('password')??'')});
  if(error)redirect('/connexion?lang='+(f.get('lang')==='en'?'en':'fr')+'&erreur='+encodeURIComponent(f.get('lang')==='en'?'Unable to sign in. Check your credentials and try again.':'Connexion impossible. Vérifiez vos identifiants et réessayez.'));
- if(actifEnabled()){const {data:{user}}=await client.auth.getUser();if(user){const pref=await client.from('actif_user_preferences').select('locale').eq('user_id',user.id).maybeSingle();const chosen=jar.get('noria-locale')?.value;if(isLocale(chosen)){await client.rpc('actif_set_locale',{p_locale:chosen});}else if(isLocale(pref.data?.locale))jar.set('noria-locale',pref.data.locale,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',maxAge:31536000});}}
+ if(actifEnabled()){const {data:{user}}=await client.auth.getUser();if(user){const pref=await client.from('actif_user_preferences').select('locale').eq('user_id',user.id).maybeSingle();const chosen=jar.get('noria-locale')?.value;if(isLocale(chosen)){await client.rpc('actif_set_locale',{p_locale:chosen==='zh-CN'?'zh-Hans':chosen});}else if(normalizeLocale(pref.data?.locale))jar.set('noria-locale',normalizeLocale(pref.data?.locale)!,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',maxAge:31536000});}}
  if(v3Enabled()){const {data:roles,error:profilesError}=await client.rpc('available_profiles');if(profilesError)redirect('/connexion?erreur=Lecture%20des%20profils%20impossible');if(roles?.length>1)redirect('/choisir-profil');}
  redirect('/tableau-de-bord');
 }
