@@ -1,4 +1,5 @@
 export type OrgPerson={id:number;nom:string;prenom:string;service:string;poste:string;manager_id:number|null;has_photo:boolean;can_open:boolean;status?:string;email?:string;phone?:string;contract?:string;hired?:string};
+export function orgAncestorIds(people:OrgPerson[],id:number){const by=new Map(people.map(p=>[p.id,p])),seen=new Set<number>(),path:number[]=[];let current=by.get(id);while(current&&!seen.has(current.id)){seen.add(current.id);path.unshift(current.id);current=by.get(current.manager_id??-1);}return path;}
 /** A focused tree never introduces a person absent from the authorized directory. */
 export function orgTeam(people:OrgPerson[],root:number){const ids=new Set<number>();const children=new Map<number,number[]>();for(const p of people){if(p.manager_id!==null)children.set(p.manager_id,[...(children.get(p.manager_id)||[]),p.id]);}const visit=(id:number)=>{if(ids.has(id))return;ids.add(id);for(const child of children.get(id)||[])visit(child);};visit(root);return people.filter(p=>ids.has(p.id));}
 export function orgForest(people:OrgPerson[]){

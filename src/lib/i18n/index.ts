@@ -21,6 +21,8 @@ export function browserLocale(header:string|null):Locale{
 
 /** Translate only known generated templates; personal text is kept verbatim. */
 function generatedMessage(key:string,locale:Locale):string|null{
+ const uploaded=/^Fichier enregistré et vérifié : (.+)$/.exec(key);if(uploaded)return translate('Fichier enregistré et vérifié : {name}',locale,{name:uploaded[1]});
+ const retry=' Vous pouvez réessayer avec ce même brouillon.';if(key.endsWith(retry))return translate(key.slice(0,-retry.length),locale)+translate(retry,locale);
  const line=/^Ligne (\d+) : (.*)$/.exec(key);if(line)return translate('Ligne {line} : {detail}',locale,{line:line[1],detail:translate(line[2].replace(/\.$/,''),locale)});
  const hr=/^Votre demande RH : (.+)$/.exec(key);if(hr)return translate('Votre demande RH : {status}',locale,{status:translate(hr[1],locale)});
  const patterns:[RegExp,string,string[]][]=[

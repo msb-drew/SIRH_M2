@@ -1,3 +1,5 @@
+import {T as RuntimeLabelText} from '@/components/i18n';
+import {EmployeeAvatar} from './employee-avatar';
 import Link from 'next/link';
 import {ArrowRight, CalendarDays, GraduationCap, Users} from 'lucide-react';
 import {DateValue, NumberValue, T} from './i18n';
@@ -9,17 +11,17 @@ export function WorkspaceIllustration(){
 }
 
 export function HomeGreeting({d,first,description}:{d:Data;first:string;description:string}){
- return <header className="personal-greeting melina-home-greeting"><div><p><DateValue iso={d.current} long/>{d.demoClock?' · date pédagogique':''}</p><h1><T k="Bonjour"/> {first},</h1><span><T k={description}/></span><Link href={'/collaborateurs/'+d.employee.id}><T k={"Mon profil"}/> <ArrowRight size={15}/></Link></div><WorkspaceIllustration/></header>;
+ return <header className="personal-greeting melina-home-greeting"><div><p><DateValue iso={d.current} long/></p><h1><T k="Bonjour"/> {first},</h1><span><T k={description}/></span><Link href={'/collaborateurs/'+d.employee.id}><T k={"Mon profil"}/> <ArrowRight size={15}/></Link></div><div className="home-personal-portrait"><EmployeeAvatar id={d.employee.id} name={String(d.user.user_metadata.display_name||d.employee.prenom+' '+d.employee.nom)} hasPhoto={!!d.employee.avatar_path} large/></div></header>;
 }
 
 export function HomeBalance({cp,rtt,collective=false}:{cp:number;rtt:number;collective?:boolean}){
  // CP and RTT are separate balances, not a percentage of an invented annual allowance.
  const total=cp+rtt;
- return <div className="melina-balance-display"><div className="melina-balance-total"><CalendarDays size={22}/><strong><NumberValue value={total}/></strong><span>{<T k={collective?'jours cumulés':'jours disponibles'}/>}</span></div><dl><div><dt><span className="balance-dot"/><T k={"Congés payés"}/></dt><dd><NumberValue value={cp}/> <small><T k={"jours"}/></small></dd></div><div><dt><span className="balance-dot rtt"/><T k={"RTT"}/></dt><dd><NumberValue value={rtt}/> <small><T k={"jours"}/></small></dd></div></dl></div>;
+ return <div className={'melina-balance-display'+(collective?' collective':'')}><div className="melina-balance-total"><CalendarDays size={22}/>{collective?<strong><T k="Soldes collectifs"/></strong>:<strong><NumberValue value={total}/></strong>}{!collective&&<span><T k="jours disponibles"/></span>}</div><dl><div><dt><span className="balance-dot"/><T k={"Congés payés"}/></dt><dd><NumberValue value={cp}/> <small><T k={"jours"}/></small></dd></div><div><dt><span className="balance-dot rtt"/><T k={"RTT"}/></dt><dd><NumberValue value={rtt}/> <small><T k={"jours"}/></small></dd></div></dl></div>;
 }
 
 export function HomeSession({title,date,subtitle,href}:{title:string;date:string;subtitle:string;href:string}){
- return <Link className="personal-row melina-session" href={href}><span className="melina-session-mark"><GraduationCap size={24}/></span><span><strong>{title}</strong><small><DateValue iso={date}/> · {subtitle}</small></span><ArrowRight size={16}/></Link>;
+ return <Link className="personal-row melina-session" href={href}><span className="melina-session-mark"><GraduationCap size={24}/></span><span><strong>{typeof title==='string'?<RuntimeLabelText k={title}/>:title}</strong><small><DateValue iso={date}/> · {subtitle}</small></span><ArrowRight size={16}/></Link>;
 }
 
 export function HomeTeam({d,people,absent}:{d:Data;people:Data['employees'];absent:number}){

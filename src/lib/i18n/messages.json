@@ -60,9 +60,10 @@
     "zh-CN": "面谈与绩效"
   },
   "Recrutement": {
+    "fr": "Recrutement",
     "en": "Recruitment",
+    "es": "Contratación",
     "ar": "التوظيف",
-    "es": "Selección",
     "zh-CN": "招聘"
   },
   "Administration": {
@@ -5796,9 +5797,10 @@
     "zh-CN": "补全职位信息"
   },
   "Date de publication": {
+    "fr": "Date de publication",
     "en": "Publication date",
-    "ar": "تاريخ النشر",
     "es": "Fecha de publicación",
+    "ar": "تاريخ النشر",
     "zh-CN": "发布日期"
   },
   "Date de clôture": {
@@ -15013,10 +15015,11 @@
     "zh-CN": "团队及审批"
   },
   "Demandes & inscriptions": {
-    "en": "Requests & registrations",
+    "fr": "Demandes & inscriptions",
+    "en": "Requests & enrolments",
     "es": "Solicitudes e inscripciones",
     "ar": "الطلبات والتسجيلات",
-    "zh-CN": "申请及报名"
+    "zh-CN": "申请与报名"
   },
   "Bilan & suivi": {
     "en": "Review & tracking",
@@ -15503,5 +15506,2480 @@
     "es": "Prácticas y formación en alternancia",
     "ar": "التدريب العملي والتناوب",
     "zh-CN": "实习及学徒制"
+  },
+  "Suivez et gérez l’ensemble des demandes d’inscription à une formation.": {
+    "fr": "Suivez et gérez l’ensemble des demandes d’inscription à une formation.",
+    "en": "Track and manage all training enrolment requests.",
+    "es": "Siga y gestione todas las solicitudes de inscripción en formación.",
+    "ar": "تابع جميع طلبات التسجيل في التدريب وأدرها.",
+    "zh-CN": "跟踪并管理所有培训报名申请。"
+  },
+  "Nouvelle demande": {
+    "fr": "Nouvelle demande",
+    "en": "New request",
+    "es": "Nueva solicitud",
+    "ar": "طلب جديد",
+    "zh-CN": "新建申请"
+  },
+  "Catégories des demandes de formation": {
+    "fr": "Catégories des demandes de formation",
+    "en": "Training request categories",
+    "es": "Categorías de solicitudes de formación",
+    "ar": "فئات طلبات التدريب",
+    "zh-CN": "培训申请类别"
+  },
+  "Demandes de mon équipe": {
+    "fr": "Demandes de mon équipe",
+    "en": "My team’s requests",
+    "es": "Solicitudes de mi equipo",
+    "ar": "طلبات فريقي",
+    "zh-CN": "团队申请"
+  },
+  "Demandes en cours": {
+    "fr": "Demandes en cours",
+    "en": "Pending requests",
+    "es": "Solicitudes en curso",
+    "ar": "الطلبات الجارية",
+    "zh-CN": "处理中申请"
+  },
+  "Demandes validées": {
+    "fr": "Demandes validées",
+    "en": "Approved requests",
+    "es": "Solicitudes aprobadas",
+    "ar": "الطلبات المعتمدة",
+    "zh-CN": "已批准申请"
+  },
+  "Demandes refusées": {
+    "fr": "Demandes refusées",
+    "en": "Rejected requests",
+    "es": "Solicitudes rechazadas",
+    "ar": "الطلبات المرفوضة",
+    "zh-CN": "已拒绝申请"
+  },
+  "Rechercher une formation…": {
+    "fr": "Rechercher une formation…",
+    "en": "Search training…",
+    "es": "Buscar formación…",
+    "ar": "البحث عن تدريب…",
+    "zh-CN": "搜索培训…"
+  },
+  "Formation ou collaborateur…": {
+    "fr": "Formation ou collaborateur…",
+    "en": "Training or employee…",
+    "es": "Formación o empleado…",
+    "ar": "التدريب أو الموظف…",
+    "zh-CN": "培训或员工…"
+  },
+  "Session (toutes)": {
+    "fr": "Session (toutes)",
+    "en": "Session (all)",
+    "es": "Sesión (todas)",
+    "ar": "الجلسة (الكل)",
+    "zh-CN": "场次（全部）"
+  },
+  "Statut (tous)": {
+    "fr": "Statut (tous)",
+    "en": "Status (all)",
+    "es": "Estado (todos)",
+    "ar": "الحالة (الكل)",
+    "zh-CN": "状态（全部）"
+  },
+  "Mode d’affichage": {
+    "fr": "Mode d’affichage",
+    "en": "Display mode",
+    "es": "Modo de visualización",
+    "ar": "وضع العرض",
+    "zh-CN": "显示模式"
+  },
+  "Liste de cartes": {
+    "fr": "Liste de cartes",
+    "en": "Card list",
+    "es": "Lista de tarjetas",
+    "ar": "قائمة البطاقات",
+    "zh-CN": "卡片列表"
+  },
+  "Grille de cartes": {
+    "fr": "Grille de cartes",
+    "en": "Card grid",
+    "es": "Cuadrícula de tarjetas",
+    "ar": "شبكة البطاقات",
+    "zh-CN": "卡片网格"
+  },
+  "Pagination des demandes de formation": {
+    "fr": "Pagination des demandes de formation",
+    "en": "Training request pagination",
+    "es": "Paginación de solicitudes de formación",
+    "ar": "صفحات طلبات التدريب",
+    "zh-CN": "培训申请分页"
+  },
+  "Soldes de congés de l’entreprise": {
+    "fr": "Soldes de congés de l’entreprise",
+    "en": "Company leave balances",
+    "es": "Saldos de vacaciones de la empresa",
+    "ar": "أرصدة إجازات الشركة",
+    "zh-CN": "公司休假余额"
+  },
+  "Soldes consolidés des collaborateurs. Les congés payés et les RTT restent distingués.": {
+    "fr": "Soldes consolidés des collaborateurs. Les congés payés et les RTT restent distingués.",
+    "en": "Consolidated employee balances. Paid leave and working-time reduction days remain separate.",
+    "es": "Saldos consolidados del personal. Las vacaciones pagadas y los días RTT se mantienen separados.",
+    "ar": "أرصدة الموظفين المجمعة. تُعرض الإجازات المدفوعة وأيام تخفيض وقت العمل بصورة منفصلة.",
+    "zh-CN": "员工余额汇总。带薪休假与工时缩减休息日分别显示。"
+  },
+  "Soldes collectifs": {
+    "fr": "Soldes collectifs",
+    "en": "Collective balances",
+    "es": "Saldos colectivos",
+    "ar": "الأرصدة الجماعية",
+    "zh-CN": "集体余额"
+  },
+  "Portrait illustratif de {name}": {
+    "fr": "Portrait illustratif de {name}",
+    "en": "Illustrative portrait of {name}",
+    "es": "Retrato ilustrativo de {name}",
+    "ar": "صورة توضيحية لـ {name}",
+    "zh-CN": "{name}的插画头像"
+  },
+  "Portrait illustratif, sans déduction du genre": {
+    "fr": "Portrait illustratif, sans déduction du genre",
+    "en": "Illustrative portrait, with no gender inferred",
+    "es": "Retrato ilustrativo, sin deducir el género",
+    "ar": "صورة توضيحية دون استنتاج الجنس",
+    "zh-CN": "插画头像，不推断性别"
+  },
+  "Votre espace d’information juridique, sociale et professionnelle": {
+    "fr": "Votre espace d’information juridique, sociale et professionnelle",
+    "en": "Your legal, social and professional information space",
+    "es": "Su espacio de información jurídica, social y profesional",
+    "ar": "مساحتك للمعلومات القانونية والاجتماعية والمهنية",
+    "zh-CN": "法律、社会与职业资讯空间"
+  },
+  "À la une": {
+    "fr": "À la une",
+    "en": "Featured",
+    "es": "Destacado",
+    "ar": "أبرز المواضيع",
+    "zh-CN": "焦点资讯"
+  },
+  "Dernières actualités": {
+    "fr": "Dernières actualités",
+    "en": "Latest news",
+    "es": "Últimas noticias",
+    "ar": "آخر الأخبار",
+    "zh-CN": "最新资讯"
+  },
+  "Voir plus d’actualités": {
+    "fr": "Voir plus d’actualités",
+    "en": "See more news",
+    "es": "Ver más noticias",
+    "ar": "عرض المزيد من الأخبار",
+    "zh-CN": "查看更多资讯"
+  },
+  "Aucune actualité ne correspond à ces critères.": {
+    "fr": "Aucune actualité ne correspond à ces critères.",
+    "en": "No news matches these criteria.",
+    "es": "Ninguna noticia coincide con estos criterios.",
+    "ar": "لا توجد أخبار تطابق هذه المعايير.",
+    "zh-CN": "没有符合这些条件的资讯。"
+  },
+  "Modifiez votre recherche ou réinitialisez les filtres.": {
+    "fr": "Modifiez votre recherche ou réinitialisez les filtres.",
+    "en": "Change your search or reset the filters.",
+    "es": "Cambie su búsqueda o restablezca los filtros.",
+    "ar": "عدّل البحث أو أعد ضبط عوامل التصفية.",
+    "zh-CN": "请修改搜索条件或重置筛选。"
+  },
+  "Gérer les brouillons et les archives": {
+    "fr": "Gérer les brouillons et les archives",
+    "en": "Manage drafts and archives",
+    "es": "Gestionar borradores y archivos",
+    "ar": "إدارة المسودات والأرشيف",
+    "zh-CN": "管理草稿和归档"
+  },
+  "Veille juridique": {
+    "fr": "Veille juridique",
+    "en": "Legal updates",
+    "es": "Actualidad jurídica",
+    "ar": "المستجدات القانونية",
+    "zh-CN": "法律动态"
+  },
+  "Accords d’entreprise": {
+    "fr": "Accords d’entreprise",
+    "en": "Company agreements",
+    "es": "Acuerdos de empresa",
+    "ar": "اتفاقيات الشركة",
+    "zh-CN": "企业协议"
+  },
+  "Dialogue social": {
+    "fr": "Dialogue social",
+    "en": "Social dialogue",
+    "es": "Diálogo social",
+    "ar": "الحوار الاجتماعي",
+    "zh-CN": "劳资对话"
+  },
+  "QVCT": {
+    "fr": "QVCT",
+    "en": "Quality of working life and conditions",
+    "es": "Calidad de vida y condiciones de trabajo",
+    "ar": "جودة الحياة وظروف العمل",
+    "zh-CN": "工作生活质量与工作条件"
+  },
+  "Consulter la formation →": {
+    "fr": "Consulter la formation →",
+    "en": "View training →",
+    "es": "Consultar la formación →",
+    "ar": "عرض التدريب ←",
+    "zh-CN": "查看培训 →"
+  },
+  "Déposez le justificatif et attendez sa confirmation avant l’envoi.": {
+    "fr": "Déposez le justificatif et attendez sa confirmation avant l’envoi.",
+    "en": "Upload the supporting document and wait for confirmation before submitting.",
+    "es": "Suba el justificante y espere su confirmación antes de enviar.",
+    "ar": "ارفع المستند الداعم وانتظر تأكيده قبل الإرسال.",
+    "zh-CN": "请上传证明文件并等待确认后再提交。"
+  },
+  "Enregistrez le candidat, puis déposez son CV dans le dossier qui s’ouvrira. Le fichier est conservé dans un stockage privé.": {
+    "fr": "Enregistrez le candidat, puis déposez son CV dans le dossier qui s’ouvrira. Le fichier est conservé dans un stockage privé.",
+    "en": "Save the candidate, then upload their CV in the dossier that opens. The file is stored privately.",
+    "es": "Guarde el candidato y suba su CV en el expediente que se abra. El archivo se conserva en almacenamiento privado.",
+    "ar": "احفظ المرشح ثم ارفع سيرته الذاتية في الملف الذي يُفتح. يُحفظ المستند في تخزين خاص.",
+    "zh-CN": "保存候选人，然后在打开的档案中上传简历。文件存储在私有空间。"
+  },
+  "Dernier dépôt": {
+    "fr": "Dernier dépôt",
+    "en": "Latest upload",
+    "es": "Última carga",
+    "ar": "آخر إيداع",
+    "zh-CN": "最近上传"
+  },
+  "CV et documents privés": {
+    "fr": "CV et documents privés",
+    "en": "CV and private documents",
+    "es": "CV y documentos privados",
+    "ar": "السيرة الذاتية والمستندات الخاصة",
+    "zh-CN": "简历与私有文件"
+  },
+  "Aucun CV enregistré dans ce dossier.": {
+    "fr": "Aucun CV enregistré dans ce dossier.",
+    "en": "No CV is saved in this dossier.",
+    "es": "No hay CV guardado en este expediente.",
+    "ar": "لا توجد سيرة ذاتية محفوظة في هذا الملف.",
+    "zh-CN": "此档案尚无已保存的简历。"
+  },
+  "Enregistrer la nouvelle version du CV": {
+    "fr": "Enregistrer la nouvelle version du CV",
+    "en": "Save the new CV version",
+    "es": "Guardar la nueva versión del CV",
+    "ar": "حفظ النسخة الجديدة من السيرة الذاتية",
+    "zh-CN": "保存新版简历"
+  },
+  "Enregistrer le CV": {
+    "fr": "Enregistrer le CV",
+    "en": "Save the CV",
+    "es": "Guardar el CV",
+    "ar": "حفظ السيرة الذاتية",
+    "zh-CN": "保存简历"
+  },
+  "Une nouvelle version conserve le dépôt précédent dans l’historique du dossier.": {
+    "fr": "Une nouvelle version conserve le dépôt précédent dans l’historique du dossier.",
+    "en": "A new version keeps the previous upload in the dossier history.",
+    "es": "La nueva versión conserva la carga anterior en el historial del expediente.",
+    "ar": "تحتفظ النسخة الجديدة بالإيداع السابق في سجل الملف.",
+    "zh-CN": "上传新版本后，旧版本仍保留在档案历史中。"
+  },
+  "Sélectionnez le fichier, puis déposez-le. Sa sélection seule ne l’enregistre pas.": {
+    "fr": "Sélectionnez le fichier, puis déposez-le. Sa sélection seule ne l’enregistre pas.",
+    "en": "Select the file, then upload it. Selecting it alone does not save it.",
+    "es": "Seleccione el archivo y súbalo. Seleccionarlo no lo guarda.",
+    "ar": "اختر الملف ثم ارفعه. اختياره وحده لا يحفظه.",
+    "zh-CN": "请选择文件并上传，仅选择文件不会保存。"
+  },
+  "Fichier enregistré et vérifié : {name}": {
+    "fr": "Fichier enregistré et vérifié : {name}",
+    "en": "File saved and verified: {name}",
+    "es": "Archivo guardado y verificado: {name}",
+    "ar": "تم حفظ الملف والتحقق منه: {name}",
+    "zh-CN": "文件已保存并验证：{name}"
+  },
+  "Envoi et vérification du fichier en cours…": {
+    "fr": "Envoi et vérification du fichier en cours…",
+    "en": "Uploading and verifying the file…",
+    "es": "Enviando y verificando el archivo…",
+    "ar": "جارٍ رفع الملف والتحقق منه…",
+    "zh-CN": "正在上传并验证文件…"
+  },
+  "Choisissez un fichier non vide de 4 Mo maximum.": {
+    "fr": "Choisissez un fichier non vide de 4 Mo maximum.",
+    "en": "Choose a non-empty file up to 4 MB.",
+    "es": "Elija un archivo no vacío de hasta 4 MB.",
+    "ar": "اختر ملفًا غير فارغ لا يتجاوز 4 ميغابايت.",
+    "zh-CN": "请选择不超过4 MB的非空文件。"
+  },
+  "Envoi en cours…": {
+    "fr": "Envoi en cours…",
+    "en": "Uploading…",
+    "es": "Enviando…",
+    "ar": "جارٍ الرفع…",
+    "zh-CN": "正在上传…"
+  },
+  "· du": {
+    "fr": "· du",
+    "en": "· from",
+    "es": "· desde",
+    "ar": "· من",
+    "zh-CN": "· 自"
+  },
+  "Piloter les données RH": {
+    "fr": "Piloter les données RH",
+    "en": "Manage HR data",
+    "es": "Gestionar los datos de RR. HH.",
+    "ar": "إدارة بيانات الموارد البشرية",
+    "zh-CN": "管理人力资源数据"
+  },
+  "Construire et interpréter des indicateurs RH fiables.": {
+    "fr": "Construire et interpréter des indicateurs RH fiables.",
+    "en": "Build and interpret reliable HR indicators.",
+    "es": "Construir e interpretar indicadores fiables de RR. HH.",
+    "ar": "بناء مؤشرات موثوقة للموارد البشرية وتفسيرها.",
+    "zh-CN": "构建并解读可靠的人力资源指标。"
+  },
+  "Atelier pédagogique sur la qualité des données et la construction de tableaux de bord.": {
+    "fr": "Atelier pédagogique sur la qualité des données et la construction de tableaux de bord.",
+    "en": "Learning workshop on data quality and dashboard design.",
+    "es": "Taller didáctico sobre calidad de datos y diseño de paneles.",
+    "ar": "ورشة تعليمية حول جودة البيانات وبناء لوحات المتابعة.",
+    "zh-CN": "关于数据质量和仪表板构建的教学研讨。"
+  },
+  "SIRH": {
+    "fr": "SIRH",
+    "en": "HR information systems",
+    "es": "Sistemas de información de RR. HH.",
+    "ar": "نظم معلومات الموارد البشرية",
+    "zh-CN": "人力资源信息系统"
+  },
+  "Formation à la fonction Ressources Humaines": {
+    "fr": "Formation à la fonction Ressources Humaines",
+    "en": "Training for the HR function",
+    "es": "Formación para la función de Recursos Humanos",
+    "ar": "التدريب على وظيفة الموارد البشرية",
+    "zh-CN": "人力资源职能培训"
+  },
+  "Développer des repères en gestion RH, droit du travail et relations sociales.": {
+    "fr": "Développer des repères en gestion RH, droit du travail et relations sociales.",
+    "en": "Develop a grounding in HR management, labour law and employee relations.",
+    "es": "Adquirir conocimientos de gestión de RR. HH., derecho laboral y relaciones sociales.",
+    "ar": "اكتساب أسس في إدارة الموارد البشرية وقانون العمل والعلاقات الاجتماعية.",
+    "zh-CN": "掌握人力资源管理、劳动法与劳资关系基础。"
+  },
+  "Ressources humaines": {
+    "fr": "Ressources humaines",
+    "en": "Human resources",
+    "es": "Recursos humanos",
+    "ar": "الموارد البشرية",
+    "zh-CN": "人力资源"
+  },
+  "Excel perfectionnement": {
+    "fr": "Excel perfectionnement",
+    "en": "Advanced Excel",
+    "es": "Excel avanzado",
+    "ar": "إكسل متقدم",
+    "zh-CN": "Excel进阶"
+  },
+  "Organiser et analyser un jeu de données de gestion.": {
+    "fr": "Organiser et analyser un jeu de données de gestion.",
+    "en": "Organise and analyse a management dataset.",
+    "es": "Organizar y analizar un conjunto de datos de gestión.",
+    "ar": "تنظيم مجموعة بيانات إدارية وتحليلها.",
+    "zh-CN": "整理并分析管理数据集。"
+  },
+  "Bureautique": {
+    "fr": "Bureautique",
+    "en": "Office tools",
+    "es": "Ofimática",
+    "ar": "التطبيقات المكتبية",
+    "zh-CN": "办公应用"
+  },
+  "Prévenir les risques et protéger les données": {
+    "fr": "Prévenir les risques et protéger les données",
+    "en": "Prevent risks and protect data",
+    "es": "Prevenir riesgos y proteger datos",
+    "ar": "الوقاية من المخاطر وحماية البيانات",
+    "zh-CN": "预防风险并保护数据"
+  },
+  "Identifier les risques et appliquer les règles internes de protection des données.": {
+    "fr": "Identifier les risques et appliquer les règles internes de protection des données.",
+    "en": "Identify risks and apply internal data protection rules.",
+    "es": "Identificar riesgos y aplicar las normas internas de protección de datos.",
+    "ar": "تحديد المخاطر وتطبيق قواعد حماية البيانات الداخلية.",
+    "zh-CN": "识别风险并落实内部数据保护规则。"
+  },
+  "Prévention": {
+    "fr": "Prévention",
+    "en": "Prevention",
+    "es": "Prevención",
+    "ar": "الوقاية",
+    "zh-CN": "预防"
+  },
+  "RGPD : protéger les données RH": {
+    "fr": "RGPD : protéger les données RH",
+    "en": "GDPR: protect HR data",
+    "es": "RGPD: proteger los datos de RR. HH.",
+    "ar": "اللائحة العامة لحماية البيانات: حماية بيانات الموارد البشرية",
+    "zh-CN": "GDPR：保护人力资源数据"
+  },
+  "Repérer les données personnelles, limiter les accès et traiter un incident.": {
+    "fr": "Repérer les données personnelles, limiter les accès et traiter un incident.",
+    "en": "Identify personal data, restrict access and handle an incident.",
+    "es": "Identificar datos personales, limitar accesos y gestionar un incidente.",
+    "ar": "تحديد البيانات الشخصية وتقييد الوصول ومعالجة الحوادث.",
+    "zh-CN": "识别个人数据、限制访问并处理事件。"
+  },
+  "Conformité": {
+    "fr": "Conformité",
+    "en": "Compliance",
+    "es": "Cumplimiento",
+    "ar": "الامتثال",
+    "zh-CN": "合规"
+  },
+  "Cybersécurité : les réflexes du quotidien": {
+    "fr": "Cybersécurité : les réflexes du quotidien",
+    "en": "Cybersecurity: everyday habits",
+    "es": "Ciberseguridad: hábitos cotidianos",
+    "ar": "الأمن السيبراني: ممارسات يومية",
+    "zh-CN": "网络安全：日常防护习惯"
+  },
+  "Reconnaître le phishing, sécuriser les accès et signaler une anomalie.": {
+    "fr": "Reconnaître le phishing, sécuriser les accès et signaler une anomalie.",
+    "en": "Recognise phishing, secure access and report anomalies.",
+    "es": "Reconocer el phishing, proteger los accesos y comunicar anomalías.",
+    "ar": "التعرف على التصيد وتأمين الوصول والإبلاغ عن الحالات غير المعتادة.",
+    "zh-CN": "识别网络钓鱼、保障访问安全并报告异常。"
+  },
+  "Sécurité": {
+    "fr": "Sécurité",
+    "en": "Security",
+    "es": "Seguridad",
+    "ar": "الأمن",
+    "zh-CN": "安全"
+  },
+  "Confidentialité des informations professionnelles": {
+    "fr": "Confidentialité des informations professionnelles",
+    "en": "Confidentiality of workplace information",
+    "es": "Confidencialidad de la información profesional",
+    "ar": "سرية المعلومات المهنية",
+    "zh-CN": "职业信息保密"
+  },
+  "Classer les informations et choisir les canaux de partage adaptés.": {
+    "fr": "Classer les informations et choisir les canaux de partage adaptés.",
+    "en": "Classify information and choose appropriate sharing channels.",
+    "es": "Clasificar la información y elegir canales de comunicación adecuados.",
+    "ar": "تصنيف المعلومات واختيار قنوات المشاركة المناسبة.",
+    "zh-CN": "对信息分类并选择适当的共享渠道。"
+  },
+  "Prévenir les risques psychosociaux": {
+    "fr": "Prévenir les risques psychosociaux",
+    "en": "Prevent psychosocial risks",
+    "es": "Prevenir riesgos psicosociales",
+    "ar": "الوقاية من المخاطر النفسية والاجتماعية",
+    "zh-CN": "预防心理社会风险"
+  },
+  "Identifier les signaux et orienter vers les acteurs de prévention.": {
+    "fr": "Identifier les signaux et orienter vers les acteurs de prévention.",
+    "en": "Identify warning signs and refer to prevention professionals.",
+    "es": "Identificar señales y orientar hacia los profesionales de prevención.",
+    "ar": "تحديد المؤشرات والتوجيه إلى المختصين بالوقاية.",
+    "zh-CN": "识别信号并转介至预防工作人员。"
+  },
+  "Santé et prévention": {
+    "fr": "Santé et prévention",
+    "en": "Health and prevention",
+    "es": "Salud y prevención",
+    "ar": "الصحة والوقاية",
+    "zh-CN": "健康与预防"
+  },
+  "Excel : consolider les fondamentaux": {
+    "fr": "Excel : consolider les fondamentaux",
+    "en": "Excel: strengthen the basics",
+    "es": "Excel: consolidar los fundamentos",
+    "ar": "إكسل: تعزيز الأساسيات",
+    "zh-CN": "Excel：巩固基础"
+  },
+  "Organiser des données et utiliser les fonctions courantes.": {
+    "fr": "Organiser des données et utiliser les fonctions courantes.",
+    "en": "Organise data and use common functions.",
+    "es": "Organizar datos y utilizar funciones habituales.",
+    "ar": "تنظيم البيانات واستخدام الدوال الشائعة.",
+    "zh-CN": "整理数据并使用常用函数。"
+  },
+  "Excel : tableaux croisés dynamiques": {
+    "fr": "Excel : tableaux croisés dynamiques",
+    "en": "Excel: pivot tables",
+    "es": "Excel: tablas dinámicas",
+    "ar": "إكسل: الجداول المحورية",
+    "zh-CN": "Excel：数据透视表"
+  },
+  "Concevoir des analyses fiables et actualisables.": {
+    "fr": "Concevoir des analyses fiables et actualisables.",
+    "en": "Design reliable analyses that can be updated.",
+    "es": "Diseñar análisis fiables y actualizables.",
+    "ar": "تصميم تحليلات موثوقة قابلة للتحديث.",
+    "zh-CN": "设计可靠且可更新的分析。"
+  },
+  "Power BI : créer un tableau de bord RH": {
+    "fr": "Power BI : créer un tableau de bord RH",
+    "en": "Power BI: build an HR dashboard",
+    "es": "Power BI: crear un panel de RR. HH.",
+    "ar": "باور بي آي: إنشاء لوحة متابعة للموارد البشرية",
+    "zh-CN": "Power BI：创建人力资源仪表板"
+  },
+  "Construire des indicateurs et expliquer leurs limites.": {
+    "fr": "Construire des indicateurs et expliquer leurs limites.",
+    "en": "Build indicators and explain their limitations.",
+    "es": "Construir indicadores y explicar sus límites.",
+    "ar": "بناء المؤشرات وشرح حدودها.",
+    "zh-CN": "构建指标并说明其局限。"
+  },
+  "Données RH": {
+    "fr": "Données RH",
+    "en": "HR data",
+    "es": "Datos de RR. HH.",
+    "ar": "بيانات الموارد البشرية",
+    "zh-CN": "人力资源数据"
+  },
+  "Qualité et gouvernance des données RH": {
+    "fr": "Qualité et gouvernance des données RH",
+    "en": "HR data quality and governance",
+    "es": "Calidad y gobernanza de los datos de RR. HH.",
+    "ar": "جودة بيانات الموارد البشرية وحوكمتها",
+    "zh-CN": "人力资源数据质量与治理"
+  },
+  "Contrôler les doublons, documenter les sources et tracer les corrections.": {
+    "fr": "Contrôler les doublons, documenter les sources et tracer les corrections.",
+    "en": "Check duplicates, document sources and track corrections.",
+    "es": "Controlar duplicados, documentar fuentes y registrar correcciones.",
+    "ar": "التحقق من التكرار وتوثيق المصادر وتتبع التصحيحات.",
+    "zh-CN": "检查重复项、记录来源并追踪修正。"
+  },
+  "Management : prendre sa première équipe": {
+    "fr": "Management : prendre sa première équipe",
+    "en": "Management: leading your first team",
+    "es": "Gestión: dirigir su primer equipo",
+    "ar": "الإدارة: قيادة فريقك الأول",
+    "zh-CN": "管理：首次带领团队"
+  },
+  "Clarifier les responsabilités et organiser les échanges.": {
+    "fr": "Clarifier les responsabilités et organiser les échanges.",
+    "en": "Clarify responsibilities and organise communication.",
+    "es": "Aclarar responsabilidades y organizar la comunicación.",
+    "ar": "توضيح المسؤوليات وتنظيم التواصل.",
+    "zh-CN": "明确职责并组织沟通。"
+  },
+  "Mener un entretien annuel constructif": {
+    "fr": "Mener un entretien annuel constructif",
+    "en": "Conduct a constructive annual review",
+    "es": "Realizar una evaluación anual constructiva",
+    "ar": "إجراء مقابلة سنوية بناءة",
+    "zh-CN": "开展建设性的年度面谈"
+  },
+  "Préparer le bilan, écouter et fixer des objectifs mesurables.": {
+    "fr": "Préparer le bilan, écouter et fixer des objectifs mesurables.",
+    "en": "Prepare the review, listen and set measurable goals.",
+    "es": "Preparar el balance, escuchar y fijar objetivos medibles.",
+    "ar": "إعداد التقييم والاستماع وتحديد أهداف قابلة للقياس.",
+    "zh-CN": "准备总结、倾听并设定可衡量的目标。"
+  },
+  "Donner et recevoir un feedback": {
+    "fr": "Donner et recevoir un feedback",
+    "en": "Give and receive feedback",
+    "es": "Dar y recibir comentarios",
+    "ar": "تقديم الملاحظات وتلقيها",
+    "zh-CN": "提供与接受反馈"
+  },
+  "Formuler un retour factuel et définir une suite concrète.": {
+    "fr": "Formuler un retour factuel et définir une suite concrète.",
+    "en": "Give factual feedback and define concrete next steps.",
+    "es": "Dar comentarios basados en hechos y definir pasos concretos.",
+    "ar": "تقديم ملاحظات واقعية وتحديد خطوات عملية لاحقة.",
+    "zh-CN": "给出基于事实的反馈并明确后续行动。"
+  },
+  "Communication": {
+    "fr": "Communication",
+    "en": "Communication",
+    "es": "Comunicación",
+    "ar": "التواصل",
+    "zh-CN": "沟通"
+  },
+  "Gérer les tensions en équipe": {
+    "fr": "Gérer les tensions en équipe",
+    "en": "Manage tensions within a team",
+    "es": "Gestionar tensiones en el equipo",
+    "ar": "إدارة التوترات داخل الفريق",
+    "zh-CN": "处理团队紧张关系"
+  },
+  "Distinguer les faits et les besoins pour rechercher un accord.": {
+    "fr": "Distinguer les faits et les besoins pour rechercher un accord.",
+    "en": "Distinguish facts and needs to work towards agreement.",
+    "es": "Distinguir hechos y necesidades para buscar un acuerdo.",
+    "ar": "التمييز بين الوقائع والاحتياجات للوصول إلى اتفاق.",
+    "zh-CN": "区分事实与需求以寻求共识。"
+  },
+  "Conduire un entretien de recrutement": {
+    "fr": "Conduire un entretien de recrutement",
+    "en": "Conduct a recruitment interview",
+    "es": "Realizar una entrevista de selección",
+    "ar": "إجراء مقابلة توظيف",
+    "zh-CN": "开展招聘面试"
+  },
+  "Structurer les questions et comparer les candidatures selon des critères partagés.": {
+    "fr": "Structurer les questions et comparer les candidatures selon des critères partagés.",
+    "en": "Structure questions and compare applications using shared criteria.",
+    "es": "Estructurar preguntas y comparar candidaturas con criterios compartidos.",
+    "ar": "تنظيم الأسئلة ومقارنة الترشيحات وفق معايير مشتركة.",
+    "zh-CN": "组织问题并依据共同标准比较申请。"
+  },
+  "Recruter sans discrimination": {
+    "fr": "Recruter sans discrimination",
+    "en": "Recruit without discrimination",
+    "es": "Contratar sin discriminación",
+    "ar": "التوظيف دون تمييز",
+    "zh-CN": "无歧视招聘"
+  },
+  "Identifier les biais et appliquer des critères liés au poste.": {
+    "fr": "Identifier les biais et appliquer des critères liés au poste.",
+    "en": "Identify bias and use job-related criteria.",
+    "es": "Identificar sesgos y aplicar criterios relacionados con el puesto.",
+    "ar": "تحديد التحيزات وتطبيق معايير مرتبطة بالوظيفة.",
+    "zh-CN": "识别偏见并使用与岗位相关的标准。"
+  },
+  "Construire un parcours d’intégration": {
+    "fr": "Construire un parcours d’intégration",
+    "en": "Design an onboarding journey",
+    "es": "Diseñar un proceso de incorporación",
+    "ar": "تصميم مسار للاندماج الوظيفي",
+    "zh-CN": "设计入职流程"
+  },
+  "Coordonner les étapes et recueillir le retour de la nouvelle recrue.": {
+    "fr": "Coordonner les étapes et recueillir le retour de la nouvelle recrue.",
+    "en": "Coordinate the stages and gather feedback from the new hire.",
+    "es": "Coordinar las etapas y recoger la opinión de la nueva incorporación.",
+    "ar": "تنسيق المراحل وجمع ملاحظات الموظف الجديد.",
+    "zh-CN": "协调各阶段并收集新员工反馈。"
+  },
+  "Paie : comprendre un bulletin": {
+    "fr": "Paie : comprendre un bulletin",
+    "en": "Payroll: understand a payslip",
+    "es": "Nómina: comprender un recibo de salario",
+    "ar": "الأجور: فهم قسيمة الراتب",
+    "zh-CN": "薪酬：理解工资单"
+  },
+  "Lire les rubriques et identifier les interlocuteurs compétents.": {
+    "fr": "Lire les rubriques et identifier les interlocuteurs compétents.",
+    "en": "Read the sections and identify the right contacts.",
+    "es": "Leer las secciones e identificar a los interlocutores competentes.",
+    "ar": "قراءة البنود وتحديد جهات الاتصال المختصة.",
+    "zh-CN": "阅读各栏目并识别相关联系人。"
+  },
+  "Gestion RH": {
+    "fr": "Gestion RH",
+    "en": "HR management",
+    "es": "Gestión de RR. HH.",
+    "ar": "إدارة الموارد البشرية",
+    "zh-CN": "人力资源管理"
+  },
+  "Administration du personnel : les échéances": {
+    "fr": "Administration du personnel : les échéances",
+    "en": "Personnel administration: key deadlines",
+    "es": "Administración de personal: vencimientos",
+    "ar": "إدارة شؤون الموظفين: المواعيد النهائية",
+    "zh-CN": "人事管理：重要期限"
+  },
+  "Organiser le suivi documentaire et les contrôles avant échéance.": {
+    "fr": "Organiser le suivi documentaire et les contrôles avant échéance.",
+    "en": "Organise document tracking and checks before deadlines.",
+    "es": "Organizar el seguimiento documental y los controles antes del vencimiento.",
+    "ar": "تنظيم متابعة المستندات والتحقق منها قبل المواعيد النهائية.",
+    "zh-CN": "组织文件跟踪并在到期前核查。"
+  },
+  "Piloter un projet SIRH": {
+    "fr": "Piloter un projet SIRH",
+    "en": "Lead an HRIS project",
+    "es": "Dirigir un proyecto SIRH",
+    "ar": "إدارة مشروع لنظام معلومات الموارد البشرية",
+    "zh-CN": "管理人力资源信息系统项目"
+  },
+  "Définir le besoin, préparer les tests et accompagner les utilisateurs.": {
+    "fr": "Définir le besoin, préparer les tests et accompagner les utilisateurs.",
+    "en": "Define requirements, prepare tests and support users.",
+    "es": "Definir necesidades, preparar pruebas y acompañar a los usuarios.",
+    "ar": "تحديد الاحتياجات وإعداد الاختبارات ودعم المستخدمين.",
+    "zh-CN": "确定需求、准备测试并支持用户。"
+  },
+  "Accompagner un changement d’outil": {
+    "fr": "Accompagner un changement d’outil",
+    "en": "Support a tool change",
+    "es": "Acompañar un cambio de herramienta",
+    "ar": "دعم الانتقال إلى أداة جديدة",
+    "zh-CN": "支持工具变更"
+  },
+  "Planifier les communications et recueillir les difficultés d’usage.": {
+    "fr": "Planifier les communications et recueillir les difficultés d’usage.",
+    "en": "Plan communication and collect usability issues.",
+    "es": "Planificar la comunicación y recoger dificultades de uso.",
+    "ar": "تخطيط التواصل وجمع صعوبات الاستخدام.",
+    "zh-CN": "规划沟通并收集使用困难。"
+  },
+  "Prévenir les troubles musculosquelettiques": {
+    "fr": "Prévenir les troubles musculosquelettiques",
+    "en": "Prevent musculoskeletal disorders",
+    "es": "Prevenir trastornos musculoesqueléticos",
+    "ar": "الوقاية من الاضطرابات العضلية الهيكلية",
+    "zh-CN": "预防肌肉骨骼疾病"
+  },
+  "Adapter les gestes et l’environnement de travail.": {
+    "fr": "Adapter les gestes et l’environnement de travail.",
+    "en": "Adapt movements and the working environment.",
+    "es": "Adaptar los movimientos y el entorno de trabajo.",
+    "ar": "تكييف الحركات وبيئة العمل.",
+    "zh-CN": "调整动作与工作环境。"
+  },
+  "Gestes de premiers secours : sensibilisation": {
+    "fr": "Gestes de premiers secours : sensibilisation",
+    "en": "First aid: awareness",
+    "es": "Primeros auxilios: sensibilización",
+    "ar": "الإسعافات الأولية: توعية",
+    "zh-CN": "急救知识普及"
+  },
+  "Connaître les conduites à tenir ; cette sensibilisation fictive ne délivre aucun titre officiel.": {
+    "fr": "Connaître les conduites à tenir ; cette sensibilisation fictive ne délivre aucun titre officiel.",
+    "en": "Know how to respond; this illustrative awareness course awards no official qualification.",
+    "es": "Conocer las actuaciones adecuadas; este curso ilustrativo no otorga ninguna titulación oficial.",
+    "ar": "معرفة كيفية التصرف؛ هذا التدريب التوضيحي لا يمنح أي شهادة رسمية.",
+    "zh-CN": "了解应对方法；本示例普及课程不授予任何正式资格。"
+  },
+  "Évacuation : les bons réflexes": {
+    "fr": "Évacuation : les bons réflexes",
+    "en": "Evacuation: the right actions",
+    "es": "Evacuación: buenas prácticas",
+    "ar": "الإخلاء: التصرفات السليمة",
+    "zh-CN": "疏散：正确应对"
+  },
+  "Repérer les consignes internes et les points de rassemblement.": {
+    "fr": "Repérer les consignes internes et les points de rassemblement.",
+    "en": "Identify internal instructions and assembly points.",
+    "es": "Identificar las instrucciones internas y los puntos de reunión.",
+    "ar": "التعرف على التعليمات الداخلية ونقاط التجمع.",
+    "zh-CN": "识别内部指示与集合地点。"
+  },
+  "Diversité et inclusion au quotidien": {
+    "fr": "Diversité et inclusion au quotidien",
+    "en": "Everyday diversity and inclusion",
+    "es": "Diversidad e inclusión en el día a día",
+    "ar": "التنوع والشمول في الحياة اليومية",
+    "zh-CN": "日常多样性与包容"
+  },
+  "Repérer les obstacles et adapter les pratiques d’équipe.": {
+    "fr": "Repérer les obstacles et adapter les pratiques d’équipe.",
+    "en": "Identify barriers and adapt team practices.",
+    "es": "Identificar obstáculos y adaptar las prácticas del equipo.",
+    "ar": "تحديد العوائق وتكييف ممارسات الفريق.",
+    "zh-CN": "识别障碍并调整团队做法。"
+  },
+  "Diversité": {
+    "fr": "Diversité",
+    "en": "Diversity",
+    "es": "Diversidad",
+    "ar": "التنوع",
+    "zh-CN": "多样性"
+  },
+  "Accueillir une personne en situation de handicap": {
+    "fr": "Accueillir une personne en situation de handicap",
+    "en": "Welcome a colleague with a disability",
+    "es": "Acoger a una persona con discapacidad",
+    "ar": "استقبال شخص من ذوي الإعاقة",
+    "zh-CN": "接纳残障同事"
+  },
+  "Préparer les adaptations avec les interlocuteurs habilités.": {
+    "fr": "Préparer les adaptations avec les interlocuteurs habilités.",
+    "en": "Prepare adjustments with authorised contacts.",
+    "es": "Preparar las adaptaciones con los interlocutores autorizados.",
+    "ar": "إعداد التعديلات مع الجهات المختصة.",
+    "zh-CN": "与授权联系人共同准备调整。"
+  },
+  "Égalité professionnelle : analyser les écarts": {
+    "fr": "Égalité professionnelle : analyser les écarts",
+    "en": "Workplace equality: analyse gaps",
+    "es": "Igualdad profesional: analizar diferencias",
+    "ar": "المساواة المهنية: تحليل الفجوات",
+    "zh-CN": "职场平等：分析差距"
+  },
+  "Construire une analyse descriptive et éviter les conclusions non étayées.": {
+    "fr": "Construire une analyse descriptive et éviter les conclusions non étayées.",
+    "en": "Build a descriptive analysis and avoid unsupported conclusions.",
+    "es": "Construir un análisis descriptivo y evitar conclusiones sin fundamento.",
+    "ar": "إعداد تحليل وصفي وتجنب الاستنتاجات غير المدعومة.",
+    "zh-CN": "开展描述性分析并避免无依据的结论。"
+  },
+  "Anglais professionnel : réunions et e-mails": {
+    "fr": "Anglais professionnel : réunions et e-mails",
+    "en": "Business English: meetings and emails",
+    "es": "Inglés profesional: reuniones y correos",
+    "ar": "الإنجليزية المهنية: الاجتماعات والبريد الإلكتروني",
+    "zh-CN": "商务英语：会议与邮件"
+  },
+  "Participer à un échange professionnel simple et rédiger un message clair.": {
+    "fr": "Participer à un échange professionnel simple et rédiger un message clair.",
+    "en": "Take part in a simple workplace discussion and write a clear message.",
+    "es": "Participar en un intercambio profesional sencillo y redactar un mensaje claro.",
+    "ar": "المشاركة في حوار مهني بسيط وكتابة رسالة واضحة.",
+    "zh-CN": "参与简单的工作交流并撰写清晰信息。"
+  },
+  "Français professionnel : écrits clairs": {
+    "fr": "Français professionnel : écrits clairs",
+    "en": "Professional French: clear writing",
+    "es": "Francés profesional: escritura clara",
+    "ar": "الفرنسية المهنية: كتابة واضحة",
+    "zh-CN": "职场法语：清晰写作"
+  },
+  "Structurer une demande et rendre un document accessible.": {
+    "fr": "Structurer une demande et rendre un document accessible.",
+    "en": "Structure a request and make a document accessible.",
+    "es": "Estructurar una solicitud y hacer accesible un documento.",
+    "ar": "تنظيم طلب وجعل المستند سهل الفهم.",
+    "zh-CN": "组织申请并提高文件可读性。"
+  },
+  "Organiser son temps et ses priorités": {
+    "fr": "Organiser son temps et ses priorités",
+    "en": "Organise time and priorities",
+    "es": "Organizar el tiempo y las prioridades",
+    "ar": "تنظيم الوقت والأولويات",
+    "zh-CN": "安排时间与优先事项"
+  },
+  "Planifier les tâches et expliciter les arbitrages.": {
+    "fr": "Planifier les tâches et expliciter les arbitrages.",
+    "en": "Plan tasks and make trade-offs explicit.",
+    "es": "Planificar tareas y explicar las prioridades elegidas.",
+    "ar": "تخطيط المهام وتوضيح المفاضلات.",
+    "zh-CN": "规划任务并明确取舍。"
+  },
+  "Animer une réunion participative": {
+    "fr": "Animer une réunion participative",
+    "en": "Lead a participative meeting",
+    "es": "Dirigir una reunión participativa",
+    "ar": "إدارة اجتماع تشاركي",
+    "zh-CN": "主持参与式会议"
+  },
+  "Préparer une décision et assurer le suivi des actions.": {
+    "fr": "Préparer une décision et assurer le suivi des actions.",
+    "en": "Prepare a decision and follow up on actions.",
+    "es": "Preparar una decisión y hacer seguimiento de las acciones.",
+    "ar": "الإعداد لاتخاذ قرار ومتابعة الإجراءات.",
+    "zh-CN": "准备决策并跟进行动。"
+  },
+  "Sobriété numérique au travail": {
+    "fr": "Sobriété numérique au travail",
+    "en": "Digital sufficiency at work",
+    "es": "Sobriedad digital en el trabajo",
+    "ar": "ترشيد الاستخدام الرقمي في العمل",
+    "zh-CN": "工作中的数字节制"
+  },
+  "Réduire les usages inutiles en préservant l’accessibilité et la qualité.": {
+    "fr": "Réduire les usages inutiles en préservant l’accessibilité et la qualité.",
+    "en": "Reduce unnecessary use while preserving accessibility and quality.",
+    "es": "Reducir los usos innecesarios manteniendo la accesibilidad y la calidad.",
+    "ar": "تقليل الاستخدامات غير الضرورية مع الحفاظ على سهولة الوصول والجودة.",
+    "zh-CN": "减少不必要的使用，同时保持可访问性与质量。"
+  },
+  "Langues": {
+    "fr": "Langues",
+    "en": "Languages",
+    "es": "Idiomas",
+    "ar": "اللغات",
+    "zh-CN": "语言"
+  },
+  "Efficacité professionnelle": {
+    "fr": "Efficacité professionnelle",
+    "en": "Professional effectiveness",
+    "es": "Eficacia profesional",
+    "ar": "الفعالية المهنية",
+    "zh-CN": "职业效能"
+  },
+  "Responsabilité sociétale": {
+    "fr": "Responsabilité sociétale",
+    "en": "Social responsibility",
+    "es": "Responsabilidad social",
+    "ar": "المسؤولية المجتمعية",
+    "zh-CN": "社会责任"
+  },
+  "Programme pédagogique": {
+    "fr": "Programme pédagogique",
+    "en": "Learning programme",
+    "es": "Programa didáctico",
+    "ar": "برنامج تعليمي",
+    "zh-CN": "教学项目"
+  },
+  "Atelier pédagogique consacré à la prévention et à la protection des données.": {
+    "fr": "Atelier pédagogique consacré à la prévention et à la protection des données.",
+    "en": "Learning workshop on prevention and data protection.",
+    "es": "Taller didáctico dedicado a la prevención y la protección de datos.",
+    "ar": "ورشة تعليمية حول الوقاية وحماية البيانات.",
+    "zh-CN": "关于预防与数据保护的教学研讨。"
+  },
+  "Vos outils pour consulter, préparer et organiser vos démarches RH.": {
+    "fr": "Vos outils pour consulter, préparer et organiser vos démarches RH.",
+    "en": "Your tools to view, prepare and organise HR requests.",
+    "es": "Sus herramientas para consultar, preparar y organizar trámites de RR. HH.",
+    "ar": "أدواتك للاطلاع على إجراءات الموارد البشرية وإعدادها وتنظيمها.",
+    "zh-CN": "用于查看、准备和组织人事事务的工具。"
+  },
+  "Votre espace de travail": {
+    "fr": "Votre espace de travail",
+    "en": "Your workspace",
+    "es": "Su espacio de trabajo",
+    "ar": "مساحة عملك",
+    "zh-CN": "您的工作空间"
+  },
+  "Les outils RH, réunis au même endroit.": {
+    "fr": "Les outils RH, réunis au même endroit.",
+    "en": "HR tools, all in one place.",
+    "es": "Las herramientas de RR. HH., en un mismo lugar.",
+    "ar": "أدوات الموارد البشرية في مكان واحد.",
+    "zh-CN": "人力资源工具汇聚一处。"
+  },
+  "L’assistant utilise vos données autorisées. Les moteurs externes sont signalés lorsqu’ils ne sont pas connectés.": {
+    "fr": "L’assistant utilise vos données autorisées. Les moteurs externes sont signalés lorsqu’ils ne sont pas connectés.",
+    "en": "The assistant uses only data you are authorised to access. External engines are marked when disconnected.",
+    "es": "El asistente utiliza los datos autorizados. Los motores externos indican si no están conectados.",
+    "ar": "يستخدم المساعد البيانات المسموح لك بالوصول إليها. ويُبيّن عدم اتصال المحركات الخارجية.",
+    "zh-CN": "助手仅使用您有权访问的数据。未连接的外部引擎会明确标示。"
+  },
+  "Santé au travail": {
+    "fr": "Santé au travail",
+    "en": "Occupational health",
+    "es": "Salud laboral",
+    "ar": "الصحة المهنية",
+    "zh-CN": "职业健康"
+  },
+  "Noria Santé": {
+    "fr": "Noria Santé",
+    "en": "Noria Santé",
+    "es": "Noria Santé",
+    "ar": "Noria Santé",
+    "zh-CN": "Noria Santé"
+  },
+  "Votre demande a été mise à jour.": {
+    "fr": "Votre demande a été mise à jour.",
+    "en": "Your request has been updated.",
+    "es": "Su solicitud se ha actualizado.",
+    "ar": "تم تحديث طلبك.",
+    "zh-CN": "您的申请已更新。"
+  },
+  "Une demande en attente ne constitue pas un rendez-vous confirmé. Le SPST n’est pas connecté : les confirmations, rappels et changements d’un rendez-vous réel ne sont pas synchronisés.": {
+    "fr": "Une demande en attente ne constitue pas un rendez-vous confirmé. Le SPST n’est pas connecté : les confirmations, rappels et changements d’un rendez-vous réel ne sont pas synchronisés.",
+    "en": "A pending request is not a confirmed appointment. The occupational health service (SPST) is not connected: real appointment confirmations, reminders and changes are not synchronised.",
+    "es": "Una solicitud pendiente no es una cita confirmada. El servicio de salud laboral (SPST) no está conectado: no se sincronizan confirmaciones, recordatorios ni cambios de citas reales.",
+    "ar": "الطلب المعلّق ليس موعدًا مؤكدًا. خدمة الصحة المهنية (SPST) غير متصلة؛ ولا تتم مزامنة تأكيدات المواعيد الحقيقية أو تذكيراتها أو تعديلاتها.",
+    "zh-CN": "待处理申请不等于已确认预约。职业健康服务（SPST）尚未连接，真实预约的确认、提醒与变更不会同步。"
+  },
+  "Aucune demande enregistrée": {
+    "fr": "Aucune demande enregistrée",
+    "en": "No request recorded",
+    "es": "Ninguna solicitud registrada",
+    "ar": "لا توجد طلبات مسجلة",
+    "zh-CN": "没有已登记申请"
+  },
+  "Préparer une demande →": {
+    "fr": "Préparer une demande →",
+    "en": "Prepare a request →",
+    "es": "Preparar una solicitud →",
+    "ar": "إعداد طلب ←",
+    "zh-CN": "准备申请 →"
+  },
+  "Demande du": {
+    "fr": "Demande du",
+    "en": "Request dated",
+    "es": "Solicitud del",
+    "ar": "طلب بتاريخ",
+    "zh-CN": "申请日期"
+  },
+  "· Référence": {
+    "fr": "· Référence",
+    "en": "· Reference",
+    "es": "· Referencia",
+    "ar": "· المرجع",
+    "zh-CN": "· 参考编号"
+  },
+  "Créneau confirmé": {
+    "fr": "Créneau confirmé",
+    "en": "Confirmed time slot",
+    "es": "Horario confirmado",
+    "ar": "الفترة الزمنية المؤكدة",
+    "zh-CN": "已确认时段"
+  },
+  "Confidentialité": {
+    "fr": "Confidentialité",
+    "en": "Confidentiality",
+    "es": "Confidencialidad",
+    "ar": "السرية",
+    "zh-CN": "保密"
+  },
+  "Demander une autre date": {
+    "fr": "Demander une autre date",
+    "en": "Request another date",
+    "es": "Solicitar otra fecha",
+    "ar": "طلب تاريخ آخر",
+    "zh-CN": "申请其他日期"
+  },
+  "Nouvelle préférence de date": {
+    "fr": "Nouvelle préférence de date",
+    "en": "New preferred date",
+    "es": "Nueva fecha preferida",
+    "ar": "التاريخ المفضل الجديد",
+    "zh-CN": "新的首选日期"
+  },
+  "Je confirme cette modification de ma demande personnelle.": {
+    "fr": "Je confirme cette modification de ma demande personnelle.",
+    "en": "I confirm this change to my personal request.",
+    "es": "Confirmo esta modificación de mi solicitud personal.",
+    "ar": "أؤكد هذا التعديل على طلبي الشخصي.",
+    "zh-CN": "我确认修改本人的申请。"
+  },
+  "Ces enregistrements proviennent de votre dossier administratif. Une date passée n’est pas utilisée pour déduire automatiquement qu’une visite a été réalisée.": {
+    "fr": "Ces enregistrements proviennent de votre dossier administratif. Une date passée n’est pas utilisée pour déduire automatiquement qu’une visite a été réalisée.",
+    "en": "These records come from your administrative dossier. A past date does not automatically mean a visit took place.",
+    "es": "Estos registros proceden de su expediente administrativo. Una fecha pasada no implica automáticamente que se haya realizado una visita.",
+    "ar": "هذه السجلات من ملفك الإداري. لا يُستنتج تلقائيًا من تاريخ سابق أن الزيارة قد أُجريت.",
+    "zh-CN": "这些记录来自您的行政档案。过去的日期不会被自动认定为已完成的检查。"
+  },
+  "Date enregistrée :": {
+    "fr": "Date enregistrée :",
+    "en": "Recorded date:",
+    "es": "Fecha registrada:",
+    "ar": "التاريخ المسجل:",
+    "zh-CN": "登记日期："
+  },
+  "Échéance renseignée :": {
+    "fr": "Échéance renseignée :",
+    "en": "Recorded deadline:",
+    "es": "Vencimiento registrado:",
+    "ar": "الموعد النهائي المسجل:",
+    "zh-CN": "已填写期限："
+  },
+  "Aucune visite administrative enregistrée dans votre dossier.": {
+    "fr": "Aucune visite administrative enregistrée dans votre dossier.",
+    "en": "No administrative visit record in your dossier.",
+    "es": "No hay ninguna visita administrativa registrada en su expediente.",
+    "ar": "لا توجد زيارة مسجلة إداريًا في ملفك.",
+    "zh-CN": "您的档案中没有已登记的行政检查记录。"
+  },
+  "Comprendre vos démarches": {
+    "fr": "Comprendre vos démarches",
+    "en": "Understand the process",
+    "es": "Comprender los trámites",
+    "ar": "فهم الإجراءات",
+    "zh-CN": "了解办理流程"
+  },
+  "Le SPST et le professionnel de santé confirment les disponibilités et le rendez-vous. L’enregistrement dans Noria ne réserve aucun créneau et n’envoie actuellement aucun message à un service externe.": {
+    "fr": "Le SPST et le professionnel de santé confirment les disponibilités et le rendez-vous. L’enregistrement dans Noria ne réserve aucun créneau et n’envoie actuellement aucun message à un service externe.",
+    "en": "The SPST and health professional confirm availability and the appointment. Recording a request in Noria does not reserve a time slot or currently send any message to an external service.",
+    "es": "El SPST y el profesional sanitario confirman la disponibilidad y la cita. Registrar una solicitud en Noria no reserva horarios ni envía actualmente mensajes a servicios externos.",
+    "ar": "تؤكد خدمة SPST والمختص الصحي التوافر والموعد. تسجيل الطلب في Noria لا يحجز أي فترة زمنية ولا يرسل حاليًا رسالة إلى خدمة خارجية.",
+    "zh-CN": "可用时间和预约由SPST及医护人员确认。在Noria中登记不会预留时段，也不会向外部服务发送消息。"
+  },
+  "Quelles données sont conservées ?": {
+    "fr": "Quelles données sont conservées ?",
+    "en": "What data is stored?",
+    "es": "¿Qué datos se conservan?",
+    "ar": "ما البيانات المحفوظة؟",
+    "zh-CN": "保存哪些数据？"
+  },
+  "Le type de demande, les références, dates et états administratifs nécessaires. Ne saisissez aucun diagnostic, symptôme, traitement ou compte rendu médical dans le SIRH.": {
+    "fr": "Le type de demande, les références, dates et états administratifs nécessaires. Ne saisissez aucun diagnostic, symptôme, traitement ou compte rendu médical dans le SIRH.",
+    "en": "The request type, references, dates and necessary administrative states. Do not enter diagnoses, symptoms, treatments or medical reports in the HRIS.",
+    "es": "El tipo de solicitud, referencias, fechas y estados administrativos necesarios. No introduzca diagnósticos, síntomas, tratamientos ni informes médicos en el SIRH.",
+    "ar": "نوع الطلب والمراجع والتواريخ والحالات الإدارية اللازمة. لا تُدخل أي تشخيص أو أعراض أو علاج أو تقرير طبي في نظام الموارد البشرية.",
+    "zh-CN": "保存申请类型、参考编号、日期及必要的行政状态。请勿在人事系统中输入诊断、症状、治疗或医疗报告。"
+  },
+  "Comment engager une démarche personnelle ?": {
+    "fr": "Comment engager une démarche personnelle ?",
+    "en": "How do I start a personal request?",
+    "es": "¿Cómo iniciar un trámite personal?",
+    "ar": "كيف أبدأ إجراءً شخصيًا؟",
+    "zh-CN": "如何办理个人事务？"
+  },
+  "Contactez directement votre SPST pour vos échanges confidentiels. Ses coordonnées et son agenda ne sont pas configurés dans cet espace. Les demandes personnelles de pré-reprise ou à votre initiative ne sont pas rendues visibles dans le suivi employeur Noria. Le SPST détermine le circuit de communication applicable à votre situation.": {
+    "fr": "Contactez directement votre SPST pour vos échanges confidentiels. Ses coordonnées et son agenda ne sont pas configurés dans cet espace. Les demandes personnelles de pré-reprise ou à votre initiative ne sont pas rendues visibles dans le suivi employeur Noria. Le SPST détermine le circuit de communication applicable à votre situation.",
+    "en": "Contact your SPST directly for confidential discussions. Its contact details and calendar are not configured here. Personal pre-return requests or requests made on your initiative are not visible in Noria’s employer tracking. The SPST determines the communication process for your situation.",
+    "es": "Contacte directamente con su SPST para intercambios confidenciales. Sus datos y agenda no están configurados aquí. Las solicitudes personales de preincorporación o por iniciativa propia no aparecen en el seguimiento del empleador en Noria. El SPST determina el circuito de comunicación aplicable.",
+    "ar": "تواصل مباشرة مع خدمة SPST للمحادثات السرية. بيانات الاتصال وجدول المواعيد غير مهيأين هنا. لا تظهر طلبات ما قبل العودة الشخصية أو الطلبات بمبادرتك في متابعة صاحب العمل في Noria. تحدد خدمة SPST آلية التواصل المناسبة لحالتك.",
+    "zh-CN": "保密事宜请直接联系SPST。此处未配置其联系方式和日程。个人提出的复工前检查或自主申请不会显示在Noria的雇主跟踪中。具体沟通流程由SPST根据您的情况确定。"
+  },
+  "Quelle visite correspond à ma situation ?": {
+    "fr": "Quelle visite correspond à ma situation ?",
+    "en": "Which visit suits my situation?",
+    "es": "¿Qué visita corresponde a mi situación?",
+    "ar": "أي زيارة تناسب حالتي؟",
+    "zh-CN": "哪种检查适用于我的情况？"
+  },
+  "Le SPST détermine le motif, les conditions et le délai applicables. Les cinq cartes sont des points d’entrée administratifs, pas un avis médical.": {
+    "fr": "Le SPST détermine le motif, les conditions et le délai applicables. Les cinq cartes sont des points d’entrée administratifs, pas un avis médical.",
+    "en": "The SPST determines the applicable purpose, conditions and timing. The five cards are administrative entry points, not medical advice.",
+    "es": "El SPST determina el motivo, las condiciones y los plazos. Las cinco tarjetas son accesos administrativos, no un dictamen médico.",
+    "ar": "تحدد خدمة SPST الغرض والشروط والمهلة المناسبة. البطاقات الخمس مداخل إدارية وليست رأيًا طبيًا.",
+    "zh-CN": "检查目的、条件与期限由SPST确定。五张卡片仅为行政办理入口，不构成医疗意见。"
+  },
+  "Consulter les informations du ministère du Travail ↗": {
+    "fr": "Consulter les informations du ministère du Travail ↗",
+    "en": "View Ministry of Labour information ↗",
+    "es": "Consultar información del Ministerio de Trabajo ↗",
+    "ar": "الاطلاع على معلومات وزارة العمل ↗",
+    "zh-CN": "查看劳动部信息 ↗"
+  },
+  "non connecté.": {
+    "fr": "non connecté.",
+    "en": "not connected.",
+    "es": "no conectado.",
+    "ar": "غير متصل.",
+    "zh-CN": "尚未连接。"
+  },
+  "est indisponible. Vous pouvez préparer, importer, éditer, copier et exporter vos propres textes. Aucune donnée n’est transmise à une IA.": {
+    "fr": "est indisponible. Vous pouvez préparer, importer, éditer, copier et exporter vos propres textes. Aucune donnée n’est transmise à une IA.",
+    "en": "is unavailable. You can prepare, import, edit, copy and export your own texts. No data is sent to an AI.",
+    "es": "no está disponible. Puede preparar, importar, editar, copiar y exportar sus propios textos. No se transmite ningún dato a una IA.",
+    "ar": "غير متاح. يمكنك إعداد نصوصك واستيرادها وتحريرها ونسخها وتصديرها. لا تُرسل أي بيانات إلى ذكاء اصطناعي.",
+    "zh-CN": "暂不可用。您可以准备、导入、编辑、复制和导出自己的文本。不会向人工智能传输数据。"
+  },
+  "Action souhaitée": {
+    "fr": "Action souhaitée",
+    "en": "Desired action",
+    "es": "Acción deseada",
+    "ar": "الإجراء المطلوب",
+    "zh-CN": "所需操作"
+  },
+  "Détaillée": {
+    "fr": "Détaillée",
+    "en": "Detailed",
+    "es": "Detallada",
+    "ar": "مفصلة",
+    "zh-CN": "详细"
+  },
+  "/ 20 000 caractères": {
+    "fr": "/ 20 000 caractères",
+    "en": "/ 20,000 characters",
+    "es": "/ 20.000 caracteres",
+    "ar": "/ ٢٠٬٠٠٠ حرف",
+    "zh-CN": "/ 20,000字符"
+  },
+  "Aucun résultat IA n’a été produit. Vous pouvez préparer manuellement cette zone.": {
+    "fr": "Aucun résultat IA n’a été produit. Vous pouvez préparer manuellement cette zone.",
+    "en": "No AI result was produced. You can complete this area manually.",
+    "es": "No se ha generado ningún resultado de IA. Puede completar esta zona manualmente.",
+    "ar": "لم تُنتج أي نتيجة بالذكاء الاصطناعي. يمكنك إعداد هذا القسم يدويًا.",
+    "zh-CN": "未生成人工智能结果。您可以手动填写此区域。"
+  },
+  "Résultat éditable": {
+    "fr": "Résultat éditable",
+    "en": "Editable result",
+    "es": "Resultado editable",
+    "ar": "نتيجة قابلة للتحرير",
+    "zh-CN": "可编辑结果"
+  },
+  "Transférer vers Traduction IA →": {
+    "fr": "Transférer vers Traduction IA →",
+    "en": "Transfer to AI Translation →",
+    "es": "Transferir a Traducción IA →",
+    "ar": "نقل إلى الترجمة بالذكاء الاصطناعي ←",
+    "zh-CN": "转至人工智能翻译 →"
+  },
+  "Ouvrir le document": {
+    "fr": "Ouvrir le document",
+    "en": "Open document",
+    "es": "Abrir el documento",
+    "ar": "فتح المستند",
+    "zh-CN": "打开文件"
+  },
+  "CV PDF, PNG ou JPEG, 4 Mo maximum": {
+    "fr": "CV PDF, PNG ou JPEG, 4 Mo maximum",
+    "en": "CV in PDF, PNG or JPEG, up to 4 MB",
+    "es": "CV en PDF, PNG o JPEG, máximo 4 MB",
+    "ar": "سيرة ذاتية بصيغة PDF أو PNG أو JPEG، حتى 4 ميغابايت",
+    "zh-CN": "PDF、PNG或JPEG格式简历，最大4 MB"
+  },
+  "Origine du dossier conservée dans le registre administratif.": {
+    "fr": "Origine du dossier conservée dans le registre administratif.",
+    "en": "Dossier origin retained in the administrative register.",
+    "es": "Origen del expediente conservado en el registro administrativo.",
+    "ar": "يُحفظ مصدر الملف في السجل الإداري.",
+    "zh-CN": "档案来源保留在行政登记中。"
+  },
+  "Créez une invitation privée pour l’adresse de connexion du dossier. Remettez le fichier uniquement à cette personne ; elle choisira son mot de passe.": {
+    "fr": "Créez une invitation privée pour l’adresse de connexion du dossier. Remettez le fichier uniquement à cette personne ; elle choisira son mot de passe.",
+    "en": "Create a private invitation for the dossier’s login address. Give the file only to that person; they will choose their password.",
+    "es": "Cree una invitación privada para la dirección de acceso del expediente. Entregue el archivo solo a esa persona; elegirá su contraseña.",
+    "ar": "أنشئ دعوة خاصة لعنوان تسجيل الدخول في الملف. سلّم الملف إلى الشخص المعني فقط؛ وسيختار كلمة مروره.",
+    "zh-CN": "为档案中的登录地址创建私人邀请。文件仅交给本人，由本人设置密码。"
+  },
+  "J’ai vérifié l’identité, l’adresse et le profil de ce dossier.": {
+    "fr": "J’ai vérifié l’identité, l’adresse et le profil de ce dossier.",
+    "en": "I have checked this dossier’s identity, address and profile.",
+    "es": "He comprobado la identidad, la dirección y el perfil del expediente.",
+    "ar": "تحققت من الهوية والعنوان والملف التعريفي لهذا الملف.",
+    "zh-CN": "我已核验此档案的身份、地址与权限配置。"
+  },
+  "Demandes de visite · Suivi administratif": {
+    "fr": "Demandes de visite · Suivi administratif",
+    "en": "Visit requests · Administrative tracking",
+    "es": "Solicitudes de visita · Seguimiento administrativo",
+    "ar": "طلبات الزيارة · المتابعة الإدارية",
+    "zh-CN": "检查申请·行政跟踪"
+  },
+  "Source commune avec Noria Santé. Les démarches personnelles confidentielles sont exclues par les règles de la base. Aucun agenda SPST connecté ; une préférence de date n’est pas un créneau confirmé.": {
+    "fr": "Source commune avec Noria Santé. Les démarches personnelles confidentielles sont exclues par les règles de la base. Aucun agenda SPST connecté ; une préférence de date n’est pas un créneau confirmé.",
+    "en": "Shared source with Noria Santé. Database rules exclude confidential personal requests. No SPST calendar is connected; a preferred date is not a confirmed time slot.",
+    "es": "Fuente compartida con Noria Santé. Las reglas de la base excluyen los trámites personales confidenciales. No hay agenda SPST conectada; una fecha preferida no es un horario confirmado.",
+    "ar": "مصدر مشترك مع Noria Santé. تستبعد قواعد القاعدة الطلبات الشخصية السرية. لا يوجد جدول SPST متصل؛ والتاريخ المفضل ليس موعدًا مؤكدًا.",
+    "zh-CN": "与Noria Santé共用数据来源。数据库规则排除个人保密申请。尚未连接SPST日程；首选日期不等于已确认时段。"
+  },
+  "Demande enregistrée, en attente du SPST": {
+    "fr": "Demande enregistrée, en attente du SPST",
+    "en": "Request recorded, awaiting SPST",
+    "es": "Solicitud registrada, pendiente del SPST",
+    "ar": "تم تسجيل الطلب بانتظار SPST",
+    "zh-CN": "申请已登记，等待SPST处理"
+  },
+  "Aucun rendez-vous n’est confirmé. Aucun créneau n’a été réservé.": {
+    "fr": "Aucun rendez-vous n’est confirmé. Aucun créneau n’a été réservé.",
+    "en": "No appointment is confirmed. No time slot has been reserved.",
+    "es": "No hay ninguna cita confirmada ni horario reservado.",
+    "ar": "لم يُؤكد أي موعد ولم تُحجز أي فترة زمنية.",
+    "zh-CN": "尚未确认任何预约，也未预留任何时段。"
+  },
+  "Référence de la demande": {
+    "fr": "Référence de la demande",
+    "en": "Request reference",
+    "es": "Referencia de la solicitud",
+    "ar": "مرجع الطلب",
+    "zh-CN": "申请参考编号"
+  },
+  "Le collaborateur retrouve cette demande dans son espace personnel. Les informations confidentielles ne sont pas transmises à l’employeur.": {
+    "fr": "Le collaborateur retrouve cette demande dans son espace personnel. Les informations confidentielles ne sont pas transmises à l’employeur.",
+    "en": "The employee can find this request in their personal space. Confidential information is not shared with the employer.",
+    "es": "El empleado encuentra la solicitud en su espacio personal. La información confidencial no se transmite al empleador.",
+    "ar": "يجد الموظف الطلب في مساحته الشخصية. ولا تُرسل المعلومات السرية إلى صاحب العمل.",
+    "zh-CN": "员工可在个人空间查看此申请。保密信息不会传递给雇主。"
+  },
+  "1 · Bénéficiaire et motif": {
+    "fr": "1 · Bénéficiaire et motif",
+    "en": "1 · Beneficiary and purpose",
+    "es": "1 · Beneficiario y motivo",
+    "ar": "١ · المستفيد والغرض",
+    "zh-CN": "1·受益人与目的"
+  },
+  "2 · Disponibilités SPST": {
+    "fr": "2 · Disponibilités SPST",
+    "en": "2 · SPST availability",
+    "es": "2 · Disponibilidad SPST",
+    "ar": "٢ · توافر SPST",
+    "zh-CN": "2·SPST可用时间"
+  },
+  "3 · Récapitulatif": {
+    "fr": "3 · Récapitulatif",
+    "en": "3 · Summary",
+    "es": "3 · Resumen",
+    "ar": "٣ · الملخص",
+    "zh-CN": "3·概览"
+  },
+  "Pour qui souhaitez-vous organiser une visite ?": {
+    "fr": "Pour qui souhaitez-vous organiser une visite ?",
+    "en": "Who would you like to arrange a visit for?",
+    "es": "¿Para quién desea organizar una visita?",
+    "ar": "لمن ترغب في تنظيم زيارة؟",
+    "zh-CN": "您希望为谁安排检查？"
+  },
+  "Rechercher dans mon périmètre": {
+    "fr": "Rechercher dans mon périmètre",
+    "en": "Search within my scope",
+    "es": "Buscar en mi ámbito",
+    "ar": "البحث ضمن نطاق صلاحيتي",
+    "zh-CN": "在我的权限范围内搜索"
+  },
+  "Sélectionner un collaborateur": {
+    "fr": "Sélectionner un collaborateur",
+    "en": "Select an employee",
+    "es": "Seleccionar un empleado",
+    "ar": "اختيار موظف",
+    "zh-CN": "选择员工"
+  },
+  "Choisissez le type de visite": {
+    "fr": "Choisissez le type de visite",
+    "en": "Choose the visit type",
+    "es": "Elija el tipo de visita",
+    "ar": "اختر نوع الزيارة",
+    "zh-CN": "选择检查类型"
+  },
+  "Démarche personnelle du collaborateur": {
+    "fr": "Démarche personnelle du collaborateur",
+    "en": "Employee’s personal request",
+    "es": "Trámite personal del empleado",
+    "ar": "إجراء شخصي للموظف",
+    "zh-CN": "员工个人申请"
+  },
+  "Disponibilités du service de santé": {
+    "fr": "Disponibilités du service de santé",
+    "en": "Health service availability",
+    "es": "Disponibilidad del servicio de salud",
+    "ar": "توافر خدمة الصحة",
+    "zh-CN": "健康服务可用时间"
+  },
+  "Aucun agenda SPST n’est connecté. Aucun centre, professionnel ou créneau disponible ne peut être proposé. Vous pouvez enregistrer une demande en attente, à transmettre directement au SPST.": {
+    "fr": "Aucun agenda SPST n’est connecté. Aucun centre, professionnel ou créneau disponible ne peut être proposé. Vous pouvez enregistrer une demande en attente, à transmettre directement au SPST.",
+    "en": "No SPST calendar is connected. No available centre, professional or time slot can be offered. You can record a pending request and send it directly to the SPST.",
+    "es": "No hay agenda SPST conectada. No se pueden ofrecer centros, profesionales ni horarios disponibles. Puede registrar una solicitud pendiente para remitirla directamente al SPST.",
+    "ar": "لا يوجد جدول SPST متصل. لا يمكن اقتراح مركز أو مختص أو فترة زمنية متاحة. يمكنك تسجيل طلب معلّق لإرساله مباشرة إلى SPST.",
+    "zh-CN": "尚未连接SPST日程，无法提供可用机构、专业人员或时段。您可登记待处理申请并直接交给SPST。"
+  },
+  "Préférence de date (facultative, ne réserve aucun créneau)": {
+    "fr": "Préférence de date (facultative, ne réserve aucun créneau)",
+    "en": "Preferred date (optional, does not reserve a slot)",
+    "es": "Fecha preferida (opcional, no reserva horario)",
+    "ar": "التاريخ المفضل (اختياري، لا يحجز موعدًا)",
+    "zh-CN": "首选日期（可选，不预留时段）"
+  },
+  "Récapitulatif de la demande": {
+    "fr": "Récapitulatif de la demande",
+    "en": "Request summary",
+    "es": "Resumen de la solicitud",
+    "ar": "ملخص الطلب",
+    "zh-CN": "申请概览"
+  },
+  "En attente du SPST · aucun créneau réservé": {
+    "fr": "En attente du SPST · aucun créneau réservé",
+    "en": "Awaiting SPST · no slot reserved",
+    "es": "Pendiente del SPST · sin horario reservado",
+    "ar": "بانتظار SPST · لم يُحجز موعد",
+    "zh-CN": "等待SPST·未预留时段"
+  },
+  "Vérifiez le bénéficiaire et le motif avant de continuer.": {
+    "fr": "Vérifiez le bénéficiaire et le motif avant de continuer.",
+    "en": "Check the beneficiary and purpose before continuing.",
+    "es": "Compruebe el beneficiario y el motivo antes de continuar.",
+    "ar": "تحقق من المستفيد والغرض قبل المتابعة.",
+    "zh-CN": "继续前请核对受益人与目的。"
+  },
+  "Vérifier ma demande →": {
+    "fr": "Vérifier ma demande →",
+    "en": "Review my request →",
+    "es": "Revisar mi solicitud →",
+    "ar": "مراجعة طلبي ←",
+    "zh-CN": "核对我的申请 →"
+  },
+  "Vérifiez avant d’enregistrer": {
+    "fr": "Vérifiez avant d’enregistrer",
+    "en": "Check before saving",
+    "es": "Compruebe antes de guardar",
+    "ar": "تحقق قبل الحفظ",
+    "zh-CN": "保存前核对"
+  },
+  "État à la création": {
+    "fr": "État à la création",
+    "en": "Initial state",
+    "es": "Estado al crear",
+    "ar": "الحالة عند الإنشاء",
+    "zh-CN": "创建时状态"
+  },
+  "En attente SPST · aucun rendez-vous confirmé": {
+    "fr": "En attente SPST · aucun rendez-vous confirmé",
+    "en": "Awaiting SPST · no appointment confirmed",
+    "es": "Pendiente del SPST · sin cita confirmada",
+    "ar": "بانتظار SPST · لا يوجد موعد مؤكد",
+    "zh-CN": "等待SPST·尚未确认预约"
+  },
+  "Je confirme cette demande au nom du bénéficiaire indiqué. Elle ne constitue pas une réservation.": {
+    "fr": "Je confirme cette demande au nom du bénéficiaire indiqué. Elle ne constitue pas une réservation.",
+    "en": "I confirm this request on behalf of the stated beneficiary. It is not a booking.",
+    "es": "Confirmo esta solicitud en nombre del beneficiario indicado. No constituye una reserva.",
+    "ar": "أؤكد هذا الطلب نيابةً عن المستفيد المذكور. وهو لا يشكل حجزًا.",
+    "zh-CN": "我以所列受益人名义确认此申请。该申请不构成预约。"
+  },
+  "Loi DDADUE : congés payés et arrêts maladie": {
+    "fr": "Loi DDADUE : congés payés et arrêts maladie",
+    "en": "DDADUE law: paid leave and sick leave",
+    "es": "Ley DDADUE: vacaciones pagadas y bajas por enfermedad",
+    "ar": "قانون DDADUE: الإجازات المدفوعة والإجازات المرضية",
+    "zh-CN": "DDADUE法：带薪休假与病假"
+  },
+  "Report des congés payés : suivre les droits et leurs échéances": {
+    "fr": "Report des congés payés : suivre les droits et leurs échéances",
+    "en": "Carrying over paid leave: track entitlements and deadlines",
+    "es": "Aplazamiento de vacaciones: seguimiento de derechos y plazos",
+    "ar": "ترحيل الإجازات المدفوعة: متابعة الحقوق والمواعيد",
+    "zh-CN": "带薪休假结转：跟踪权利与期限"
+  },
+  "Entretien de parcours professionnel : préparer les échanges": {
+    "fr": "Entretien de parcours professionnel : préparer les échanges",
+    "en": "Career development interview: prepare the discussion",
+    "es": "Entrevista de trayectoria profesional: preparar el diálogo",
+    "ar": "مقابلة المسار المهني: الإعداد للحوار",
+    "zh-CN": "职业发展面谈：做好交流准备"
+  },
+  "Télétravail : repères pour un cadre partagé": {
+    "fr": "Télétravail : repères pour un cadre partagé",
+    "en": "Remote work: guidelines for a shared framework",
+    "es": "Teletrabajo: referencias para un marco común",
+    "ar": "العمل عن بُعد: أسس إطار مشترك",
+    "zh-CN": "远程办公：共同规则的参考"
+  },
+  "Temps de travail et RTT : lire les règles applicables": {
+    "fr": "Temps de travail et RTT : lire les règles applicables",
+    "en": "Working time and RTT: understand the applicable rules",
+    "es": "Tiempo de trabajo y RTT: comprender las reglas aplicables",
+    "ar": "وقت العمل وأيام RTT: فهم القواعد المطبقة",
+    "zh-CN": "工作时间与RTT：了解适用规则"
+  },
+  "Intéressement et partage de la valeur : comprendre les documents": {
+    "fr": "Intéressement et partage de la valeur : comprendre les documents",
+    "en": "Profit-sharing and value-sharing: understand the documents",
+    "es": "Incentivos y reparto de valor: comprender los documentos",
+    "ar": "تقاسم الأرباح والقيمة: فهم المستندات",
+    "zh-CN": "利润激励与价值共享：理解相关文件"
+  },
+  "Égalité professionnelle : préparer un diagnostic partagé": {
+    "fr": "Égalité professionnelle : préparer un diagnostic partagé",
+    "en": "Workplace equality: prepare a shared assessment",
+    "es": "Igualdad profesional: preparar un diagnóstico compartido",
+    "ar": "المساواة المهنية: إعداد تشخيص مشترك",
+    "zh-CN": "职场平等：准备共同评估"
+  },
+  "Forfait mobilités durables : vérifier les conditions avant une demande": {
+    "fr": "Forfait mobilités durables : vérifier les conditions avant une demande",
+    "en": "Sustainable mobility allowance: check the conditions before applying",
+    "es": "Ayuda de movilidad sostenible: comprobar condiciones antes de solicitarla",
+    "ar": "بدل التنقل المستدام: التحقق من الشروط قبل الطلب",
+    "zh-CN": "可持续通勤补贴：申请前核实条件"
+  },
+  "Négociations annuelles obligatoires : préparer le dialogue": {
+    "fr": "Négociations annuelles obligatoires : préparer le dialogue",
+    "en": "Mandatory annual negotiations: prepare the dialogue",
+    "es": "Negociaciones anuales obligatorias: preparar el diálogo",
+    "ar": "المفاوضات السنوية الإلزامية: الإعداد للحوار",
+    "zh-CN": "年度强制协商：做好对话准备"
+  },
+  "GEPP : relier évolutions des métiers et parcours": {
+    "fr": "GEPP : relier évolutions des métiers et parcours",
+    "en": "GEPP: connect changing jobs and career paths",
+    "es": "GEPP: vincular la evolución de los puestos y las trayectorias",
+    "ar": "GEPP: ربط تطور المهن بالمسارات المهنية",
+    "zh-CN": "GEPP：连接岗位变化与职业路径"
+  },
+  "Prévention des risques psychosociaux : agir sur le travail": {
+    "fr": "Prévention des risques psychosociaux : agir sur le travail",
+    "en": "Preventing psychosocial risks: address working conditions",
+    "es": "Prevención de riesgos psicosociales: actuar sobre el trabajo",
+    "ar": "الوقاية من المخاطر النفسية والاجتماعية: تحسين العمل",
+    "zh-CN": "预防心理社会风险：改善工作本身"
+  },
+  "Droit à la déconnexion : clarifier les pratiques collectives": {
+    "fr": "Droit à la déconnexion : clarifier les pratiques collectives",
+    "en": "Right to disconnect: clarify collective practices",
+    "es": "Derecho a la desconexión: aclarar las prácticas colectivas",
+    "ar": "الحق في الانفصال الرقمي: توضيح الممارسات الجماعية",
+    "zh-CN": "断联权：明确集体实践"
+  },
+  "Handicap et inclusion : adapter le travail avec les bons interlocuteurs": {
+    "fr": "Handicap et inclusion : adapter le travail avec les bons interlocuteurs",
+    "en": "Disability and inclusion: adapt work with the right contacts",
+    "es": "Discapacidad e inclusión: adaptar el trabajo con los interlocutores adecuados",
+    "ar": "الإعاقة والشمول: تكييف العمل مع الجهات المختصة",
+    "zh-CN": "残障与包容：与适当联系人调整工作"
+  },
+  "CPF et développement des compétences : construire son projet": {
+    "fr": "CPF et développement des compétences : construire son projet",
+    "en": "CPF and skills development: build your plan",
+    "es": "CPF y desarrollo de competencias: construir su proyecto",
+    "ar": "حساب التدريب CPF وتنمية المهارات: بناء مشروعك",
+    "zh-CN": "CPF与技能发展：制定个人计划"
+  },
+  "Mobilité interne : préparer une candidature et son parcours": {
+    "fr": "Mobilité interne : préparer une candidature et son parcours",
+    "en": "Internal mobility: prepare an application and career path",
+    "es": "Movilidad interna: preparar una candidatura y su trayectoria",
+    "ar": "التنقل الداخلي: إعداد الترشيح والمسار المهني",
+    "zh-CN": "内部流动：准备申请与职业路径"
+  },
+  "Cybermois 2026 : une ressource pour réagir à une fuite de données": {
+    "fr": "Cybermois 2026 : une ressource pour réagir à une fuite de données",
+    "en": "Cybermois 2026: a resource for responding to a data leak",
+    "es": "Cybermois 2026: un recurso para reaccionar a una filtración de datos",
+    "ar": "Cybermois 2026: مورد للتعامل مع تسرب البيانات",
+    "zh-CN": "Cybermois 2026：应对数据泄露的资源"
+  },
+  "Protection des données : découvrir les thèmes du guide CNIL 2024": {
+    "fr": "Protection des données : découvrir les thèmes du guide CNIL 2024",
+    "en": "Data protection: discover the CNIL 2024 guide topics",
+    "es": "Protección de datos: conocer los temas de la guía CNIL 2024",
+    "ar": "حماية البيانات: استكشاف موضوعات دليل CNIL لعام ٢٠٢٤",
+    "zh-CN": "数据保护：了解CNIL 2024指南主题"
+  },
+  "Recrutement : un questionnaire CNIL pour structurer sa réflexion": {
+    "fr": "Recrutement : un questionnaire CNIL pour structurer sa réflexion",
+    "en": "Recruitment: a CNIL questionnaire to structure your review",
+    "es": "Contratación: un cuestionario CNIL para estructurar la reflexión",
+    "ar": "التوظيف: استبيان CNIL لتنظيم المراجعة",
+    "zh-CN": "招聘：借助CNIL问卷梳理思路"
+  },
+  "Voir le texte original": {
+    "fr": "Voir le texte original",
+    "en": "View original text",
+    "es": "Ver el texto original",
+    "ar": "عرض النص الأصلي",
+    "zh-CN": "查看原文"
+  },
+  "Voir la traduction": {
+    "fr": "Voir la traduction",
+    "en": "View translation",
+    "es": "Ver la traducción",
+    "ar": "عرض الترجمة",
+    "zh-CN": "查看译文"
+  },
+  "Exemple pédagogique inspiré d’un programme public de Cegos. Aucune réservation ni relation commerciale établie.": {
+    "fr": "Exemple pédagogique inspiré d’un programme public de Cegos. Aucune réservation ni relation commerciale établie.",
+    "en": "Learning example inspired by a public Cegos programme. No booking or commercial relationship is established.",
+    "es": "Ejemplo didáctico inspirado en un programa público de Cegos. No existe reserva ni relación comercial.",
+    "ar": "مثال تعليمي مستوحى من برنامج منشور لدى Cegos. لا يوجد حجز أو علاقة تجارية.",
+    "zh-CN": "参考Cegos公开项目的教学示例。不存在预订或商业合作关系。"
+  },
+  "Exemple pédagogique d’un programme public du CNFCE. Le tarif réel et les dates sont disponibles sur le site officiel.": {
+    "fr": "Exemple pédagogique d’un programme public du CNFCE. Le tarif réel et les dates sont disponibles sur le site officiel.",
+    "en": "Learning example of a public CNFCE programme. Actual prices and dates are available on the official website.",
+    "es": "Ejemplo didáctico de un programa público del CNFCE. Los precios y fechas reales se consultan en su web oficial.",
+    "ar": "مثال تعليمي لبرنامج منشور لدى CNFCE. الأسعار والتواريخ الفعلية متاحة على الموقع الرسمي.",
+    "zh-CN": "CNFCE公开项目的教学示例。实际价格与日期请查阅官方网站。"
+  },
+  " Vous pouvez réessayer avec ce même brouillon.": {
+    "fr": " Vous pouvez réessayer avec ce même brouillon.",
+    "en": " You can retry with the same draft.",
+    "es": " Puede reintentarlo con el mismo borrador.",
+    "ar": " يمكنك المحاولة مجددًا باستخدام المسودة نفسها.",
+    "zh-CN": " 您可以使用同一草稿重试。"
+  },
+  "La loi du 22 avril 2024 a fait évoluer l’acquisition des congés payés pendant les arrêts maladie. Un arrêt non professionnel ouvre droit à deux jours ouvrables par mois, dans la limite de vingt-quatre jours ouvrables par période de référence. Les règles diffèrent pour un accident du travail ou une maladie professionnelle.\n\nÀ la reprise, l’employeur informe le salarié des droits et de leur échéance. Les situations anciennes et les reports nécessitent un examen des dates. Cette fiche juridique ne modifie pas automatiquement les règles de calcul configurées dans Noria RH ; consulter la source officielle pour le cas individuel.": {
+    "fr": "La loi du 22 avril 2024 a fait évoluer l’acquisition des congés payés pendant les arrêts maladie. Un arrêt non professionnel ouvre droit à deux jours ouvrables par mois, dans la limite de vingt-quatre jours ouvrables par période de référence. Les règles diffèrent pour un accident du travail ou une maladie professionnelle.\n\nÀ la reprise, l’employeur informe le salarié des droits et de leur échéance. Les situations anciennes et les reports nécessitent un examen des dates. Cette fiche juridique ne modifie pas automatiquement les règles de calcul configurées dans Noria RH ; consulter la source officielle pour le cas individuel.",
+    "en": "The law of 22 April 2024 changed paid-leave accrual during sick leave. Non-occupational sick leave gives entitlement to two working days per month, up to twenty-four working days per reference period. Different rules apply to occupational accidents and diseases.\n\nOn return, the employer informs the employee of their entitlement and deadline. Historical cases and carry-over require examination of the dates. This legal overview does not automatically change Noria RH’s configured calculation rules; consult the official source for the individual case.",
+    "es": "La ley de 22 de abril de 2024 modificó la adquisición de vacaciones durante las bajas por enfermedad. Una baja no profesional genera dos días laborables por mes, con un máximo de veinticuatro por período de referencia. Los accidentes de trabajo y las enfermedades profesionales tienen reglas diferentes.\n\nAl reincorporarse, el empleador informa al trabajador de sus derechos y vencimientos. Los casos anteriores y aplazamientos exigen revisar las fechas. Esta ficha no cambia automáticamente las reglas de cálculo configuradas en Noria RH; consulte la fuente oficial para cada caso.",
+    "ar": "غيّر قانون ٢٢ أبريل ٢٠٢٤ قواعد اكتساب الإجازات المدفوعة أثناء الإجازة المرضية. تتيح الإجازة المرضية غير المهنية يومي عمل عن كل شهر، بحد أقصى أربعة وعشرين يوم عمل عن الفترة المرجعية. وتختلف القواعد في حالات حوادث العمل والأمراض المهنية.\n\nعند العودة، يُبلغ صاحب العمل الموظف بحقوقه وموعد انتهائها. وتستلزم الحالات القديمة وترحيل الإجازات فحص التواريخ. لا تعدّل هذه المذكرة تلقائيًا قواعد الحساب المهيأة في Noria RH؛ يُرجع إلى المصدر الرسمي للحالة الفردية.",
+    "zh-CN": "2024年4月22日法律调整了病假期间带薪休假的累积规则。非职业性病假每月可获得两天工作日休假，每个参考期间最多二十四天。工伤和职业病适用不同规则。\n\n复工时，雇主应告知员工其休假权利与截止期限。历史情况与结转需要核查日期。本法律资料不会自动修改Noria RH已配置的计算规则；个人情况请查阅官方来源。"
+  },
+  "Lorsqu’une maladie empêche de prendre les congés, une période de report de quinze mois est prévue, sous réserve des règles applicables au point de départ et des dispositions plus favorables. Les arrêts longs peuvent relever de modalités particulières.\n\nPour fiabiliser le suivi, rapprocher période d’acquisition, information remise au retour et date limite. Une absence et un report ne se confondent pas. L’historique GTA et les justificatifs administratifs permettent de préparer cet examen ; aucun droit individuel n’est reconstitué par cet article.": {
+    "fr": "Lorsqu’une maladie empêche de prendre les congés, une période de report de quinze mois est prévue, sous réserve des règles applicables au point de départ et des dispositions plus favorables. Les arrêts longs peuvent relever de modalités particulières.\n\nPour fiabiliser le suivi, rapprocher période d’acquisition, information remise au retour et date limite. Une absence et un report ne se confondent pas. L’historique GTA et les justificatifs administratifs permettent de préparer cet examen ; aucun droit individuel n’est reconstitué par cet article.",
+    "en": "Where illness prevents paid leave being taken, a fifteen-month carry-over period is provided, subject to the applicable starting-date rules and more favourable provisions. Long absences may have special arrangements.\n\nFor reliable tracking, compare the accrual period, information provided on return and deadline. An absence and a carry-over are different. GTA history and administrative supporting documents help prepare this review; this article does not reconstruct individual entitlements.",
+    "es": "Cuando una enfermedad impide disfrutar las vacaciones, se prevé un período de aplazamiento de quince meses, sujeto a las reglas de inicio y a disposiciones más favorables. Las bajas prolongadas pueden tener modalidades particulares.\n\nPara un seguimiento fiable, compare el período de adquisición, la información al reincorporarse y la fecha límite. Una ausencia no equivale a un aplazamiento. El historial GTA y los justificantes administrativos ayudan a preparar la revisión; el artículo no reconstruye derechos individuales.",
+    "ar": "إذا حالت الإصابة أو المرض دون أخذ الإجازة، تُقرَّر فترة ترحيل قدرها خمسة عشر شهرًا، مع مراعاة قواعد بدء احتسابها والأحكام الأكثر فائدة. وقد تخضع الانقطاعات الطويلة لترتيبات خاصة.\n\nلضمان المتابعة، تُراجَع فترة اكتساب الحقوق والمعلومات المقدمة عند العودة والموعد النهائي معًا. الغياب وترحيل الإجازة أمران مختلفان. تساعد سجلات الوقت والمستندات الإدارية في هذا الفحص؛ ولا تعيد المقالة بناء أي حقوق فردية.",
+    "zh-CN": "疾病导致无法休假时，规则规定十五个月的结转期间，但须核实起算时间及更有利条款。长期病假可能适用特殊安排。\n\n可靠跟踪需要对照权利累积期间、复工时提供的信息与截止日期。缺勤与结转并非同一概念。工时缺勤历史和行政证明有助于核查；本文不重建任何个人休假权利。"
+  },
+  "L’entretien de parcours professionnel porte sur les compétences, les perspectives d’évolution et les besoins de formation. Il se distingue de l’évaluation du travail. Le cadre a évolué avec la loi du 24 octobre 2025 : vérifier la périodicité et les dispositions transitoires applicables à l’entreprise.\n\nPréparer les réalisations, les évolutions du métier et les souhaits de développement aide à construire un échange utile. Conserver la trace des propositions sans présenter un souhait comme une formation déjà autorisée.": {
+    "fr": "L’entretien de parcours professionnel porte sur les compétences, les perspectives d’évolution et les besoins de formation. Il se distingue de l’évaluation du travail. Le cadre a évolué avec la loi du 24 octobre 2025 : vérifier la périodicité et les dispositions transitoires applicables à l’entreprise.\n\nPréparer les réalisations, les évolutions du métier et les souhaits de développement aide à construire un échange utile. Conserver la trace des propositions sans présenter un souhait comme une formation déjà autorisée.",
+    "en": "The career development interview addresses skills, development prospects and training needs. It is separate from performance appraisal. The framework changed under the law of 24 October 2025: check the frequency and transitional provisions applicable to the company.\n\nPreparing achievements, changes in the occupation and development wishes helps make the discussion useful. Keep a record of proposals without presenting a wish as training that has already been approved.",
+    "es": "La entrevista de trayectoria profesional trata las competencias, las perspectivas de evolución y las necesidades de formación. Es distinta de la evaluación del desempeño. El marco cambió con la ley de 24 de octubre de 2025: compruebe la periodicidad y las disposiciones transitorias aplicables.\n\nPreparar los logros, la evolución del oficio y los deseos de desarrollo facilita un diálogo útil. Conserve las propuestas sin presentar un deseo como una formación ya autorizada.",
+    "ar": "تتناول مقابلة المسار المهني المهارات وآفاق التطور واحتياجات التدريب، وهي منفصلة عن تقييم أداء العمل. وقد تطور إطارها بموجب قانون ٢٤ أكتوبر ٢٠٢٥؛ لذا يجب التحقق من الدورية والأحكام الانتقالية المطبقة على الشركة.\n\nيساعد إعداد الإنجازات وتطور المهنة ورغبات التطوير على إجراء حوار مفيد. تُحفظ المقترحات دون تقديم الرغبة باعتبارها تدريبًا تمت الموافقة عليه بالفعل.",
+    "zh-CN": "职业发展面谈关注技能、发展前景与培训需求，与绩效评价不同。2025年10月24日法律调整了相关框架，应核实企业适用的频率与过渡规定。\n\n提前整理成果、职业变化与发展意愿，有助于开展有效交流。保留建议记录，但不得将培训意愿表示为已获批准的培训。"
+  },
+  "Exemple pédagogique : aucun accord de télétravail signé n’a été fourni dans les sources du projet. Aucune date de signature, aucun signataire ni quota de jours propre à l’entreprise n’est affirmé.\n\nUn cadre de télétravail précise notamment l’accès au dispositif, l’organisation du travail et les conditions de retour. La source officielle explique les modes de mise en place et les droits associés. Avant une demande, consulter les règles effectivement applicables auprès des RH ; cette fiche ne vaut ni accord collectif ni autorisation individuelle.": {
+    "fr": "Exemple pédagogique : aucun accord de télétravail signé n’a été fourni dans les sources du projet. Aucune date de signature, aucun signataire ni quota de jours propre à l’entreprise n’est affirmé.\n\nUn cadre de télétravail précise notamment l’accès au dispositif, l’organisation du travail et les conditions de retour. La source officielle explique les modes de mise en place et les droits associés. Avant une demande, consulter les règles effectivement applicables auprès des RH ; cette fiche ne vaut ni accord collectif ni autorisation individuelle.",
+    "en": "Learning example: no signed remote-work agreement was provided among the project sources. No company-specific signature date, signatory or quota of days is asserted.\n\nA remote-work framework specifies access, work organisation and return conditions, among other matters. The official source explains implementation methods and associated rights. Before applying, check the rules actually applicable with HR; this overview is neither a collective agreement nor individual authorisation.",
+    "es": "Ejemplo didáctico: no se ha proporcionado ningún acuerdo de teletrabajo firmado en las fuentes del proyecto. No se afirma ninguna fecha de firma, firmante o cuota de días propia de la empresa.\n\nEl marco precisa, entre otros aspectos, el acceso, la organización y las condiciones de retorno. La fuente oficial explica su establecimiento y los derechos asociados. Consulte las reglas aplicables con RR. HH. antes de solicitarlo; esta ficha no constituye un acuerdo colectivo ni una autorización individual.",
+    "ar": "مثال تعليمي: لم يُقدَّم أي اتفاق موقّع للعمل عن بُعد ضمن مصادر المشروع. لذلك لا تُنسب للشركة أي تواريخ توقيع أو أسماء موقّعين أو حصص أيام محددة.\n\nيوضح الإطار شروط الاستفادة وتنظيم العمل والعودة، من بين أمور أخرى. يشرح المصدر الرسمي طرق التطبيق والحقوق المرتبطة. قبل الطلب، تُراجَع القواعد الفعلية مع الموارد البشرية؛ هذه المذكرة ليست اتفاقًا جماعيًا ولا إذنًا فرديًا.",
+    "zh-CN": "教学示例：项目资料中未提供已签署的远程办公协议，因此不声称任何企业专属签署日期、签署人或天数额度。\n\n远程办公框架通常规定准入、工作组织与返回办公等条件。官方来源说明实施方式及相关权利。申请前应向人力资源部门核实实际适用规则；本资料既非集体协议，也非个人授权。"
+  },
+  "Exemple pédagogique : aucun accord d’entreprise signé sur le temps de travail n’a été fourni. Le nombre de jours de RTT ne peut pas être déduit d’un exemple général ou assimilé au solde de congés payés.\n\nLe dispositif dépend du temps de travail et des règles collectives applicables. Consulter les modalités d’acquisition, de prise et de suivi auprès des RH. Noria distingue CP et RTT dans les compteurs ; cette publication n’ajoute aucun jour et ne change pas les règles de validation.": {
+    "fr": "Exemple pédagogique : aucun accord d’entreprise signé sur le temps de travail n’a été fourni. Le nombre de jours de RTT ne peut pas être déduit d’un exemple général ou assimilé au solde de congés payés.\n\nLe dispositif dépend du temps de travail et des règles collectives applicables. Consulter les modalités d’acquisition, de prise et de suivi auprès des RH. Noria distingue CP et RTT dans les compteurs ; cette publication n’ajoute aucun jour et ne change pas les règles de validation.",
+    "en": "Learning example: no signed company agreement on working time was provided. The number of RTT days cannot be inferred from a general example or treated as a paid-leave balance.\n\nThe scheme depends on working hours and applicable collective rules. Ask HR about accrual, use and tracking. Noria keeps paid leave and RTT separate in its balances; this publication adds no days and changes no approval rules.",
+    "es": "Ejemplo didáctico: no se ha proporcionado un acuerdo de empresa firmado sobre tiempo de trabajo. El número de días RTT no puede deducirse de un ejemplo general ni equipararse al saldo de vacaciones pagadas.\n\nEl dispositivo depende de la jornada y las reglas colectivas aplicables. Consulte con RR. HH. la adquisición, el disfrute y el seguimiento. Noria distingue vacaciones y RTT; esta publicación no añade días ni modifica las reglas de validación.",
+    "ar": "مثال تعليمي: لم يُقدَّم اتفاق شركة موقّع بشأن وقت العمل. لا يجوز استنتاج عدد أيام RTT من مثال عام أو مساواتها برصيد الإجازات المدفوعة.\n\nيرتبط النظام بمدة العمل والقواعد الجماعية المطبقة. تُراجَع شروط الاكتساب والأخذ والمتابعة مع الموارد البشرية. يفصل Noria بين الإجازات المدفوعة وRTT في الأرصدة؛ ولا تضيف هذه المقالة أيامًا أو تغيّر قواعد الموافقة.",
+    "zh-CN": "教学示例：未提供已签署的企业工时协议。不能从一般示例推算RTT天数，也不能将其等同于带薪休假余额。\n\n具体制度取决于工时及适用集体规则。请向人力资源部门核实累积、使用与跟踪方式。Noria分别显示带薪休假和RTT；本资料不增加任何天数，也不修改审批规则。"
+  },
+  "Exemple pédagogique : aucun accord d’intéressement signé ni résultat de négociation n’est disponible dans le projet. Aucun montant de prime ou droit individuel n’est donc annoncé.\n\nL’intéressement associe les salariés aux performances de l’entreprise selon le cadre mis en place. Pour comprendre un versement, vérifier le dispositif applicable, les conditions de calcul et l’information individuelle. Ne pas confondre intéressement, participation et prime de partage de la valeur. La source officielle détaille le fonctionnement de l’intéressement.": {
+    "fr": "Exemple pédagogique : aucun accord d’intéressement signé ni résultat de négociation n’est disponible dans le projet. Aucun montant de prime ou droit individuel n’est donc annoncé.\n\nL’intéressement associe les salariés aux performances de l’entreprise selon le cadre mis en place. Pour comprendre un versement, vérifier le dispositif applicable, les conditions de calcul et l’information individuelle. Ne pas confondre intéressement, participation et prime de partage de la valeur. La source officielle détaille le fonctionnement de l’intéressement.",
+    "en": "Learning example: the project contains no signed profit-sharing agreement or negotiation result. No bonus amount or individual entitlement is therefore announced.\n\nProfit-sharing associates employees with company performance under the scheme in place. To understand a payment, check the applicable scheme, calculation conditions and individual information. Do not confuse incentive profit-sharing, statutory participation and the value-sharing bonus. The official source explains incentive profit-sharing.",
+    "es": "Ejemplo didáctico: el proyecto no dispone de un acuerdo de incentivos firmado ni de resultados de negociación. No se anuncia ningún importe de prima o derecho individual.\n\nEl intéressement vincula a los empleados con el rendimiento de la empresa según el sistema establecido. Compruebe el dispositivo, las condiciones de cálculo y la información individual. No confunda intéressement, participación y prima de reparto de valor. La fuente oficial explica el funcionamiento del intéressement.",
+    "ar": "مثال تعليمي: لا يتوفر في المشروع اتفاق موقّع لتقاسم الأرباح أو نتيجة تفاوض. لذلك لا يُعلَن أي مبلغ مكافأة أو استحقاق فردي.\n\nيربط نظام intéressement الموظفين بأداء الشركة وفق الإطار المعمول به. لفهم أي دفعة، تُراجَع الآلية والشروط الحسابية والمعلومات الفردية. يجب التمييز بين intéressement والمشاركة القانونية ومكافأة تقاسم القيمة. يشرح المصدر الرسمي آلية intéressement.",
+    "zh-CN": "教学示例：项目中没有已签署的利润激励协议或协商结果，因此不公布任何奖金金额或个人权利。\n\nIntéressement依照已建立制度，将员工与企业绩效联系起来。理解支付时应核实适用制度、计算条件及个人通知。请区分利润激励、法定利润分享与价值共享奖金。官方来源详细说明利润激励制度。"
+  },
+  "Exemple pédagogique : aucun accord d’égalité professionnelle signé n’a été transmis pour cette entreprise. Aucun objectif négocié ni résultat n’est inventé.\n\nLe diagnostic peut examiner rémunération, formation, promotion, conditions de travail et mixité des emplois. Distinguer un écart descriptif de son explication et respecter la confidentialité des petits effectifs. La source ministérielle présente le cadre de négociation ; seules les dispositions réellement adoptées peuvent être présentées comme celles de l’entreprise.": {
+    "fr": "Exemple pédagogique : aucun accord d’égalité professionnelle signé n’a été transmis pour cette entreprise. Aucun objectif négocié ni résultat n’est inventé.\n\nLe diagnostic peut examiner rémunération, formation, promotion, conditions de travail et mixité des emplois. Distinguer un écart descriptif de son explication et respecter la confidentialité des petits effectifs. La source ministérielle présente le cadre de négociation ; seules les dispositions réellement adoptées peuvent être présentées comme celles de l’entreprise.",
+    "en": "Learning example: no signed workplace-equality agreement was provided for this company. No negotiated target or result is invented.\n\nAn assessment can examine pay, training, promotion, working conditions and occupational gender balance. Distinguish a descriptive gap from its explanation and protect the confidentiality of small groups. The ministry source presents the negotiation framework; only provisions actually adopted may be presented as company rules.",
+    "es": "Ejemplo didáctico: no se ha transmitido un acuerdo de igualdad profesional firmado para esta empresa. No se inventa ningún objetivo negociado ni resultado.\n\nEl diagnóstico puede examinar remuneración, formación, promoción, condiciones de trabajo y diversidad de género en los puestos. Distinga una diferencia descriptiva de su explicación y proteja los grupos pequeños. La fuente ministerial presenta el marco; solo las disposiciones realmente adoptadas pueden atribuirse a la empresa.",
+    "ar": "مثال تعليمي: لم يُقدَّم لهذه الشركة اتفاق موقّع بشأن المساواة المهنية. لا تُختلق أهداف متفاوض عليها أو نتائج.\n\nيمكن للتشخيص تناول الأجور والتدريب والترقية وظروف العمل والتوازن بين الجنسين في الوظائف. يجب التمييز بين الفجوة الوصفية وتفسيرها وحماية سرية المجموعات الصغيرة. يوضح مصدر الوزارة إطار التفاوض؛ ولا تُنسب إلى الشركة إلا الأحكام المعتمدة فعليًا.",
+    "zh-CN": "教学示例：未提供该企业已签署的职场平等协议，不虚构协商目标或结果。\n\n评估可涉及薪酬、培训、晋升、工作条件与岗位性别平衡。应区分描述性差距及其解释，并保护小规模群体的隐私。劳动部来源介绍协商框架；只有实际通过的条款才能被称为企业规定。"
+  },
+  "Exemple pédagogique : aucun accord ou décision d’entreprise instituant un montant de forfait mobilités durables n’a été fourni. Cette fiche n’affirme aucun droit local au versement.\n\nLe dispositif peut prendre en charge certains trajets domicile-travail utilisant des modes alternatifs et reste facultatif pour l’employeur. Les conditions de mise en place, justificatifs et règles de cumul doivent être vérifiés dans les textes applicables. Une demande enregistrée dans Noria ne constitue pas une décision d’attribution.": {
+    "fr": "Exemple pédagogique : aucun accord ou décision d’entreprise instituant un montant de forfait mobilités durables n’a été fourni. Cette fiche n’affirme aucun droit local au versement.\n\nLe dispositif peut prendre en charge certains trajets domicile-travail utilisant des modes alternatifs et reste facultatif pour l’employeur. Les conditions de mise en place, justificatifs et règles de cumul doivent être vérifiés dans les textes applicables. Une demande enregistrée dans Noria ne constitue pas une décision d’attribution.",
+    "en": "Learning example: no company agreement or decision setting a sustainable mobility allowance was provided. This overview does not assert any local entitlement to payment.\n\nThe scheme may cover certain home-to-work journeys using alternative transport and remains optional for the employer. Implementation conditions, supporting documents and combination rules must be checked in the applicable texts. A request recorded in Noria is not an award decision.",
+    "es": "Ejemplo didáctico: no se ha proporcionado ningún acuerdo o decisión empresarial que establezca un importe de ayuda de movilidad sostenible. La ficha no afirma ningún derecho local al pago.\n\nEl dispositivo puede cubrir determinados desplazamientos entre domicilio y trabajo en medios alternativos y sigue siendo facultativo para el empleador. Compruebe condiciones, justificantes y acumulaciones en los textos aplicables. Una solicitud en Noria no es una decisión de concesión.",
+    "ar": "مثال تعليمي: لم يُقدَّم اتفاق أو قرار شركة يحدد مبلغ بدل التنقل المستدام. ولا تقر هذه المذكرة بأي حق محلي في الدفع.\n\nيمكن للنظام تغطية بعض الرحلات بين المنزل والعمل بوسائل بديلة، ويظل اختياريًا لصاحب العمل. تُراجَع شروط التطبيق والمستندات وقواعد الجمع في النصوص المطبقة. تسجيل طلب في Noria لا يمثل قرار منح البدل.",
+    "zh-CN": "教学示例：未提供设定可持续通勤补贴金额的企业协议或决定，本资料不确认任何本企业支付权利。\n\n该制度可覆盖部分采用替代交通方式的通勤，雇主仍可选择是否设立。应核实适用文本中的实施条件、证明与叠加规则。在Noria登记申请并不等于已决定发放。"
+  },
+  "La négociation obligatoire dépend de la situation de l’entreprise, de sa représentation syndicale et des accords applicables. Elle porte notamment sur rémunération, temps de travail, partage de la valeur et égalité professionnelle.\n\nPréparer les informations pertinentes et un calendrier partagé facilite les échanges. Aucun calendrier négocié, signataire ou résultat propre à l’entreprise n’est disponible ici. La source officielle permet de vérifier les thèmes, la périodicité et le déroulement adaptés à la situation réelle.": {
+    "fr": "La négociation obligatoire dépend de la situation de l’entreprise, de sa représentation syndicale et des accords applicables. Elle porte notamment sur rémunération, temps de travail, partage de la valeur et égalité professionnelle.\n\nPréparer les informations pertinentes et un calendrier partagé facilite les échanges. Aucun calendrier négocié, signataire ou résultat propre à l’entreprise n’est disponible ici. La source officielle permet de vérifier les thèmes, la périodicité et le déroulement adaptés à la situation réelle.",
+    "en": "Mandatory negotiation depends on the company’s situation, trade-union representation and applicable agreements. Topics include pay, working time, value-sharing and workplace equality.\n\nPreparing relevant information and a shared timetable supports discussion. No negotiated timetable, signatory or company-specific result is available here. The official source explains how to check the themes, frequency and process appropriate to the actual situation.",
+    "es": "La negociación obligatoria depende de la situación de la empresa, la representación sindical y los acuerdos aplicables. Incluye remuneración, tiempo de trabajo, reparto de valor e igualdad profesional.\n\nPreparar información pertinente y un calendario compartido facilita el diálogo. Aquí no se dispone de un calendario negociado, firmantes o resultados propios de la empresa. La fuente oficial permite comprobar los temas, la periodicidad y el desarrollo adecuados.",
+    "ar": "تتوقف المفاوضات الإلزامية على وضع الشركة والتمثيل النقابي والاتفاقات المطبقة. وتشمل الأجور ووقت العمل وتقاسم القيمة والمساواة المهنية.\n\nيسهّل إعداد المعلومات المناسبة وجدول مشترك الحوار. لا يتوفر هنا جدول متفاوض عليه أو موقّعون أو نتائج خاصة بالشركة. يتيح المصدر الرسمي التحقق من الموضوعات والدورية وآلية التفاوض الملائمة للوضع الفعلي.",
+    "zh-CN": "强制协商取决于企业情况、工会代表及适用协议，主题包括薪酬、工时、价值共享与职场平等。\n\n准备相关信息和共同日程有助于交流。此处没有企业专属的协商日程、签署人或结果。官方来源可用于核实实际情况适用的主题、频率与程序。"
+  },
+  "La gestion des emplois et des parcours professionnels rapproche besoins de compétences, évolution des métiers et possibilités de développement. Les obligations de négociation doivent être vérifiées selon l’effectif et la situation de l’entreprise.\n\nMobiliser les données d’effectifs, les souhaits et la formation permet de préparer une analyse collective. Cette fiche ne crée ni accord GEPP, ni engagement de mobilité, ni promesse de promotion. Le cadre officiel de négociation est accessible dans la source.": {
+    "fr": "La gestion des emplois et des parcours professionnels rapproche besoins de compétences, évolution des métiers et possibilités de développement. Les obligations de négociation doivent être vérifiées selon l’effectif et la situation de l’entreprise.\n\nMobiliser les données d’effectifs, les souhaits et la formation permet de préparer une analyse collective. Cette fiche ne crée ni accord GEPP, ni engagement de mobilité, ni promesse de promotion. Le cadre officiel de négociation est accessible dans la source.",
+    "en": "Employment and career-path management links skill needs, changes in occupations and development opportunities. Negotiation obligations must be checked against company size and circumstances.\n\nWorkforce data, employee wishes and training can inform collective analysis. This overview creates no GEPP agreement, mobility commitment or promise of promotion. The official negotiation framework is available from the source.",
+    "es": "La gestión del empleo y las trayectorias vincula necesidades de competencias, evolución de los oficios y posibilidades de desarrollo. Las obligaciones de negociación deben comprobarse según el tamaño y la situación empresarial.\n\nLos datos de plantilla, deseos y formación ayudan al análisis colectivo. Esta ficha no crea un acuerdo GEPP, un compromiso de movilidad o una promesa de promoción. La fuente presenta el marco oficial de negociación.",
+    "ar": "تربط إدارة الوظائف والمسارات المهنية احتياجات المهارات بتطور المهن وفرص التنمية. ويجب التحقق من التزامات التفاوض بحسب حجم الشركة ووضعها.\n\nتساعد بيانات العاملين والرغبات والتدريب في إعداد تحليل جماعي. لا تنشئ هذه المذكرة اتفاق GEPP أو التزام تنقل أو وعد ترقية. يتوفر إطار التفاوض الرسمي في المصدر.",
+    "zh-CN": "就业与职业路径管理连接技能需求、职业变化与发展机会。应根据企业规模和实际情况核实协商义务。\n\n运用员工、发展意愿与培训数据有助于集体分析。本资料不创建GEPP协议、内部流动承诺或晋升保证。官方来源提供协商框架。"
+  },
+  "La prévention des risques psychosociaux examine les conditions d’emploi, l’organisation et les relations de travail. Elle ne se limite pas à demander aux personnes de mieux gérer leur stress.\n\nLes repères de l’INRS invitent notamment à examiner la charge, l’autonomie, le soutien et la communication des changements. Les échanges doivent déboucher sur des actions collectives adaptées. Aucune information clinique individuelle ne doit être saisie dans les commentaires du SIRH ; utiliser les interlocuteurs de prévention appropriés.": {
+    "fr": "La prévention des risques psychosociaux examine les conditions d’emploi, l’organisation et les relations de travail. Elle ne se limite pas à demander aux personnes de mieux gérer leur stress.\n\nLes repères de l’INRS invitent notamment à examiner la charge, l’autonomie, le soutien et la communication des changements. Les échanges doivent déboucher sur des actions collectives adaptées. Aucune information clinique individuelle ne doit être saisie dans les commentaires du SIRH ; utiliser les interlocuteurs de prévention appropriés.",
+    "en": "Preventing psychosocial risks examines employment conditions, work organisation and workplace relations. It is not limited to asking individuals to manage stress better.\n\nINRS guidance recommends examining workload, autonomy, support and communication of change, among other factors. Discussions should lead to appropriate collective actions. No individual clinical information should be entered in HRIS comments; use the appropriate prevention contacts.",
+    "es": "La prevención de riesgos psicosociales examina las condiciones de empleo, la organización y las relaciones de trabajo. No se limita a pedir a las personas que gestionen mejor su estrés.\n\nEl INRS recomienda revisar la carga, la autonomía, el apoyo y la comunicación de los cambios. Los intercambios deben llevar a acciones colectivas adaptadas. No introduzca información clínica individual en comentarios del SIRH; acuda a los interlocutores de prevención adecuados.",
+    "ar": "تدرس الوقاية من المخاطر النفسية والاجتماعية شروط التوظيف وتنظيم العمل والعلاقات المهنية، ولا تقتصر على مطالبة الأفراد بتحسين إدارة التوتر.\n\nتدعو إرشادات INRS إلى فحص العبء والاستقلالية والدعم والتواصل بشأن التغييرات. وينبغي أن تفضي المناقشات إلى إجراءات جماعية مناسبة. لا تُكتب معلومات سريرية فردية في تعليقات نظام الموارد البشرية؛ بل يُتواصل مع المختصين بالوقاية.",
+    "zh-CN": "心理社会风险预防关注就业条件、工作组织与工作关系，不只是要求个人更好地管理压力。\n\nINRS建议审视工作负荷、自主性、支持及变更沟通等因素。交流应形成适当的集体行动。请勿在人事系统评论中输入个人临床信息，应联系合适的预防人员。"
+  },
+  "Le droit à la déconnexion s’inscrit dans la qualité de vie et des conditions de travail. Clarifier les usages des outils, les attentes de réponse et les périodes de repos aide à réguler la charge.\n\nAucune charte signée ou plage de disponibilité propre à l’entreprise n’a été fournie. Les équipes peuvent préparer un échange avec leurs représentants et les RH à partir des règles réellement applicables. La source décrit le cadre de négociation.": {
+    "fr": "Le droit à la déconnexion s’inscrit dans la qualité de vie et des conditions de travail. Clarifier les usages des outils, les attentes de réponse et les périodes de repos aide à réguler la charge.\n\nAucune charte signée ou plage de disponibilité propre à l’entreprise n’a été fournie. Les équipes peuvent préparer un échange avec leurs représentants et les RH à partir des règles réellement applicables. La source décrit le cadre de négociation.",
+    "en": "The right to disconnect forms part of quality of working life and conditions. Clarifying tool use, response expectations and rest periods helps regulate workload.\n\nNo signed charter or company-specific availability period was provided. Teams can prepare a discussion with their representatives and HR based on the rules actually applicable. The source describes the negotiation framework.",
+    "es": "El derecho a la desconexión forma parte de la calidad de vida y las condiciones de trabajo. Aclarar usos de herramientas, expectativas de respuesta y descansos ayuda a regular la carga.\n\nNo se ha proporcionado una carta firmada ni franjas de disponibilidad propias de la empresa. Los equipos pueden preparar el diálogo con sus representantes y RR. HH. sobre las reglas aplicables. La fuente describe el marco de negociación.",
+    "ar": "يندرج الحق في الانفصال الرقمي ضمن جودة الحياة وظروف العمل. ويساعد توضيح استخدام الأدوات وتوقعات الرد وفترات الراحة على تنظيم عبء العمل.\n\nلم تُقدَّم وثيقة موقّعة أو فترات توافر خاصة بالشركة. يمكن للفرق إعداد نقاش مع ممثليها والموارد البشرية انطلاقًا من القواعد الفعلية. يصف المصدر إطار التفاوض.",
+    "zh-CN": "断联权属于工作生活质量与工作条件的一部分。明确工具使用、回复预期与休息时段，有助于调节工作负荷。\n\n未提供已签署章程或企业专属在线时段。团队可依据实际适用规则，与代表和人力资源部门开展讨论。官方来源说明协商框架。"
+  },
+  "L’adaptation du poste peut concerner les équipements, l’organisation ou les conditions d’exercice. Elle se construit avec la personne concernée et les interlocuteurs habilités, selon les besoins et les dispositifs disponibles.\n\nÉviter les suppositions sur les capacités d’un collègue et préserver les informations de santé. Les données médicales ne relèvent pas d’un commentaire managérial dans Noria. La source ministérielle présente des solutions pour adapter le travail et soutenir le maintien dans l’emploi.": {
+    "fr": "L’adaptation du poste peut concerner les équipements, l’organisation ou les conditions d’exercice. Elle se construit avec la personne concernée et les interlocuteurs habilités, selon les besoins et les dispositifs disponibles.\n\nÉviter les suppositions sur les capacités d’un collègue et préserver les informations de santé. Les données médicales ne relèvent pas d’un commentaire managérial dans Noria. La source ministérielle présente des solutions pour adapter le travail et soutenir le maintien dans l’emploi.",
+    "en": "Workplace adjustments may concern equipment, organisation or working conditions. They are developed with the person concerned and authorised contacts, according to needs and available schemes.\n\nAvoid assumptions about a colleague’s abilities and protect health information. Medical data does not belong in a managerial comment in Noria. The ministry source presents ways to adapt work and support continued employment.",
+    "es": "La adaptación del puesto puede afectar a equipos, organización o condiciones de ejercicio. Se construye con la persona y los interlocutores autorizados, según las necesidades y dispositivos disponibles.\n\nEvite suposiciones sobre las capacidades de un compañero y proteja los datos de salud. Los datos médicos no corresponden a un comentario de gestión en Noria. La fuente ministerial presenta soluciones de adaptación y mantenimiento del empleo.",
+    "ar": "قد تتناول تهيئة الوظيفة المعدات أو التنظيم أو ظروف الممارسة، وتُبنى مع الشخص المعني والجهات المخولة وفق الاحتياجات والآليات المتاحة.\n\nتُتجنب الافتراضات بشأن قدرات الزملاء وتُحمى المعلومات الصحية. لا مكان للبيانات الطبية في تعليق إداري من مدير داخل Noria. يقدم مصدر الوزارة حلولًا لتكييف العمل ودعم الاستمرار في الوظيفة.",
+    "zh-CN": "岗位调整可能涉及设备、组织或工作条件，应根据需求和可用措施，与本人及授权联系人共同制定。\n\n避免臆测同事能力，并保护健康信息。医疗数据不应出现在Noria的管理评论中。劳动部来源介绍调整工作、支持继续就业的方法。"
+  },
+  "Le compte personnel de formation accompagne un projet de développement selon les droits acquis et les règles d’éligibilité. Une inscription au catalogue interne n’est pas une inscription sur Mon compte formation et ne mobilise pas automatiquement le CPF.\n\nPréciser l’objectif, vérifier la certification et examiner le calendrier aide à préparer la démarche. Les conditions d’autorisation pendant le temps de travail et les modalités de financement sont à consulter dans la source officielle. Aucun solde CPF personnel n’est inventé dans Noria.": {
+    "fr": "Le compte personnel de formation accompagne un projet de développement selon les droits acquis et les règles d’éligibilité. Une inscription au catalogue interne n’est pas une inscription sur Mon compte formation et ne mobilise pas automatiquement le CPF.\n\nPréciser l’objectif, vérifier la certification et examiner le calendrier aide à préparer la démarche. Les conditions d’autorisation pendant le temps de travail et les modalités de financement sont à consulter dans la source officielle. Aucun solde CPF personnel n’est inventé dans Noria.",
+    "en": "The personal training account (CPF) supports development projects under accrued entitlements and eligibility rules. Internal catalogue enrolment is not enrolment on Mon compte formation and does not automatically use CPF funds.\n\nClarifying the objective, checking certification and reviewing the timetable helps prepare the process. Consult the official source for authorisation during working hours and funding arrangements. No personal CPF balance is invented in Noria.",
+    "es": "El CPF acompaña proyectos de desarrollo según los derechos adquiridos y las reglas de elegibilidad. Una inscripción en el catálogo interno no es una inscripción en Mon compte formation ni moviliza automáticamente el CPF.\n\nPrecisar el objetivo, verificar la certificación y examinar el calendario facilita el trámite. Consulte la fuente oficial sobre autorización durante la jornada y financiación. Noria no inventa ningún saldo CPF personal.",
+    "ar": "يدعم حساب التدريب الشخصي CPF مشاريع التطوير وفق الحقوق المكتسبة وقواعد الأهلية. التسجيل في الدليل الداخلي لا يُعد تسجيلًا في Mon compte formation ولا يستخدم رصيد CPF تلقائيًا.\n\nيساعد تحديد الهدف والتحقق من الشهادة ومراجعة الجدول على الإعداد. يُراجع المصدر الرسمي بشأن الإذن أثناء وقت العمل والتمويل. لا يُختلق أي رصيد CPF شخصي في Noria.",
+    "zh-CN": "个人培训账户CPF依据已累积权利和资格规则支持发展项目。内部目录报名并非在Mon compte formation上报名，也不会自动使用CPF。\n\n明确目标、核实认证并审视日程有助于准备。工作时间内授权及资金安排请查阅官方来源。Noria不会虚构个人CPF余额。"
+  },
+  "Une mobilité interne peut s’inscrire dans une réflexion sur les compétences et les perspectives d’évolution. Identifier les exigences du poste, décrire son expérience et préciser ses besoins de formation permet de préparer le dialogue.\n\nDans Noria, la candidature interne suit le circuit existant : documents privés, traitement RH et entretiens autorisés. Un dépôt n’est ni une sélection ni une promesse de changement de poste. La source sur l’entretien de parcours fournit des repères pour discuter du projet professionnel.": {
+    "fr": "Une mobilité interne peut s’inscrire dans une réflexion sur les compétences et les perspectives d’évolution. Identifier les exigences du poste, décrire son expérience et préciser ses besoins de formation permet de préparer le dialogue.\n\nDans Noria, la candidature interne suit le circuit existant : documents privés, traitement RH et entretiens autorisés. Un dépôt n’est ni une sélection ni une promesse de changement de poste. La source sur l’entretien de parcours fournit des repères pour discuter du projet professionnel.",
+    "en": "Internal mobility can form part of reflection on skills and career prospects. Identifying job requirements, describing experience and clarifying training needs helps prepare the discussion.\n\nIn Noria, internal applications follow the existing process: private documents, HR processing and authorised interviews. Submission is neither selection nor a promise of a job change. The source on career development interviews provides guidance for discussing a professional project.",
+    "es": "La movilidad interna puede formar parte de una reflexión sobre competencias y perspectivas profesionales. Identificar requisitos, describir la experiencia y precisar necesidades de formación ayuda a preparar el diálogo.\n\nEn Noria, la candidatura interna sigue el circuito existente: documentos privados, tratamiento de RR. HH. y entrevistas autorizadas. Presentarla no equivale a selección ni a una promesa de cambio de puesto. La fuente sobre entrevistas de trayectoria orienta la discusión del proyecto.",
+    "ar": "يمكن أن يندرج التنقل الداخلي ضمن التفكير في المهارات وآفاق التطور. ويساعد تحديد متطلبات الوظيفة ووصف الخبرة وتوضيح احتياجات التدريب على إعداد الحوار.\n\nتتبع الترشيحات الداخلية في Noria المسار القائم: مستندات خاصة ومعالجة الموارد البشرية ومقابلات مخولة. تقديم الترشيح ليس اختيارًا ولا وعدًا بتغيير الوظيفة. يوفر مصدر مقابلة المسار المهني أسسًا لمناقشة المشروع المهني.",
+    "zh-CN": "内部流动可纳入技能与职业前景规划。识别岗位要求、描述经验并明确培训需求，有助于准备交流。\n\nNoria中的内部申请沿用现有流程：私有文件、人力资源处理及授权面试。提交申请既不等于入选，也不是岗位变更保证。职业发展面谈的官方资料可用于讨论个人职业计划。"
+  },
+  "La CNIL et Cybermalveillance.gouv.fr présentent un support destiné aux particuliers touchés par une divulgation de données. Il organise les réflexes à adopter depuis la découverte de l’incident jusqu’aux semaines suivantes. Cette ressource sert de point de départ à une sensibilisation pédagogique ; la page officielle donne accès au document complet.": {
+    "fr": "La CNIL et Cybermalveillance.gouv.fr présentent un support destiné aux particuliers touchés par une divulgation de données. Il organise les réflexes à adopter depuis la découverte de l’incident jusqu’aux semaines suivantes. Cette ressource sert de point de départ à une sensibilisation pédagogique ; la page officielle donne accès au document complet.",
+    "en": "CNIL and Cybermalveillance.gouv.fr present a resource for individuals affected by disclosure of their data. It organises the actions to take from discovery of the incident through the following weeks. It can support a learning session; the official page provides the full document.",
+    "es": "La CNIL y Cybermalveillance.gouv.fr presentan un recurso para personas afectadas por la divulgación de sus datos. Organiza las actuaciones desde el descubrimiento del incidente hasta las semanas siguientes. Sirve de base para una sensibilización didáctica; la página oficial ofrece el documento completo.",
+    "ar": "تقدم CNIL وCybermalveillance.gouv.fr موردًا للأفراد المتضررين من كشف البيانات. ينظم التصرفات المناسبة منذ اكتشاف الحادث وخلال الأسابيع التالية. يصلح أساسًا للتوعية التعليمية، وتتيح الصفحة الرسمية الوثيقة الكاملة.",
+    "zh-CN": "CNIL与Cybermalveillance.gouv.fr提供面向数据泄露受影响个人的资源，梳理从发现事件到随后数周应采取的措施。该资源可用于教学宣传；完整文件请查阅官方页面。"
+  },
+  "L’édition 2024 du guide CNIL aborde notamment le cloud, les applications mobiles, les API et le pilotage de la sécurité. Elle fournit des repères pour organiser une réflexion sur la protection des données. La date d’origine est conservée : il s’agit d’une ressource documentaire, pas d’une nouveauté datée de 2026.": {
+    "fr": "L’édition 2024 du guide CNIL aborde notamment le cloud, les applications mobiles, les API et le pilotage de la sécurité. Elle fournit des repères pour organiser une réflexion sur la protection des données. La date d’origine est conservée : il s’agit d’une ressource documentaire, pas d’une nouveauté datée de 2026.",
+    "en": "The 2024 CNIL guide covers cloud services, mobile applications, APIs and security governance, among other topics. It offers guidance for organising data-protection analysis. Its original date is retained: this is a reference resource, not news dated 2026.",
+    "es": "La guía CNIL de 2024 aborda la nube, las aplicaciones móviles, las API y la gestión de la seguridad, entre otros temas. Aporta referencias para analizar la protección de datos. Se conserva su fecha original: es un recurso documental, no una novedad de 2026.",
+    "ar": "يتناول دليل CNIL لعام ٢٠٢٤ السحابة والتطبيقات المحمولة وواجهات API وإدارة الأمن، ويوفر أسسًا للتفكير في حماية البيانات. يُحفظ تاريخه الأصلي؛ فهو مرجع توثيقي وليس خبرًا جديدًا مؤرخًا في ٢٠٢٦.",
+    "zh-CN": "CNIL 2024指南涵盖云服务、移动应用、API与安全治理等主题，为数据保护分析提供参考。保留原始日期：这是参考资料，并非标注为2026年的新资讯。"
+  },
+  "Le questionnaire de la CNIL invite les recruteurs à examiner leur usage des données des candidats, de leur collecte à leur conservation. Il peut accompagner un atelier pédagogique sur les responsabilités, les informations demandées et les droits des personnes. La publication reste datée de 2023 et renvoie à sa source complète.": {
+    "fr": "Le questionnaire de la CNIL invite les recruteurs à examiner leur usage des données des candidats, de leur collecte à leur conservation. Il peut accompagner un atelier pédagogique sur les responsabilités, les informations demandées et les droits des personnes. La publication reste datée de 2023 et renvoie à sa source complète.",
+    "en": "CNIL’s questionnaire invites recruiters to review how they use candidate data, from collection through retention. It can support a learning workshop on responsibilities, requested information and individual rights. The publication retains its 2023 date and links to the full source.",
+    "es": "El cuestionario de la CNIL invita a revisar el uso de los datos de candidatos, desde su recogida hasta su conservación. Puede apoyar un taller sobre responsabilidades, información solicitada y derechos. Se mantiene la fecha de 2023 y el enlace a la fuente completa.",
+    "ar": "يدعو استبيان CNIL مسؤولي التوظيف إلى مراجعة استخدام بيانات المرشحين من جمعها إلى الاحتفاظ بها. ويمكن استخدامه في ورشة عن المسؤوليات والمعلومات المطلوبة والحقوق. يبقى المنشور بتاريخ ٢٠٢٣ ويرتبط بمصدره الكامل.",
+    "zh-CN": "CNIL问卷引导招聘人员审视候选人数据从收集到保存的使用方式，可用于讨论责任、所需信息与个人权利的教学研讨。保留2023年发布日期，并链接完整来源。"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Repérer les données personnelles, limiter les accès et traiter un incident.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Repérer les données personnelles, limiter les accès et traiter un incident.",
+    "en": "Identify personal data, restrict access and handle an incident. · Learning programme",
+    "es": "Identificar datos personales, limitar accesos y gestionar un incidente. · Programa didáctico",
+    "ar": "تحديد البيانات الشخصية وتقييد الوصول ومعالجة الحوادث. · برنامج تعليمي",
+    "zh-CN": "识别个人数据、限制访问并处理事件。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Reconnaître le phishing, sécuriser les accès et signaler une anomalie.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Reconnaître le phishing, sécuriser les accès et signaler une anomalie.",
+    "en": "Recognise phishing, secure access and report anomalies. · Learning programme",
+    "es": "Reconocer el phishing, proteger los accesos y comunicar anomalías. · Programa didáctico",
+    "ar": "التعرف على التصيد وتأمين الوصول والإبلاغ عن الحالات غير المعتادة. · برنامج تعليمي",
+    "zh-CN": "识别网络钓鱼、保障访问安全并报告异常。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Classer les informations et choisir les canaux de partage adaptés.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Classer les informations et choisir les canaux de partage adaptés.",
+    "en": "Classify information and choose appropriate sharing channels. · Learning programme",
+    "es": "Clasificar la información y elegir canales de comunicación adecuados. · Programa didáctico",
+    "ar": "تصنيف المعلومات واختيار قنوات المشاركة المناسبة. · برنامج تعليمي",
+    "zh-CN": "对信息分类并选择适当的共享渠道。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Identifier les signaux et orienter vers les acteurs de prévention.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Identifier les signaux et orienter vers les acteurs de prévention.",
+    "en": "Identify warning signs and refer to prevention professionals. · Learning programme",
+    "es": "Identificar señales y orientar hacia los profesionales de prevención. · Programa didáctico",
+    "ar": "تحديد المؤشرات والتوجيه إلى المختصين بالوقاية. · برنامج تعليمي",
+    "zh-CN": "识别信号并转介至预防工作人员。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Organiser des données et utiliser les fonctions courantes.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Organiser des données et utiliser les fonctions courantes.",
+    "en": "Organise data and use common functions. · Learning programme",
+    "es": "Organizar datos y utilizar funciones habituales. · Programa didáctico",
+    "ar": "تنظيم البيانات واستخدام الدوال الشائعة. · برنامج تعليمي",
+    "zh-CN": "整理数据并使用常用函数。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Concevoir des analyses fiables et actualisables.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Concevoir des analyses fiables et actualisables.",
+    "en": "Design reliable analyses that can be updated. · Learning programme",
+    "es": "Diseñar análisis fiables y actualizables. · Programa didáctico",
+    "ar": "تصميم تحليلات موثوقة قابلة للتحديث. · برنامج تعليمي",
+    "zh-CN": "设计可靠且可更新的分析。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Construire des indicateurs et expliquer leurs limites.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Construire des indicateurs et expliquer leurs limites.",
+    "en": "Build indicators and explain their limitations. · Learning programme",
+    "es": "Construir indicadores y explicar sus límites. · Programa didáctico",
+    "ar": "بناء المؤشرات وشرح حدودها. · برنامج تعليمي",
+    "zh-CN": "构建指标并说明其局限。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Contrôler les doublons, documenter les sources et tracer les corrections.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Contrôler les doublons, documenter les sources et tracer les corrections.",
+    "en": "Check duplicates, document sources and track corrections. · Learning programme",
+    "es": "Controlar duplicados, documentar fuentes y registrar correcciones. · Programa didáctico",
+    "ar": "التحقق من التكرار وتوثيق المصادر وتتبع التصحيحات. · برنامج تعليمي",
+    "zh-CN": "检查重复项、记录来源并追踪修正。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Clarifier les responsabilités et organiser les échanges.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Clarifier les responsabilités et organiser les échanges.",
+    "en": "Clarify responsibilities and organise communication. · Learning programme",
+    "es": "Aclarar responsabilidades y organizar la comunicación. · Programa didáctico",
+    "ar": "توضيح المسؤوليات وتنظيم التواصل. · برنامج تعليمي",
+    "zh-CN": "明确职责并组织沟通。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Préparer le bilan, écouter et fixer des objectifs mesurables.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Préparer le bilan, écouter et fixer des objectifs mesurables.",
+    "en": "Prepare the review, listen and set measurable goals. · Learning programme",
+    "es": "Preparar el balance, escuchar y fijar objetivos medibles. · Programa didáctico",
+    "ar": "إعداد التقييم والاستماع وتحديد أهداف قابلة للقياس. · برنامج تعليمي",
+    "zh-CN": "准备总结、倾听并设定可衡量的目标。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Formuler un retour factuel et définir une suite concrète.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Formuler un retour factuel et définir une suite concrète.",
+    "en": "Give factual feedback and define concrete next steps. · Learning programme",
+    "es": "Dar comentarios basados en hechos y definir pasos concretos. · Programa didáctico",
+    "ar": "تقديم ملاحظات واقعية وتحديد خطوات عملية لاحقة. · برنامج تعليمي",
+    "zh-CN": "给出基于事实的反馈并明确后续行动。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Distinguer les faits et les besoins pour rechercher un accord.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Distinguer les faits et les besoins pour rechercher un accord.",
+    "en": "Distinguish facts and needs to work towards agreement. · Learning programme",
+    "es": "Distinguir hechos y necesidades para buscar un acuerdo. · Programa didáctico",
+    "ar": "التمييز بين الوقائع والاحتياجات للوصول إلى اتفاق. · برنامج تعليمي",
+    "zh-CN": "区分事实与需求以寻求共识。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Structurer les questions et comparer les candidatures selon des critères partagés.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Structurer les questions et comparer les candidatures selon des critères partagés.",
+    "en": "Structure questions and compare applications using shared criteria. · Learning programme",
+    "es": "Estructurar preguntas y comparar candidaturas con criterios compartidos. · Programa didáctico",
+    "ar": "تنظيم الأسئلة ومقارنة الترشيحات وفق معايير مشتركة. · برنامج تعليمي",
+    "zh-CN": "组织问题并依据共同标准比较申请。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Identifier les biais et appliquer des critères liés au poste.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Identifier les biais et appliquer des critères liés au poste.",
+    "en": "Identify bias and use job-related criteria. · Learning programme",
+    "es": "Identificar sesgos y aplicar criterios relacionados con el puesto. · Programa didáctico",
+    "ar": "تحديد التحيزات وتطبيق معايير مرتبطة بالوظيفة. · برنامج تعليمي",
+    "zh-CN": "识别偏见并使用与岗位相关的标准。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Coordonner les étapes et recueillir le retour de la nouvelle recrue.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Coordonner les étapes et recueillir le retour de la nouvelle recrue.",
+    "en": "Coordinate the stages and gather feedback from the new hire. · Learning programme",
+    "es": "Coordinar las etapas y recoger la opinión de la nueva incorporación. · Programa didáctico",
+    "ar": "تنسيق المراحل وجمع ملاحظات الموظف الجديد. · برنامج تعليمي",
+    "zh-CN": "协调各阶段并收集新员工反馈。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Lire les rubriques et identifier les interlocuteurs compétents.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Lire les rubriques et identifier les interlocuteurs compétents.",
+    "en": "Read the sections and identify the right contacts. · Learning programme",
+    "es": "Leer las secciones e identificar a los interlocutores competentes. · Programa didáctico",
+    "ar": "قراءة البنود وتحديد جهات الاتصال المختصة. · برنامج تعليمي",
+    "zh-CN": "阅读各栏目并识别相关联系人。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Organiser le suivi documentaire et les contrôles avant échéance.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Organiser le suivi documentaire et les contrôles avant échéance.",
+    "en": "Organise document tracking and checks before deadlines. · Learning programme",
+    "es": "Organizar el seguimiento documental y los controles antes del vencimiento. · Programa didáctico",
+    "ar": "تنظيم متابعة المستندات والتحقق منها قبل المواعيد النهائية. · برنامج تعليمي",
+    "zh-CN": "组织文件跟踪并在到期前核查。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Définir le besoin, préparer les tests et accompagner les utilisateurs.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Définir le besoin, préparer les tests et accompagner les utilisateurs.",
+    "en": "Define requirements, prepare tests and support users. · Learning programme",
+    "es": "Definir necesidades, preparar pruebas y acompañar a los usuarios. · Programa didáctico",
+    "ar": "تحديد الاحتياجات وإعداد الاختبارات ودعم المستخدمين. · برنامج تعليمي",
+    "zh-CN": "确定需求、准备测试并支持用户。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Planifier les communications et recueillir les difficultés d’usage.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Planifier les communications et recueillir les difficultés d’usage.",
+    "en": "Plan communication and collect usability issues. · Learning programme",
+    "es": "Planificar la comunicación y recoger dificultades de uso. · Programa didáctico",
+    "ar": "تخطيط التواصل وجمع صعوبات الاستخدام. · برنامج تعليمي",
+    "zh-CN": "规划沟通并收集使用困难。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Adapter les gestes et l’environnement de travail.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Adapter les gestes et l’environnement de travail.",
+    "en": "Adapt movements and the working environment. · Learning programme",
+    "es": "Adaptar los movimientos y el entorno de trabajo. · Programa didáctico",
+    "ar": "تكييف الحركات وبيئة العمل. · برنامج تعليمي",
+    "zh-CN": "调整动作与工作环境。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Connaître les conduites à tenir ; cette sensibilisation fictive ne délivre aucun titre officiel.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Connaître les conduites à tenir ; cette sensibilisation fictive ne délivre aucun titre officiel.",
+    "en": "Know how to respond; this illustrative awareness course awards no official qualification. · Learning programme",
+    "es": "Conocer las actuaciones adecuadas; este curso ilustrativo no otorga ninguna titulación oficial. · Programa didáctico",
+    "ar": "معرفة كيفية التصرف؛ هذا التدريب التوضيحي لا يمنح أي شهادة رسمية. · برنامج تعليمي",
+    "zh-CN": "了解应对方法；本示例普及课程不授予任何正式资格。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Repérer les consignes internes et les points de rassemblement.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Repérer les consignes internes et les points de rassemblement.",
+    "en": "Identify internal instructions and assembly points. · Learning programme",
+    "es": "Identificar las instrucciones internas y los puntos de reunión. · Programa didáctico",
+    "ar": "التعرف على التعليمات الداخلية ونقاط التجمع. · برنامج تعليمي",
+    "zh-CN": "识别内部指示与集合地点。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Repérer les obstacles et adapter les pratiques d’équipe.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Repérer les obstacles et adapter les pratiques d’équipe.",
+    "en": "Identify barriers and adapt team practices. · Learning programme",
+    "es": "Identificar obstáculos y adaptar las prácticas del equipo. · Programa didáctico",
+    "ar": "تحديد العوائق وتكييف ممارسات الفريق. · برنامج تعليمي",
+    "zh-CN": "识别障碍并调整团队做法。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Préparer les adaptations avec les interlocuteurs habilités.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Préparer les adaptations avec les interlocuteurs habilités.",
+    "en": "Prepare adjustments with authorised contacts. · Learning programme",
+    "es": "Preparar las adaptaciones con los interlocutores autorizados. · Programa didáctico",
+    "ar": "إعداد التعديلات مع الجهات المختصة. · برنامج تعليمي",
+    "zh-CN": "与授权联系人共同准备调整。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Construire une analyse descriptive et éviter les conclusions non étayées.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Construire une analyse descriptive et éviter les conclusions non étayées.",
+    "en": "Build a descriptive analysis and avoid unsupported conclusions. · Learning programme",
+    "es": "Construir un análisis descriptivo y evitar conclusiones sin fundamento. · Programa didáctico",
+    "ar": "إعداد تحليل وصفي وتجنب الاستنتاجات غير المدعومة. · برنامج تعليمي",
+    "zh-CN": "开展描述性分析并避免无依据的结论。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Participer à un échange professionnel simple et rédiger un message clair.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Participer à un échange professionnel simple et rédiger un message clair.",
+    "en": "Take part in a simple workplace discussion and write a clear message. · Learning programme",
+    "es": "Participar en un intercambio profesional sencillo y redactar un mensaje claro. · Programa didáctico",
+    "ar": "المشاركة في حوار مهني بسيط وكتابة رسالة واضحة. · برنامج تعليمي",
+    "zh-CN": "参与简单的工作交流并撰写清晰信息。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Structurer une demande et rendre un document accessible.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Structurer une demande et rendre un document accessible.",
+    "en": "Structure a request and make a document accessible. · Learning programme",
+    "es": "Estructurar una solicitud y hacer accesible un documento. · Programa didáctico",
+    "ar": "تنظيم طلب وجعل المستند سهل الفهم. · برنامج تعليمي",
+    "zh-CN": "组织申请并提高文件可读性。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Planifier les tâches et expliciter les arbitrages.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Planifier les tâches et expliciter les arbitrages.",
+    "en": "Plan tasks and make trade-offs explicit. · Learning programme",
+    "es": "Planificar tareas y explicar las prioridades elegidas. · Programa didáctico",
+    "ar": "تخطيط المهام وتوضيح المفاضلات. · برنامج تعليمي",
+    "zh-CN": "规划任务并明确取舍。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Préparer une décision et assurer le suivi des actions.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Préparer une décision et assurer le suivi des actions.",
+    "en": "Prepare a decision and follow up on actions. · Learning programme",
+    "es": "Preparar una decisión y hacer seguimiento de las acciones. · Programa didáctico",
+    "ar": "الإعداد لاتخاذ قرار ومتابعة الإجراءات. · برنامج تعليمي",
+    "zh-CN": "准备决策并跟进行动。 · 教学项目"
+  },
+  "Formation et programme entièrement fictifs pour les tests pédagogiques. Réduire les usages inutiles en préservant l’accessibilité et la qualité.": {
+    "fr": "Formation et programme entièrement fictifs pour les tests pédagogiques. Réduire les usages inutiles en préservant l’accessibilité et la qualité.",
+    "en": "Reduce unnecessary use while preserving accessibility and quality. · Learning programme",
+    "es": "Reducir los usos innecesarios manteniendo la accesibilidad y la calidad. · Programa didáctico",
+    "ar": "تقليل الاستخدامات غير الضرورية مع الحفاظ على سهولة الوصول والجودة. · برنامج تعليمي",
+    "zh-CN": "减少不必要的使用，同时保持可访问性与质量。 · 教学项目"
+  },
+  "Gestionnaire paie": {
+    "fr": "Gestionnaire paie",
+    "en": "Payroll administrator",
+    "es": "Gestor de nóminas",
+    "ar": "مسؤول الأجور",
+    "zh-CN": "薪酬专员"
+  },
+  "Gestionnaire de Paie": {
+    "fr": "Gestionnaire de Paie",
+    "en": "Payroll administrator",
+    "es": "Gestor de nóminas",
+    "ar": "مسؤول الأجور",
+    "zh-CN": "薪酬专员"
+  },
+  "Responsable formation": {
+    "fr": "Responsable formation",
+    "en": "Training manager",
+    "es": "Responsable de formación",
+    "ar": "مسؤول التدريب",
+    "zh-CN": "培训负责人"
+  },
+  "Chargé de recrutement": {
+    "fr": "Chargé de recrutement",
+    "en": "Recruitment specialist",
+    "es": "Especialista en selección",
+    "ar": "أخصائي التوظيف",
+    "zh-CN": "招聘专员"
+  },
+  "Gestionnaire administration du personnel": {
+    "fr": "Gestionnaire administration du personnel",
+    "en": "Personnel administrator",
+    "es": "Gestor de administración de personal",
+    "ar": "مسؤول شؤون الموظفين",
+    "zh-CN": "人事管理专员"
+  },
+  "Assistant RH": {
+    "fr": "Assistant RH",
+    "en": "HR assistant",
+    "es": "Asistente de RR. HH.",
+    "ar": "مساعد الموارد البشرية",
+    "zh-CN": "人力资源助理"
+  },
+  "Chargée de mission SIRH": {
+    "fr": "Chargée de mission SIRH",
+    "en": "HRIS analyst",
+    "es": "Analista SIRH",
+    "ar": "محلل نظم الموارد البشرية",
+    "zh-CN": "人力资源系统分析师"
+  },
+  "Analyste SIRH": {
+    "fr": "Analyste SIRH",
+    "en": "HRIS analyst",
+    "es": "Analista SIRH",
+    "ar": "محلل نظم الموارد البشرية",
+    "zh-CN": "人力资源系统分析师"
+  },
+  "Administrateurtrice systèmes": {
+    "fr": "Administrateurtrice systèmes",
+    "en": "Systems administrator",
+    "es": "Administrador de sistemas",
+    "ar": "مسؤول الأنظمة",
+    "zh-CN": "系统管理员"
+  },
+  "DSI": {
+    "fr": "DSI",
+    "en": "Chief information officer",
+    "es": "Director de sistemas de información",
+    "ar": "مدير نظم المعلومات",
+    "zh-CN": "信息系统总监"
+  },
+  "Responsable cybersécurité": {
+    "fr": "Responsable cybersécurité",
+    "en": "Cybersecurity manager",
+    "es": "Responsable de ciberseguridad",
+    "ar": "مسؤول الأمن السيبراني",
+    "zh-CN": "网络安全负责人"
+  },
+  "Data Analyst": {
+    "fr": "Data Analyst",
+    "en": "Data analyst",
+    "es": "Analista de datos",
+    "ar": "محلل بيانات",
+    "zh-CN": "数据分析师"
+  },
+  "Développeuruse Full-Stack": {
+    "fr": "Développeuruse Full-Stack",
+    "en": "Full-stack developer",
+    "es": "Desarrollador full-stack",
+    "ar": "مطور شامل",
+    "zh-CN": "全栈开发工程师"
+  },
+  "Développeureuse Full-Stack": {
+    "fr": "Développeureuse Full-Stack",
+    "en": "Full-stack developer",
+    "es": "Desarrollador full-stack",
+    "ar": "مطور شامل",
+    "zh-CN": "全栈开发工程师"
+  },
+  "Support informatique": {
+    "fr": "Support informatique",
+    "en": "IT support",
+    "es": "Soporte informático",
+    "ar": "الدعم التقني",
+    "zh-CN": "信息技术支持"
+  },
+  "DevOps Engineer": {
+    "fr": "DevOps Engineer",
+    "en": "DevOps engineer",
+    "es": "Ingeniero DevOps",
+    "ar": "مهندس DevOps",
+    "zh-CN": "DevOps工程师"
+  },
+  "Contrôleuruse de gestion": {
+    "fr": "Contrôleuruse de gestion",
+    "en": "Management controller",
+    "es": "Controlador de gestión",
+    "ar": "مراقب التسيير",
+    "zh-CN": "管理控制专员"
+  },
+  "Contrôleureuse de gestion": {
+    "fr": "Contrôleureuse de gestion",
+    "en": "Management controller",
+    "es": "Controlador de gestión",
+    "ar": "مراقب التسيير",
+    "zh-CN": "管理控制专员"
+  },
+  "Contrôleur de Gestion": {
+    "fr": "Contrôleur de Gestion",
+    "en": "Management controller",
+    "es": "Controlador de gestión",
+    "ar": "مراقب التسيير",
+    "zh-CN": "管理控制专员"
+  },
+  "Assistante comptable": {
+    "fr": "Assistante comptable",
+    "en": "Accounting assistant",
+    "es": "Asistente contable",
+    "ar": "مساعد المحاسبة",
+    "zh-CN": "会计助理"
+  },
+  "Assistant comptable": {
+    "fr": "Assistant comptable",
+    "en": "Accounting assistant",
+    "es": "Asistente contable",
+    "ar": "مساعد المحاسبة",
+    "zh-CN": "会计助理"
+  },
+  "Responsable comptabilité": {
+    "fr": "Responsable comptabilité",
+    "en": "Accounting manager",
+    "es": "Responsable de contabilidad",
+    "ar": "مسؤول المحاسبة",
+    "zh-CN": "会计负责人"
+  },
+  "Responsable COMPTA": {
+    "fr": "Responsable COMPTA",
+    "en": "Accounting manager",
+    "es": "Responsable de contabilidad",
+    "ar": "مسؤول المحاسبة",
+    "zh-CN": "会计负责人"
+  },
+  "Trésorier": {
+    "fr": "Trésorier",
+    "en": "Treasury specialist",
+    "es": "Tesorero",
+    "ar": "أمين الخزينة",
+    "zh-CN": "资金管理专员"
+  },
+  "Chargée de comptes": {
+    "fr": "Chargée de comptes",
+    "en": "Account executive",
+    "es": "Gestor de cuentas",
+    "ar": "مسؤول الحسابات",
+    "zh-CN": "客户经理"
+  },
+  "Ingénieure commerciale": {
+    "fr": "Ingénieure commerciale",
+    "en": "Sales engineer",
+    "es": "Ingeniero comercial",
+    "ar": "مهندس مبيعات",
+    "zh-CN": "销售工程师"
+  },
+  "Ingénieur commercial": {
+    "fr": "Ingénieur commercial",
+    "en": "Sales engineer",
+    "es": "Ingeniero comercial",
+    "ar": "مهندس مبيعات",
+    "zh-CN": "销售工程师"
+  },
+  "Directeurtrice commerciale": {
+    "fr": "Directeurtrice commerciale",
+    "en": "Sales director",
+    "es": "Director comercial",
+    "ar": "مدير المبيعات",
+    "zh-CN": "销售总监"
+  },
+  "Directeurtrice commercial": {
+    "fr": "Directeurtrice commercial",
+    "en": "Sales director",
+    "es": "Director comercial",
+    "ar": "مدير المبيعات",
+    "zh-CN": "销售总监"
+  },
+  "Responsable commercial": {
+    "fr": "Responsable commercial",
+    "en": "Sales manager",
+    "es": "Responsable comercial",
+    "ar": "مسؤول المبيعات",
+    "zh-CN": "销售负责人"
+  },
+  "Responsable commerciale": {
+    "fr": "Responsable commerciale",
+    "en": "Sales manager",
+    "es": "Responsable comercial",
+    "ar": "مسؤول المبيعات",
+    "zh-CN": "销售负责人"
+  },
+  "Responsable VENTES": {
+    "fr": "Responsable VENTES",
+    "en": "Sales manager",
+    "es": "Responsable comercial",
+    "ar": "مسؤول المبيعات",
+    "zh-CN": "销售负责人"
+  },
+  "Commercial terrain": {
+    "fr": "Commercial terrain",
+    "en": "Field sales representative",
+    "es": "Comercial de campo",
+    "ar": "مندوب مبيعات ميداني",
+    "zh-CN": "外勤销售代表"
+  },
+  "Commerciale terrain": {
+    "fr": "Commerciale terrain",
+    "en": "Field sales representative",
+    "es": "Comercial de campo",
+    "ar": "مندوب مبيعات ميداني",
+    "zh-CN": "外勤销售代表"
+  },
+  "Responsable grands comptes": {
+    "fr": "Responsable grands comptes",
+    "en": "Key account manager",
+    "es": "Responsable de grandes cuentas",
+    "ar": "مسؤول العملاء الرئيسيين",
+    "zh-CN": "大客户经理"
+  },
+  "Cheffe d'entrepôt": {
+    "fr": "Cheffe d'entrepôt",
+    "en": "Warehouse manager",
+    "es": "Jefe de almacén",
+    "ar": "مسؤول المستودع",
+    "zh-CN": "仓库负责人"
+  },
+  "Agent logistique": {
+    "fr": "Agent logistique",
+    "en": "Logistics operator",
+    "es": "Agente de logística",
+    "ar": "موظف لوجستي",
+    "zh-CN": "物流专员"
+  },
+  "Préparateurtrice de commandes": {
+    "fr": "Préparateurtrice de commandes",
+    "en": "Order picker",
+    "es": "Preparador de pedidos",
+    "ar": "مجهز الطلبات",
+    "zh-CN": "订单拣选员"
+  },
+  "Coordinateurtrice transport": {
+    "fr": "Coordinateurtrice transport",
+    "en": "Transport coordinator",
+    "es": "Coordinador de transporte",
+    "ar": "منسق النقل",
+    "zh-CN": "运输协调员"
+  },
+  "Gestionnaire stocks": {
+    "fr": "Gestionnaire stocks",
+    "en": "Inventory controller",
+    "es": "Gestor de existencias",
+    "ar": "مسؤول المخزون",
+    "zh-CN": "库存管理专员"
+  },
+  "Responsable logistique": {
+    "fr": "Responsable logistique",
+    "en": "Logistics manager",
+    "es": "Responsable de logística",
+    "ar": "مسؤول اللوجستيات",
+    "zh-CN": "物流负责人"
+  },
+  "Responsable LOG": {
+    "fr": "Responsable LOG",
+    "en": "Logistics manager",
+    "es": "Responsable de logística",
+    "ar": "مسؤول اللوجستيات",
+    "zh-CN": "物流负责人"
+  },
+  "Directeurtrice marketing": {
+    "fr": "Directeurtrice marketing",
+    "en": "Marketing director",
+    "es": "Director de marketing",
+    "ar": "مدير التسويق",
+    "zh-CN": "市场营销总监"
+  },
+  "Cheffe de produit": {
+    "fr": "Cheffe de produit",
+    "en": "Product manager",
+    "es": "Jefe de producto",
+    "ar": "مسؤول المنتج",
+    "zh-CN": "产品经理"
+  },
+  "Community Manager": {
+    "fr": "Community Manager",
+    "en": "Community manager",
+    "es": "Gestor de comunidades",
+    "ar": "مدير المجتمعات الرقمية",
+    "zh-CN": "社区运营经理"
+  },
+  "Responsable digital": {
+    "fr": "Responsable digital",
+    "en": "Digital manager",
+    "es": "Responsable digital",
+    "ar": "مسؤول النشاط الرقمي",
+    "zh-CN": "数字业务负责人"
+  },
+  "Graphiste": {
+    "fr": "Graphiste",
+    "en": "Graphic designer",
+    "es": "Diseñador gráfico",
+    "ar": "مصمم جرافيك",
+    "zh-CN": "平面设计师"
+  },
+  "Paralégale": {
+    "fr": "Paralégale",
+    "en": "Paralegal",
+    "es": "Asistente jurídico",
+    "ar": "مساعد قانوني",
+    "zh-CN": "法律助理"
+  },
+  "Directeurtrice juridique": {
+    "fr": "Directeurtrice juridique",
+    "en": "Legal director",
+    "es": "Director jurídico",
+    "ar": "مدير الشؤون القانونية",
+    "zh-CN": "法务总监"
+  },
+  "Responsable JUR": {
+    "fr": "Responsable JUR",
+    "en": "Legal director",
+    "es": "Director jurídico",
+    "ar": "مدير الشؤون القانونية",
+    "zh-CN": "法务总监"
+  },
+  "Juriste contrats": {
+    "fr": "Juriste contrats",
+    "en": "Contracts lawyer",
+    "es": "Jurista de contratos",
+    "ar": "مختص قانوني بالعقود",
+    "zh-CN": "合同法律专员"
+  },
+  "PDG": {
+    "fr": "PDG",
+    "en": "Chief executive officer",
+    "es": "Director general",
+    "ar": "المدير العام",
+    "zh-CN": "首席执行官"
+  },
+  "Directeurtrice général": {
+    "fr": "Directeurtrice général",
+    "en": "Chief executive officer",
+    "es": "Director general",
+    "ar": "المدير العام",
+    "zh-CN": "首席执行官"
+  },
+  "Responsable DIR": {
+    "fr": "Responsable DIR",
+    "en": "Chief executive officer",
+    "es": "Director general",
+    "ar": "المدير العام",
+    "zh-CN": "首席执行官"
+  },
+  "Assistante de direction": {
+    "fr": "Assistante de direction",
+    "en": "Executive assistant",
+    "es": "Asistente de dirección",
+    "ar": "مساعد الإدارة التنفيذية",
+    "zh-CN": "行政助理"
+  },
+  "Responsable sourcing": {
+    "fr": "Responsable sourcing",
+    "en": "Sourcing manager",
+    "es": "Responsable de abastecimiento",
+    "ar": "مسؤول التوريد",
+    "zh-CN": "采购寻源负责人"
+  },
+  "Acheteuruse": {
+    "fr": "Acheteuruse",
+    "en": "Buyer",
+    "es": "Comprador",
+    "ar": "مشتري",
+    "zh-CN": "采购员"
+  },
+  "Directeurtrice achats": {
+    "fr": "Directeurtrice achats",
+    "en": "Purchasing manager",
+    "es": "Responsable de compras",
+    "ar": "مسؤول المشتريات",
+    "zh-CN": "采购负责人"
+  },
+  "Responsable ACHAT": {
+    "fr": "Responsable ACHAT",
+    "en": "Purchasing manager",
+    "es": "Responsable de compras",
+    "ar": "مسؤول المشتريات",
+    "zh-CN": "采购负责人"
+  },
+  "Responsable IT": {
+    "fr": "Responsable IT",
+    "en": "IT manager",
+    "es": "Responsable de TI",
+    "ar": "مسؤول تقنية المعلومات",
+    "zh-CN": "信息技术负责人"
+  },
+  "Responsable RH": {
+    "fr": "Responsable RH",
+    "en": "HR manager",
+    "es": "Responsable de RR. HH.",
+    "ar": "مسؤول الموارد البشرية",
+    "zh-CN": "人力资源负责人"
+  },
+  "Responsable MKT": {
+    "fr": "Responsable MKT",
+    "en": "Marketing manager",
+    "es": "Responsable de marketing",
+    "ar": "مسؤول التسويق",
+    "zh-CN": "市场营销负责人"
+  },
+  "Chargée de développement RH": {
+    "fr": "Chargée de développement RH",
+    "en": "HR development specialist",
+    "es": "Especialista en desarrollo de RR. HH.",
+    "ar": "أخصائي تطوير الموارد البشرية",
+    "zh-CN": "人力资源发展专员"
+  },
+  "Chargé de mission RH": {
+    "fr": "Chargé de mission RH",
+    "en": "HR development specialist",
+    "es": "Especialista en desarrollo de RR. HH.",
+    "ar": "أخصائي تطوير الموارد البشرية",
+    "zh-CN": "人力资源发展专员"
+  },
+  "Analyste RH": {
+    "fr": "Analyste RH",
+    "en": "HR analyst",
+    "es": "Analista de RR. HH.",
+    "ar": "محلل الموارد البشرية",
+    "zh-CN": "人力资源分析师"
+  },
+  "DRH": {
+    "fr": "DRH",
+    "en": "HR director",
+    "es": "Director de RR. HH.",
+    "ar": "مدير الموارد البشرية",
+    "zh-CN": "人力资源总监"
+  },
+  "COMPTABLE GÉNÉRAL (H/F)": {
+    "fr": "COMPTABLE GÉNÉRAL (H/F)",
+    "en": "General accountant",
+    "es": "Contable general",
+    "ar": "محاسب عام",
+    "zh-CN": "总账会计"
+  },
+  "Rattachement à vérifier": {
+    "fr": "Rattachement à vérifier",
+    "en": "Reporting line to verify",
+    "es": "Adscripción por verificar",
+    "ar": "تبعية إدارية تتطلب التحقق",
+    "zh-CN": "待核实的隶属关系"
+  },
+  "Dossier administratif": {
+    "fr": "Dossier administratif",
+    "en": "Administrative dossier",
+    "es": "Expediente administrativo",
+    "ar": "ملف إداري",
+    "zh-CN": "行政档案"
+  },
+  "Besoin d’un repère ? Retrouvez les explications et les parcours d’utilisation.": {
+    "fr": "Besoin d’un repère ? Retrouvez les explications et les parcours d’utilisation.",
+    "en": "Need guidance? Find explanations and usage walkthroughs.",
+    "es": "¿Necesita orientación? Consulte las explicaciones y los recorridos de uso.",
+    "ar": "تحتاج إلى إرشاد؟ اطّلع على الشروحات ومسارات الاستخدام.",
+    "zh-CN": "需要指引？查看说明与使用流程。"
+  },
+  "Texte original": {
+    "fr": "Texte original",
+    "en": "Original text",
+    "es": "Texto original",
+    "ar": "النص الأصلي",
+    "zh-CN": "原文"
+  },
+  "Référence externe pour développer les pratiques de gestion RH et les connaissances en droit du travail.": {
+    "fr": "Référence externe pour développer les pratiques de gestion RH et les connaissances en droit du travail.",
+    "en": "External reference for developing HR practices and labour-law knowledge.",
+    "es": "Referencia externa para desarrollar prácticas de RR. HH. y conocimientos de derecho laboral.",
+    "ar": "مرجع خارجي لتطوير ممارسات الموارد البشرية ومعارف قانون العمل.",
+    "zh-CN": "用于提升人力资源实践和劳动法知识的外部参考。"
+  },
+  "Référence externe pour approfondir l’analyse et la présentation de données avec Excel.": {
+    "fr": "Référence externe pour approfondir l’analyse et la présentation de données avec Excel.",
+    "en": "External reference for advanced data analysis and presentation with Excel.",
+    "es": "Referencia externa para profundizar en el análisis y la presentación de datos con Excel.",
+    "ar": "مرجع خارجي لتعميق تحليل البيانات وعرضها باستخدام إكسل.",
+    "zh-CN": "用于深入学习Excel数据分析和展示的外部参考。"
+  },
+  "Intervenant hors du périmètre accessible": {
+    "fr": "Intervenant hors du périmètre accessible",
+    "en": "Actor outside accessible scope",
+    "es": "Interviniente fuera del ámbito accesible",
+    "ar": "متدخل خارج نطاق الاطلاع",
+    "zh-CN": "操作人不在可访问范围内"
+  },
+  "Intervenant non renseigné": {
+    "fr": "Intervenant non renseigné",
+    "en": "Actor not recorded",
+    "es": "Interviniente no registrado",
+    "ar": "المتدخل غير مسجل",
+    "zh-CN": "未记录操作人"
+  },
+  "Lire l’article": {
+    "en": "Read the article",
+    "es": "Leer el artículo",
+    "ar": "قراءة المقال",
+    "zh-CN": "阅读文章"
+  },
+  "Lire la suite": {
+    "en": "Read more",
+    "es": "Leer más",
+    "ar": "اقرأ المزيد",
+    "zh-CN": "继续阅读"
+  },
+  "À renseigner": {
+    "en": "To be entered",
+    "es": "Por completar",
+    "ar": "يُرجى إدخالها",
+    "zh-CN": "待填写"
+  },
+  "date non renseignée": {
+    "en": "date not recorded",
+    "es": "fecha no registrada",
+    "ar": "التاريخ غير مسجل",
+    "zh-CN": "日期未登记"
+  },
+  "Formation annulée": {
+    "en": "Course cancelled",
+    "es": "Formación cancelada",
+    "ar": "تم إلغاء التدريب",
+    "zh-CN": "培训已取消"
+  },
+  "Prochaine session :": {
+    "en": "Next session:",
+    "es": "Próxima sesión:",
+    "ar": "الدورة القادمة:",
+    "zh-CN": "下次场次："
+  },
+  "Aucune session à venir": {
+    "en": "No upcoming session",
+    "es": "No hay próximas sesiones",
+    "ar": "لا توجد دورة قادمة",
+    "zh-CN": "暂无后续场次"
+  },
+  "Disponibilité à vérifier": {
+    "en": "Availability to be checked",
+    "es": "Disponibilidad por verificar",
+    "ar": "يجب التحقق من التوفر",
+    "zh-CN": "名额待确认"
+  },
+  "place(s) disponible(s)": {
+    "en": "place(s) available",
+    "es": "plaza(s) disponible(s)",
+    "ar": "مقعد متاح",
+    "zh-CN": "个可用名额"
+  },
+  "Suivi incomplet": {
+    "en": "Incomplete tracking",
+    "es": "Seguimiento incompleto",
+    "ar": "متابعة غير مكتملة",
+    "zh-CN": "跟踪信息不完整"
   }
 }

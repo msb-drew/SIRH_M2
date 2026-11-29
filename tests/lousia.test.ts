@@ -11,7 +11,7 @@ test('Actualités : archives exclues, aucun double affichage de la une et source
 });
 test('Actualités : catégories et date se combinent ; pagination conserve toutes les autres publications',()=>{
  assert.equal(newsFeed(articles,{categorie:'Formation',depuis:'2026-01-01'}).total,0);
- const many=Array.from({length:29},(_,id)=>({...articles[1],id:String(id).padStart(2,'0')}));const seen=new Set<string>();for(const page of ['1','2','3'])for(const article of newsFeed(many,{page}).others){assert.notEqual(article.id,'00');assert.equal(seen.has(article.id),false);seen.add(article.id)}assert.equal(seen.size,28);assert.equal(newsFeed(many,{page:'-8'}).page,1);
+ const many=Array.from({length:29},(_,id)=>({...articles[1],id:String(id).padStart(2,'0')}));const first=newsFeed(many,{}),second=newsFeed(many,{page:'2'}),last=newsFeed(many,{page:'5'});assert.equal(first.others.length,6);assert.equal(second.others.length,12);assert.deepEqual(second.others.slice(0,6),first.others);assert.equal(last.others.length,28);assert.equal(new Set(last.others.map(a=>a.id)).size,28);assert.ok(last.others.every(a=>a.id!==last.featured.id));assert.equal(newsFeed(many,{page:'-8'}).page,1);
 });
 test('Pièces : validation de signature réelle, PNG tronqué et faux PDF refusés',()=>{
  const bytes=(s:string)=>new TextEncoder().encode(s);assert.equal(privateFileType(bytes('%PDF-1.7')), 'application/pdf');assert.equal(privateFileType(bytes('cv.pdf')),null);assert.equal(privateFileType(Uint8Array.from([137,80,78,71])),null);assert.equal(privateFileType(Uint8Array.from([137,80,78,71,13,10,26,10])),'image/png');assert.equal(privateFileType(Uint8Array.from([255,216,255,224])),'image/jpeg');assert.equal(privateFileType(new Uint8Array()),null);

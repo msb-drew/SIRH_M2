@@ -34,3 +34,5 @@
 
 /* Scoped private upload controls, available in every affected module. */
 .private-upload-fields{border:0;padding:0;margin:0;display:grid;gap:16px;min-width:0}.private-upload-fields button{justify-self:start}.candidate-document-version{padding:12px 0;border-bottom:1px solid var(--line,#dce3ed)}.candidate-document-version p{margin:4px 0}.candidate-document-version .badge{margin-inline-start:10px}
+
+.record-original-toggle{font-size:12px;padding:3px 7px;margin-inline-start:8px;background:transparent;border-color:#c9d6e7;vertical-align:baseline}.translated-record{white-space:inherit}

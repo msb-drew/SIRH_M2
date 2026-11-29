@@ -20,6 +20,6 @@ export function PrivateUploadForm({action,children,disabled=false,label='Dépose
  }
  return <form action={action} method="post" encType="multipart/form-data" className="hr-form" onSubmit={upload} aria-busy={busy}>
   <fieldset disabled={disabled||busy} className="private-upload-fields">{children}<button type="submit" disabled={disabled||busy}><T k={busy?'Envoi en cours…':label}/></button></fieldset>
-  <p role={failed?'alert':'status'} className={failed?'notice error':'hr-help'}>{message||'Sélectionnez le fichier, puis déposez-le. Sa sélection seule ne l’enregistre pas.'}</p>
+  <p role={failed?'alert':'status'} className={failed?'notice error':'hr-help'}>{<T k={message||'Sélectionnez le fichier, puis déposez-le. Sa sélection seule ne l’enregistre pas.'}/>}</p>
  </form>;
 }
