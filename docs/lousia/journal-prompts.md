@@ -10,3 +10,5 @@
 - **Accord des deux lots reçu :** « Oui, autoriser les deux lots décrits ». Nettoyage fermé de 205 lignes/11 fichiers exécuté ; 24 contrôles positifs réussis, puis sauvegarde et retrait des seules 518 lignes/8 fichiers du lot contrôlé. Audit final : aucune cible restante, salariés et comptes conservés.
 - **Sécurité des accès techniques :** la tentative de récupération de clés privilégiées a été refusée par le contrôle automatique ; aucune clé récupérée. L’alternative sûre du CLI officiel Storage déjà authentifié a permis le retrait des chemins exacts sans remise de clé à l’agent.
 - **Dernier ajustement :** la file de traitement RH exclut les brouillons personnels non soumis ; les brouillons restent visibles à leur auteur dans le profil Collaborateur.
+
+**Publication vérifiée :** Preview Louisa Ready, code applicatif `54be2e4`, accès anonyme à la connexion HTTP 200 après accord précis ; 24 contrôles de pages et 15 contrôles modules/PDF réussis en ligne, trois connexions/déconnexions navigateur et rendu tablette vérifiés. [URL, preuves et limites de la recette déployée](preview.md). Aucun remplacement de production.

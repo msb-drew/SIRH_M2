@@ -35,7 +35,7 @@ La migration documentaire autorisée et appliquée est `202611280010_lousia_docu
 | Actualités, ordinateur/tablette/mobile | Captures sous trois profils ; aucun débordement après correction | `actualites-apres-*.png` |
 | Recherche et article | État vide sous Collaborateur ; filtre à un résultat et lecture avec source sous Manager | Captures et `manager-visual-results.json` |
 
-Ces preuves sont dans `private/lousia/`. Les essais navigateur interrompus ne sont pas comptés comme des réussites. La compilation optimisée de validation incluant les derniers ajustements de style et de l’assistant a réussi (`build-release.txt`). La version Louisa n’a pas encore été publiée sur Vercel.
+Ces preuves sont dans `private/lousia/`. Les essais navigateur interrompus ne sont pas comptés comme des réussites. La compilation optimisée de validation incluant les derniers ajustements de style et de l’assistant a réussi (`build-release.txt`). La version Louisa a ensuite été publiée et vérifiée en Preview ; voir preview.md.
 
 ## Nettoyage et préservation
 
@@ -47,6 +47,8 @@ Les 31 contrôles finaux ne retrouvent aucune des lignes ni aucun des 19 objets 
 
 La recette positive des quatre catégories a été faite avec le profil Collaborateur 1013 ; le traitement avec RH 1012 et les entretiens/restrictions avec le manager réel 2001. Le profil Manager partage les mêmes mécanismes personnels, mais les quatre créations personnelles n’ont pas été répétées sous ce profil. Une panne réseau/Supabase volontaire n’a pas été provoquée ; l’erreur de format et la conservation du formulaire ont été vérifiées dans le navigateur.
 
-La recette métier ci-dessus a eu lieu localement avec la vraie base de démonstration. Le nouveau déploiement et ses contrôles sont consignés séparément lorsqu’ils sont réalisés. Le lien `9xuewr0p2` reste antérieur à Louisa. La production n’est pas remplacée.
+La recette métier ci-dessus a eu lieu localement avec la vraie base de démonstration. Le nouveau déploiement et ses contrôles réalisés sont consignés dans preview.md. Le lien `9xuewr0p2` reste antérieur à Louisa. La production n’est pas remplacée.
 
 Compilation optimisée finale réussie (`private/lousia/build-final.txt`). Après nettoyage, 24 contrôles supplémentaires sur les routes réelles et la séparation des brouillons ont été exécutés ; résultat consigné dans `post-cleanup-results.json`.
+
+**Publication vérifiée :** Preview Louisa Ready, code applicatif `54be2e4`, accès anonyme à la connexion HTTP 200 après accord précis ; 24 contrôles de pages et 15 contrôles modules/PDF réussis en ligne, trois connexions/déconnexions navigateur et rendu tablette vérifiés. [URL, preuves et limites de la recette déployée](preview.md). Aucun remplacement de production.

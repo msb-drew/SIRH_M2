@@ -19,3 +19,5 @@
 | Nettoyage des anciennes recettes | Corrigé et testé | Corrigé et testé | Corrigé et testé | Accord reçu ; 205 lignes/11 fichiers retirés, puis 518 lignes/8 fichiers de recette ; audit fermé à zéro. |
 
 « Corrigé mais non testé » décrit une modification sans validation complète du résultat métier, et non une résolution démontrée du défaut initial. Ces tests métier ont été effectués localement sur la vraie base de démonstration. Les vérifications du déploiement sont consignées séparément.
+
+**Publication vérifiée :** Preview Louisa Ready, code applicatif `54be2e4`, accès anonyme à la connexion HTTP 200 après accord précis ; 24 contrôles de pages et 15 contrôles modules/PDF réussis en ligne, trois connexions/déconnexions navigateur et rendu tablette vérifiés. [URL, preuves et limites de la recette déployée](preview.md). Aucun remplacement de production.

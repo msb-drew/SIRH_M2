@@ -1,12 +1,18 @@
 # SIRH M2
 
+## Louisa — Preview du 29 novembre 2026
+
+**[Dernière version Louisa accessible aux collègues](https://sirh-m2-l402119fs-msb-drew-team.vercel.app/connexion)** — code `54be2e4`, branche `ameliorations-sirh`, connexion SIRH obligatoire, aucun compte Vercel nécessaire. CV et justificatifs persistants avec confirmation réelle, confidentialité du recrutement, séparation des demandes personnelles et du traitement RH, retrait de Fidélisation et nouvelle composition des Actualités.
+
+128 tests unitaires, 24 contrôles de workflow locaux et contrôles de lecture/sécurité réussis ; **39 contrôles HTTP/modules/PDF réussis sur cette Preview**, plus les trois connexions navigateur. Nettoyages précisément autorisés et sauvegardés, salariés/comptes conservés ; production inchangée. [Publication et limites](docs/lousia/preview.md), [bilan](docs/lousia/bilan-local.md), [matrice par profil](docs/lousia/matrice-recette.md), [journal](docs/lousia/journal-prompts.md). Les sections suivantes concernent des versions antérieures.
+
 ## ADP et général Mélina — 28 novembre 2026
 
 Lot cumulatif sur `ameliorations-sirh` : organigramme progressif et panneau individuel sous RLS, accès rapides avant les échéances RH/Manager, cinq langues persistantes et adaptations mobiles. Les espaces Entretiens & performance, Applications RH et Santé au travail sont retirés de cette nouvelle interface ; leurs données historiques sont conservées. L'assistant existant reste accessible par le robot et `/assistant`. Les entretiens de recrutement et les visites médicales ADP sont conservés.
 
 124 tests automatisés réussis et compilation optimisée vérifiée. [Compte rendu et limites](docs/adp-general/compte-rendu.md), [mesures avant/après](docs/adp-general/performances.md), [journal de prompts](docs/adp-general/journal-prompts.md). **La migration de correction des profils reste proposée, non appliquée avant accord sur la seule démonstration** : [détail des changements](docs/adp-general/profils-proposes.md). Aucun déploiement de production ni changement de mot de passe. Les liens ci-dessous documentent des livraisons précédentes et ne désignent pas automatiquement ce dernier lot.
 
-[État de la publication](docs/adp-general/deploiement.md) : la [Preview ADP et général Mélina](https://sirh-m2-9xuewr0p2-msb-drew-team.vercel.app/connexion) est Ready, commit `5399581`, avec les trois connexions et quinze pages contrôlées en ligne. Sa protection Vercel reste active dans l'attente de l'accord pour le domaine exact ; ce lien n'est pas encore présenté comme accessible sans compte Vercel.
+[État de la publication](docs/adp-general/deploiement.md) : la [Preview ADP et général Mélina](https://sirh-m2-9xuewr0p2-msb-drew-team.vercel.app/connexion) est Ready, commit `5399581`, avec les trois connexions et quinze pages contrôlées en ligne. Son exception Vercel a ensuite été autorisée et appliquée ; cette ancienne Preview reste disponible, mais n’inclut pas Louisa.
 
 ## Gouvernance IT — Preview du 25 novembre 2026
 

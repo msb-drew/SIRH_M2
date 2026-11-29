@@ -9,3 +9,5 @@ L’audit final confirme le retrait des 723 lignes et 19 objets ciblés, la cons
 La publication est exclusivement une Preview du projet existant. La production et la branche d’origine sont conservées. Les vérifications déployées sont détaillées séparément après publication.
 
 Compilation optimisée finale réussie (`private/lousia/build-final.txt`). Après nettoyage, 24 contrôles supplémentaires sur les routes réelles et la séparation des brouillons ont été exécutés ; résultat consigné dans `post-cleanup-results.json`.
+
+**Publication vérifiée :** Preview Louisa Ready, code applicatif `54be2e4`, accès anonyme à la connexion HTTP 200 après accord précis ; 24 contrôles de pages et 15 contrôles modules/PDF réussis en ligne, trois connexions/déconnexions navigateur et rendu tablette vérifiés. [URL, preuves et limites de la recette déployée](preview.md). Aucun remplacement de production.
