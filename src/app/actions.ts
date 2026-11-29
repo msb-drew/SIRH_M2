@@ -27,9 +27,9 @@ export async function login(f:FormData){
 }
 export async function logout(){const client=await db();await client.auth.signOut({scope:'local'});const jar=await cookies();jar.delete('sirh-remember');jar.delete('sirh-recovery');redirect('/connexion')}
 export async function act(f:FormData){
- const {client,employee}=await identity();const type=text(f,'action');const back=safeActionReturn(text(f,'back'));let errorMessage='';
+ const {client,employee}=await identity();const type=text(f,'action');let back=safeActionReturn(text(f,'back'));let errorMessage='';
  if(isReadOnlyPreview())redirect(actionResultURL(back,'Prévisualisation en lecture seule : les données de la version initiale sont préservées.'));
- const rpc=async(name:string,args:Record<string,unknown>)=>{const {error}=await client.rpc(name,args);if(error)throw new Error(error.message)};
+ const rpc=async(name:string,args:Record<string,unknown>)=>{const {data,error}=await client.rpc(name,args);if(error)throw new Error(error.message);return data};
  const insert=async(table:string,values:Record<string,unknown>)=>{const {error}=await client.from(table).insert(values);if(error)throw new Error(error.message)};
  const rh=()=>{if(employee.role!=='RH_ADMIN')throw new Error('Cette opération est réservée aux RH.')};
  try{
@@ -52,7 +52,7 @@ export async function act(f:FormData){
  case 'qualification':rh();await insert('qualifications',{title:text(f,'title'),validity_months:number(f,'validity_months'),service:text(f,'service')||null,poste:text(f,'poste')||null});break;
  case 'qualification_obtained':rh();await insert('employee_qualifications',{qualification_id:text(f,'qualification_id'),employee_id:number(f,'employee_id'),obtained:text(f,'obtained')});break;
  case 'job':case 'job_edit':{rh();const values=jobForm(f);const manager=await (v3Enabled()?client.rpc('employee_snapshot').select('id'):client.from('employees').select('id')).eq('id',values.manager_id).maybeSingle();if(manager.error||!manager.data)throw Error('Sélectionnez un manager autorisé.');if(type==='job')await insert('jobs',values);else{const result=await client.from('jobs').update(values).eq('id',text(f,'id')).select('id').single();if(result.error||!result.data)throw Error('L’offre ne peut pas être modifiée.');}break;}
- case 'candidate':{rh();await rpc('ats_create_candidate',{jid:text(f,'job_id'),details:{nom:text(f,'nom'),prenom:text(f,'prenom'),email:text(f,'email'),phone:text(f,'phone'),source:text(f,'source'),skills:text(f,'skills')}});break;}
+ case 'candidate':{rh();const applicationId=await rpc('ats_create_candidate',{jid:text(f,'job_id'),details:{nom:text(f,'nom'),prenom:text(f,'prenom'),email:text(f,'email'),phone:text(f,'phone'),source:text(f,'source'),skills:text(f,'skills')}});back='/recrutement/candidatures/'+applicationId;break;}
  case 'candidate_skills':{if(!['RH_ADMIN','MANAGER'].includes(employee.role)||text(f,'confirmed')!=='yes')throw Error('Vérification du recruteur requise.');const a=await client.from('applications').select('candidate_id').eq('id',text(f,'application_id')).single();if(a.error)throw Error('Candidature inaccessible.');const skills=skillList(text(f,'skills')).join(' | ');if(skills.length>10000)throw Error('Compétences limitées à 10 000 caractères.');const result=await client.from('candidates').update({skills}).eq('id',a.data.candidate_id).select('id').single();if(result.error)throw Error('Enregistrement des compétences refusé.');break;}
  case 'move':await rpc('move_application',{aid:text(f,'id'),target:text(f,'stage'),motif:text(f,'reason')});break;
  case 'interview':{const value=interviewForm(f);await rpc('ats_schedule_interview',{aid:text(f,'application_id'),starts_at:value.date,minutes:value.duration,mode:value.kind,participants:value.interviewer_ids});break;}

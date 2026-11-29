@@ -11,7 +11,7 @@ export function melinaNavigation(role:Role,employeeId:number):NavigationGroup[]{
   {title:'Temps et activités',icon:'calendar',items:[item('Planning','/gta/planning'),item('Demandes','/gta/demandes'),item('Compteurs','/gta/compteurs'),item('Tableau de bord','/gta/statistiques',management),item('Nouvelle absence','/gta/nouvelle-demande'),item('Historique','/gta/historique'),item('Équipe & validations','/gta/validations',rh)]},
   {title:'Formation',icon:'training',items:[item('Catalogue','/formation/catalogue'),item('Demandes & inscriptions',role==='COLLABORATEUR'?'/formation/mes-demandes':'/formation/inscriptions'),item('Habilitations','/formation/habilitations'),item('Bilan & suivi',role==='COLLABORATEUR'?'/formation/historique':'/formation/bilan')]},
   {title:'Recrutement',icon:'jobs',items:[item('Offres d’emploi','/recrutement/offres'),item('Candidats','/recrutement/kanban',management),item('Entretiens','/recrutement/entretiens',management),item('Intégration','/recrutement/integration',management),item('Statistiques','/recrutement/statistiques',management)]},
-  {title:'Reporting RH',icon:'reporting',items:[item('Rapports & analyses','/reporting',management),item('Simulations','/reporting/simulations',management),item("Prévention de l’attrition et fidélisation",'/reporting/fidelisation',rh)]},
+  {title:'Reporting RH',icon:'reporting',items:[item('Rapports & analyses','/reporting',management),item('Simulations','/reporting/simulations',management)]},
   ...actifNavigation().filter(g=>['requests','news','settings'].includes(g.icon)),
  ];
 }

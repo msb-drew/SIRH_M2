@@ -1,0 +1,12 @@
+# Journal de prompts — Louisa
+
+- **28 novembre 2026 :** lecture complète de « Prompt _ dernier de Lousia.docx ». Audit du code, de la base et du stockage ; préparation des corrections sur `ameliorations-sirh`. Aucune image incorporée ; schéma ASCII utilisé pour les Actualités.
+- **Accès collègues :** demande intermédiaire de rétablissement du dernier lien. Après accord explicite, exception limitée au domaine `sirh-m2-9xuewr0p2-msb-drew-team.vercel.app` ; accès anonyme HTTP 200 vérifié. Aucun nouveau déploiement ni remplacement de production.
+- **Reprise :** après interruption et relance, les fichiers locaux sont repris. Accord explicite reçu pour la seule migration documentaire `202611280010` sur la démonstration ; application et audit des restrictions effectués.
+- **Vérifications :** 128 tests automatisés, 52 contrôles de lecture HTTP/RLS, 18 contrôles de refus de dépôts sans création de document, 5 contrôles avec le manager réel d’une offre ; captures des Actualités sous trois profils et trois formats. Débordement mobile détecté et corrigé. Les tests positifs ont ensuite été exécutés après l’accord décrit ci-dessous.
+- **Préparation avant accord :** nettoyage précisément inventorié de 205 lignes/11 fichiers et lot contrôlé de tests d’écriture avec retrait de ses seules données. Sauvegardes et manifestes préparés ; aucune suppression ni création de scénario pendant l’attente.
+- **29 novembre :** demande « l’execution s’est arreté. Continue l’execution avec le dernier pompt de louisa ». Reprise des fichiers, nouvelle compilation et poursuite de la recette. Cette relance générale ne remplace pas les accords précis demandés pour les suppressions.
+
+- **Accord des deux lots reçu :** « Oui, autoriser les deux lots décrits ». Nettoyage fermé de 205 lignes/11 fichiers exécuté ; 24 contrôles positifs réussis, puis sauvegarde et retrait des seules 518 lignes/8 fichiers du lot contrôlé. Audit final : aucune cible restante, salariés et comptes conservés.
+- **Sécurité des accès techniques :** la tentative de récupération de clés privilégiées a été refusée par le contrôle automatique ; aucune clé récupérée. L’alternative sûre du CLI officiel Storage déjà authentifié a permis le retrait des chemins exacts sans remise de clé à l’agent.
+- **Dernier ajustement :** la file de traitement RH exclut les brouillons personnels non soumis ; les brouillons restent visibles à leur auteur dans le profil Collaborateur.

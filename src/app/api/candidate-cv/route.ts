@@ -5,7 +5,7 @@ export const maxDuration=60;
 export async function POST(req:NextRequest){
  const headers={'Cache-Control':'private, no-store'};
  if(!isSameRequestOrigin(req.headers.get('origin'),req.headers.get('host'),req.url))return NextResponse.json({error:'Origine refusée.'},{status:403,headers});
- const {client,employee}=await identity();if(!['RH_ADMIN','MANAGER'].includes(employee.role))return NextResponse.json({error:'Accès recruteur requis.'},{status:403,headers});
+ const {client,employee}=await identity();if(employee.role!=='RH_ADMIN')return NextResponse.json({error:'Accès recruteur requis.'},{status:403,headers});
  if(Number(req.headers.get('content-length'))>4194304+20000)return NextResponse.json({error:'CV limité à 4 Mo.'},{status:413,headers});
  try{
   const form=await req.formData(),aid=z.uuid().parse(form.get('application_id')),application=await client.from('applications').select('id,candidate_id').eq('id',aid).maybeSingle();

@@ -16,11 +16,11 @@ export async function saveHRRequest(form:FormData){
  const parsed=draft.safeParse({id:text(form,'id'),category:text(form,'category'),subject:text(form,'subject'),description:text(form,'description'),amount:text(form,'amount'),starts:text(form,'starts_on'),ends:text(form,'ends_on')});
  if(!parsed.success)result('/mes-demandes-rh',parsed.error.issues[0].message);
  const v=parsed.data;let id:string;
- try{const {client}=await writable();const {data,error}=await client.rpc('hr_save_request',{rid:v.id||null,kind:v.category,title:v.subject,body:v.description,requested_amount:v.amount===''?null:v.amount,first_day:v.starts,last_day:v.ends});if(error)throw new Error(error.message);id=data;}catch(e){result(v.id?'/mes-demandes-rh/'+v.id:'/mes-demandes-rh/nouvelle/'+v.category,e instanceof Error?e.message:'Enregistrement impossible.');}
+ try{const {client,employee}=await writable();if(employee.role==='RH_ADMIN')throw Error('Utilisez votre profil Collaborateur pour vos demandes personnelles.');const {data,error}=await client.rpc('hr_save_request',{rid:v.id||null,kind:v.category,title:v.subject,body:v.description,requested_amount:v.amount===''?null:v.amount,first_day:v.starts,last_day:v.ends});if(error)throw new Error(error.message);id=data;}catch(e){result(v.id?'/mes-demandes-rh/'+v.id:'/mes-demandes-rh/nouvelle/'+v.category,e instanceof Error?e.message:'Enregistrement impossible.');}
  refresh();result('/mes-demandes-rh/'+id);
 }
 export async function submitHRRequest(form:FormData){
- const id=uuid.parse(text(form,'id'));try{const {client}=await writable();const {error}=await client.rpc('hr_submit_request',{rid:id});if(error)throw new Error(error.message)}catch(e){result('/mes-demandes-rh/'+id,e instanceof Error?e.message:'Envoi impossible.');}refresh();result('/mes-demandes-rh/'+id);
+ const id=uuid.parse(text(form,'id'));try{const {client,employee}=await writable();if(employee.role==='RH_ADMIN')throw Error('Utilisez votre profil Collaborateur pour vos demandes personnelles.');const {error}=await client.rpc('hr_submit_request',{rid:id});if(error)throw new Error(error.message)}catch(e){result('/mes-demandes-rh/'+id,e instanceof Error?e.message:'Envoi impossible.');}refresh();result('/mes-demandes-rh/'+id);
 }
 export async function decideHRRequest(form:FormData){
  const id=uuid.parse(text(form,'id')),decision=z.enum(['En cours','Validée','Refusée']).parse(text(form,'decision')),note=z.string().max(4000).parse(text(form,'note'));
