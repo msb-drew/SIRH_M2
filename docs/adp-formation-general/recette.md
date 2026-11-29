@@ -31,8 +31,12 @@
 
 Les décisions de formation n’ont pas été rejouées en écriture : aucun scénario fictif supplémentaire n’a été autorisé pour cette mission. Les actions sont présentes et leurs règles antérieures sont conservées ; les tests unitaires des règles existantes passent. Les historiques antérieurs sans événement détaillé ne sont pas reconstitués.
 
-Preview finale et contrôles en ligne : à compléter après publication. La production ne doit pas être remplacée.
+Preview finale publiée, ouverte après accord précis et testée : voir preview-et-acces.md. La production est conservée.
 
 ## Contrôle en ligne intermédiaire
 
 Preview 834da9a : statut Ready, connexion RH et manager réussies, Accueil avec 1 005 salariés et soldes collectifs, 93 demandes Formation côté RH et six côté manager, actualités 7 puis 13 puis 18 cartes sans doublon. Le libellé d’Accueil sur les dates a ensuite été précisé pour distinguer la date des synthèses éditoriales de celle des textes sources. Cette précision ne modifie aucune donnée. La Preview finale doit inclure ce dernier ajustement.
+
+## Bilan final
+
+Code applicatif final dc27a36, Preview Ready, 45 contrôles locaux et 45 contrôles en ligne réussis, 131 tests unitaires réussis. Accès anonyme au formulaire SIRH confirmé HTTP 200. Aucune écriture métier pendant la recette. Les décisions de formation de bout en bout restent à valider par les utilisatrices dans la démonstration, sans données supplémentaires créées par l’agent. La relecture des traductions et les sources médicales manquantes restent à fournir/valider humainement.
