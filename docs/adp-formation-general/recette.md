@@ -7,7 +7,7 @@
 - Organigramme : répertoire minimal récursif, ancêtres et descendants, chemin vers l’utilisateur, présence de sa position même dans un groupe de postes. Compteurs, listes, panneau, recherche et zoom conservés.
 - Visites : accès du collaborateur à son propre suivi existant depuis le même module ADP. Refus manager conservé. Aucun dossier médical inventé.
 - Actualités : 18 illustrations distinctes, DDADUE à la une, carte horizontale et grille 3/2/1, six articles secondaires puis Voir plus. Quinze publications approuvées ajoutées aux trois CNIL conservées.
-- Traductions : système existant étendu aux cinq langues (2 939 entrées complètes), dates et nombres localisés dans les composants concernés, titres/objectifs des formations et articles traduits, textes libres originaux conservés. Les noms, identifiants, organismes et documents officiels ne sont pas traduits.
+- Traductions : système existant étendu aux cinq langues (2 940 entrées complètes), dates et nombres localisés dans les composants concernés, titres/objectifs des formations et articles traduits, textes libres originaux conservés. Les noms, identifiants, organismes et documents officiels ne sont pas traduits.
 - Libellés techniques connus retirés de la présentation ; les commentaires, historiques, noms propres et mentions de provenance utiles sont conservés.
 
 ## Tests réellement effectués en local
@@ -32,3 +32,7 @@
 Les décisions de formation n’ont pas été rejouées en écriture : aucun scénario fictif supplémentaire n’a été autorisé pour cette mission. Les actions sont présentes et leurs règles antérieures sont conservées ; les tests unitaires des règles existantes passent. Les historiques antérieurs sans événement détaillé ne sont pas reconstitués.
 
 Preview finale et contrôles en ligne : à compléter après publication. La production ne doit pas être remplacée.
+
+## Contrôle en ligne intermédiaire
+
+Preview 834da9a : statut Ready, connexion RH et manager réussies, Accueil avec 1 005 salariés et soldes collectifs, 93 demandes Formation côté RH et six côté manager, actualités 7 puis 13 puis 18 cartes sans doublon. Le libellé d’Accueil sur les dates a ensuite été précisé pour distinguer la date des synthèses éditoriales de celle des textes sources. Cette précision ne modifie aucune donnée. La Preview finale doit inclure ce dernier ajustement.

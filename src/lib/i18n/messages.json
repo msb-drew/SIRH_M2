@@ -17981,5 +17981,11 @@
     "es": "Seguimiento incompleto",
     "ar": "متابعة غير مكتملة",
     "zh-CN": "跟踪信息不完整"
+  },
+  "Les dates affichées sont celles des publications enregistrées. Consultez les sources pour connaître la date des textes d’origine.": {
+    "en": "The dates shown are those of the recorded publications. Consult the sources for the dates of the original texts.",
+    "es": "Las fechas indicadas corresponden a las publicaciones registradas. Consulte las fuentes para conocer las fechas de los textos originales.",
+    "ar": "التواريخ المعروضة هي تواريخ المنشورات المسجلة. راجع المصادر لمعرفة تواريخ النصوص الأصلية.",
+    "zh-CN": "显示日期为已登记文章的发布日期。原始文本日期请参阅来源。"
   }
 }
