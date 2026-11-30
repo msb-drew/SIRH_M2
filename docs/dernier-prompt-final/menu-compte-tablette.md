@@ -11,3 +11,7 @@ La compilation et la recette de connexion/déconnexion sur la version corrigée 
 ## Vérification du correctif
 
 La compilation optimisée, TypeScript et les 51 pages générées passent. La recette locale corrigée passe 22 contrôles, avec les vrais formulaires de connexion, le choix des trois profils, les modules, le planning, les suivis, les restrictions, la vue 820 px et la déconnexion depuis le menu de compte à cette largeur. Les essais locaux restent en lecture seule. La recette de la nouvelle Preview doit encore être exécutée après publication. Preuve privée : preview-local-final-results.json ; l’échec intermédiaire de la première Preview reste dans preview-intermediate-failure-fb439758.json.
+
+## Contrôle en ligne
+
+La Preview corrigée 314472d3 est READY. Les 22 contrôles de l’adresse stable passent, dont la connexion, la vue tablette et la déconnexion des trois profils. Preuve privée : preview-results.json ; captures browser/vercel-tablette-*.png. Le menu est donc vérifié sur l’application déployée et pas uniquement dans le code.

@@ -59,6 +59,10 @@ La recette a ensuite révélé des timeouts GTA. Un correctif des quatre politiq
 - Les six contrôles RLS du planning ont passé après optimisation.
 - La navigation rejouée après le changement de volume et le correctif RLS couvre 123 GET autorisés : RH 49/49, Manager 44/44 et Collaborateur 30/30, sans erreur de chargement détectée.
 - Le bilan des performances initial ne comprenait que deux échantillons par cas en local ; il ne valide ni une charge multi-utilisateur ni un temps de production garanti.
-- La nouvelle Preview de ce lot n’est pas encore publiée à ce stade. L’URL et le commit seront consignés après vérification réelle du déploiement. L’ouverture sans compte Vercel dépend de la protection du nouveau domaine ; la connexion SIRH restera requise.
+- La Preview corrigée est publiée et vérifiée : commit 314472d3, adresse stable de branche accessible sans compte Vercel et 22 contrôles en ligne réussis. Voir deploiement-et-recette.md pour la version, les tests et les limites exactes.
 
 Les validations métier humaines, la qualification contractuelle précise, les périodicités SPST, la pertinence des scénarios, le microphone physique et l’activation effective de Groq restent distincts des tests techniques.
+
+## Point de livraison
+
+Le correctif du menu de compte sur tablette a été compilé puis contrôlé avec les trois connexions et déconnexions, d’abord localement puis en ligne. L’adresse stable pointe sur la Preview corrigée ; la production reste sur son ancien déploiement. Le statut Noria vérifié en ligne reste guidé, sans appel externe réel. Le compte rendu final de déploiement distingue les tests exécutés et les validations restantes.

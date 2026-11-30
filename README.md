@@ -10,14 +10,14 @@ Ce README constitue la documentation du livrable **L3 : application déployée, 
 
 **Application à utiliser pour la démonstration :**
 
-**https://sirh-m2-8705dvzev-msb-drew-team.vercel.app/connexion**
+**https://sirh-m2-git-ameliorations-sirh-msb-drew-team.vercel.app/connexion**
 
 | Repère | Version présentée |
 |---|---|
 | Hébergement | Projet Vercel existant `sirh-m2`, environnement **Preview** |
 | Branche applicative | `ameliorations-sirh` |
-| Commit applicatif déployé | [`dc27a365993e3511988597362f23ea24df2113b8`](https://github.com/msb-drew/SIRH_M2/commit/dc27a365993e3511988597362f23ea24df2113b8) |
-| Déploiement | `HrvAix8A71cZyh5kPqV17VTv82kw`, état **Ready** vérifié |
+| Commit applicatif déployé | [`314472d3f55a62e26b0e227c0bec15b7416480be`](https://github.com/msb-drew/SIRH_M2/commit/314472d3f55a62e26b0e227c0bec15b7416480be) |
+| Déploiement | `dpl_3NDZBK6zQfUFTqWPWuKp6pFn1UsB`, état **Ready** vérifié |
 | Base utilisée | Environnement Supabase de démonstration, séparé de la base initiale |
 | Accès | Page de connexion publique ; authentification SIRH obligatoire |
 
@@ -34,6 +34,8 @@ Les commits de documentation postérieurs au commit applicatif ne changent pas a
 5. Se déconnecter depuis le menu du compte à la fin des essais.
 
 Aucun compte Vercel n’est nécessaire pour cette URL précise. Le dépôt GitHub reste privé : son ouverture nécessite une autorisation GitHub distincte. Aucun mot de passe, compte nominatif de connexion, lien d’activation ou clé API n’est publié dans ce README.
+
+L’adresse partagée est l’alias stable de la branche ameliorations-sirh : elle suivra ses prochaines Preview publiées. Le commit indiqué ci-dessus identifie la version vérifiée lors de cette livraison.
 
 Les essais réalisés dans cette Preview peuvent modifier les **données de démonstration partagées**. Les anciennes Preview reliées à cette même base de test peuvent voir ces modifications. La production initiale est séparée.
 
@@ -92,7 +94,7 @@ Le manager traite les demandes de son équipe depuis son tableau de bord GTA ; l
 
 Rechercher une formation dans le **Catalogue**, ouvrir sa fiche et choisir une session. Dans **Demandes et inscriptions**, utiliser les onglets, les compteurs filtrants, la recherche, les filtres et les vues liste/grille.
 
-Le manager examine la demande avant transmission aux RH ; les RH confirment ensuite l’inscription dans la limite des places disponibles. Un motif est demandé pour les décisions qui l’exigent. L’annulation ordinaire reste soumise à J-7. Consulter l’historique, les habilitations et le bilan ; les exports collectifs respectent les droits du profil.
+Le manager examine la demande avant transmission aux RH ; les RH confirment ensuite l’inscription dans la limite des places disponibles. En l’absence d’un responsable disposant réellement du profil Manager, la demande rejoint le relais RH, sans validation managériale inventée. La frise distingue les événements enregistrés et les dates inconnues. Un motif est demandé pour les décisions qui l’exigent. L’annulation ordinaire reste soumise à J-7. Consulter l’historique, les habilitations et le bilan ; les exports collectifs respectent les droits du profil.
 
 ### Recrutement
 
@@ -104,7 +106,7 @@ Les conflits de créneaux sont contrôlés. Les CV et notes internes sont réser
 
 Rechercher un collaborateur autorisé, ouvrir son dossier et ses onglets. Utiliser **Documents types** pour consulter les documents ou préparer un PDF, vérifier l’aperçu, puis confirmer l’archivage lorsque l’action est autorisée.
 
-Les documents préparatoires ne sont pas des contrats signés. L’organigramme permet de parcourir les responsables et sous-équipes, filtrer et consulter les détails autorisés. Les visites médicales présentent uniquement un suivi administratif existant, sans diagnostic.
+Les documents préparatoires ne sont pas des contrats signés. L’organigramme permet de parcourir les responsables et sous-équipes, filtrer et consulter les détails autorisés. Les visites médicales distinguent les 16 visites historiques et 1 005 suivis administratifs pédagogiques. Une date envisagée n’est pas un créneau SPST confirmé ; aucun diagnostic ni certificat n’est généré.
 
 ### Demandes RH et Assistance RH
 
@@ -166,7 +168,9 @@ Le fichier est lu en Windows-1252, avec séparateur point-virgule et dates fran�
 | **100 collaborateurs d’origine** | CSV officiel pédagogique fourni ; matricules conservés |
 | **900 collaborateurs supplémentaires** | Génération synthétique pour les essais de volume, script `scripts/prepare-v3-demo.ts` |
 | **5 dossiers de scénario** | Ajouts pédagogiques autorisés pour tester des équipes, profils et créations manuelles |
-| **1 005 dossiers** | Total du dernier instantané de démonstration audité, le 29 novembre 2026 |
+| **1 005 dossiers** | Total conservé et vérifié lors de la finalisation du 30 novembre 2026 |
+
+Des enrichissements explicitement approuvés ont adapté des intitulés, contrats, rattachements et montants pédagogiques. Le CSV officiel reste la source d’origine conservée, et non une copie des champs actuels de chaque dossier. Les identités et matricules n’ont pas été réécrits dans ce lot. Les scénarios du planning ajoutés sur 18 mois consomment les soldes de démonstration par des mouvements traçables ; ils ne sont pas un historique d’activité réelle. Les 1 005 portraits synthétiques sont des illustrations stables ; les photos privées déjà fournies restent prioritaires.
 
 Les noms, contrats, soldes, candidatures et autres scénarios supplémentaires sont fictifs. Les statistiques portent sur le périmètre de la base de démonstration et ne doivent pas être présentées comme des indicateurs d’une entreprise réelle ni comme les seules données du CSV officiel.
 
@@ -187,28 +191,28 @@ Ces protections ne constituent pas une certification RGPD ni un audit de sécuri
 
 ## 8. Vérifications disponibles
 
-La [recette finale du 29 novembre](docs/adp-formation-general/recette.md) et le [compte rendu de publication](docs/adp-formation-general/preview-et-acces.md) documentent :
+La finalisation du 30 novembre est décrite dans [le suivi vérifiable](docs/dernier-prompt-final/plan-et-audit.md) et [la recette locale](docs/dernier-prompt-final/recette-lot-local.md).
 
-- **131 tests automatiques réussis** ;
-- **45 contrôles de lecture et de droits locaux réussis** ;
-- **45 contrôles en ligne réussis** sur la Preview finale ;
-- les connexions/déconnexions des trois profils dans le navigateur ;
-- des contrôles d’affichage sur ordinateur et aux dimensions tablette/mobile ;
-- l’accès à la page de connexion sans session Vercel.
+- **187 tests unitaires réussis**, aucun échec ; compilation optimisée, TypeScript et génération des 51 pages réussis.
+- **123 chargements autorisés réussis** après l’enrichissement des données et la correction des timeouts : RH 49/49, Manager 44/44, Collaborateur 30/30.
+- **34 contrôles navigateur généraux**, puis six contrôles médicaux, trois contrôles de portraits et neuf contrôles de planning sur ordinateur/tablette, détaillés séparément.
+- **27 contrôles SQL Formation** dans une transaction entièrement annulée : circuit Manager → RH, capacité, motifs, auto-validation, doubles décisions, J-7 et relais RH.
+- Contrôles réels RLS : sept pour le médical et 16 combinaisons profil/table pour les quatre tables optimisées du planning, avec refus des accès hors périmètre et anonymes.
+- Recette PDF réelle autorisée, sauvegardée puis nettoyée ; état antérieur des 14 tables métier comparées retrouvé, avec conservation des nouvelles traces d’audit.
+- **22 contrôles en ligne réussis** sur la Preview corrigée : accès sans compte Vercel, vrais formulaires de connexion et choix du profil, modules, planning, portraits, suivi médical RH, refus d’accès hors périmètre, affichage 820 px et déconnexion pour les trois profils. Les requêtes API malformées ont été refusées sans écriture métier.
 
-Ces chiffres désignent des contrôles historiques précis, pas autant de parcours métier complets ou d’appareils physiques. Ils ne sont pas additionnés en un indicateur de qualité. Les tests n’ont pas été relancés pour la rédaction de ce README.
-
-Le 30 novembre, le déploiement, l’accès public et les écrans illustrés ont été recontrôlés en lecture. Les essais de décision de Formation de bout en bout n’ont pas été rejoués dans le dernier lot du 29 novembre ; les [recettes Formation antérieures](docs/formation-msb/recette-et-modifications.md) les documentent séparément.
+Les essais utilisent trois comptes de référence ; ils ne signifient pas que chaque compte existant a été connecté individuellement. Les vérifications de chargement ne testent pas chaque bouton. Les mesures de performance sont locales et limitées à trois échantillons par cas, sans test de charge : voir [la méthode et les résultats](docs/dernier-prompt-final/performances.md). Les recettes antérieures restent disponibles comme historique et ne sont pas additionnées à ces chiffres.
 
 ## 9. Limites connues
 
-- **IA générative non connectée** : l’assistant fonctionne en mode guidé. Aucun modèle externe ne doit être annoncé comme opérationnel.
+- **IA générative non validée en réel** : l’adaptateur Groq Free est codé et testé avec transport simulé ; aucun appel externe réel n’est validé. Le mode guidé reste disponible et l’activation du moteur est différée.
 - **Voix réelle non validée** : les contrôles logiciels du microphone ne prouvent pas qu’une phrase parlée a été transcrite. Le service dépend du navigateur, des permissions et éventuellement du fournisseur. Le repli écrit reste disponible.
-- **Suivi médical incomplet** : le dernier audit retrouve 16 visites pour huit salariés et 997 dossiers sans visite enregistrée. Aucune visite supplémentaire n’a été inventée ; une absence d’enregistrement ne signifie pas absence réelle de visite.
+- **Suivi médical pédagogique** : les 16 visites historiques sont conservées ; les 1 005 suivis ajoutés sont identifiés comme scénarios. Ils ne constituent ni un agenda SPST connecté ni une validation réglementaire individuelle. Une date envisagée ne devient jamais automatiquement une visite réalisée.
 - **Traductions à relire** : cinq langues sont proposées, mais certains textes libres restent dans leur langue d’origine. La terminologie métier et juridique demande une validation humaine.
 - **Profils à revoir** : une correction distincte de certaines attributions est [documentée mais non appliquée sans accord](docs/adp-general/profils-proposes.md). Les droits existants ne sont pas présentés comme une matrice métier définitivement validée.
 - **Données de recette visibles** : certains éléments techniques de démonstration peuvent rester dans les listes, notamment les tickets. Ils ne représentent pas des activités RH réelles.
 - **Documents préparatoires** : paramètres d’employeur, clauses, signatures et informations manquantes doivent être vérifiés ; un PDF généré ne vaut pas document contractuel signé.
+- **Dossiers à qualifier** : certains champs contractuels restent à compléter ; les intitulés, montants et périodicités pédagogiques demandent une validation métier, conventionnelle ou SPST adaptée.
 - **Calendrier et paie** : pas de moteur complet de paie ou de bulletin légal ; les calendriers particuliers et jours travaillés d’un temps partiel nécessitent un paramétrage adapté.
 - **Appareils et accessibilité** : des dimensions ont été simulées ; cela ne constitue pas une validation sur toutes les tablettes, tous les navigateurs ni un audit d’accessibilité complet.
 - **Disponibilité** : elle dépend de Vercel et Supabase ; l’accès doit être revérifié avant la soutenance. Aucun engagement de niveau de service n’est fourni.
@@ -224,6 +228,8 @@ pnpm dev
 
 Avant le démarrage, copier `.env.example` vers un fichier local ignoré `.env.local` et renseigner les variables autorisées. Aucune valeur secrète ne doit être committée.
 
+Le lot du 30 novembre utilise aussi SIRH_MEDICAL_FOLLOWUP_ENABLED et SIRH_PLANNING_PERIODS_ENABLED, uniquement avec les migrations approuvées et l’URL exacte de démonstration ; ces fonctions restent désactivées par défaut.
+
 La copie d’exemple désactive les extensions. La version finale dépend des drapeaux V3, demandes RH, ACTIF et support ainsi que des protections d’écriture de test. Le mode ACTIF est volontairement limité par le code au projet de démonstration prévu : une nouvelle base vide ou un simple lancement local ne reproduisent pas automatiquement la démonstration.
 
 ```sh
@@ -237,7 +243,9 @@ Le build configuré utilise Webpack. Les tests d’intégration et scripts de pr
 
 ## 11. Documentation du projet
 
-- [Recette finale et limites](docs/adp-formation-general/recette.md)
+- [Dernière version, déploiement et recette](docs/dernier-prompt-final/deploiement-et-recette.md)
+- [Suivi de la finalisation](docs/dernier-prompt-final/plan-et-audit.md)
+- [Recette historique du 29 novembre](docs/adp-formation-general/recette.md)
 - [Version exacte et accès à la Preview](docs/adp-formation-general/preview-et-acces.md)
 - [Fichiers du dernier lot](docs/adp-formation-general/fichiers-modifies.txt)
 - [Formation et bilan PDF](docs/formation-msb/recette-et-modifications.md)
