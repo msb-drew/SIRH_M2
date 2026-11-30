@@ -1,0 +1,6 @@
+import {CheckCircle2,Clock3,HelpCircle,MinusCircle,XCircle} from 'lucide-react';
+import {trainingProgress,type TrainingProgressEvent} from '@/lib/training-progress';
+import {DateValue,T} from './i18n';
+export function TrainingProgress({status,events}:{status:string;events:TrainingProgressEvent[]}){
+ return <section className="training-progress"><h3><T k="Circuit de votre demande"/></h3><ol>{trainingProgress(status,events).map(step=>{const Icon=step.state==='done'?CheckCircle2:step.state==='stopped'?XCircle:step.state==='unknown'?HelpCircle:step.state==='skipped'?MinusCircle:Clock3;return <li key={step.key} className={'training-progress-'+step.state} aria-current={step.state==='current'?'step':undefined}><Icon size={20} aria-hidden="true"/><div><strong><T k={step.label}/></strong><small><T k={step.state==='done'?'Étape enregistrée':step.state==='current'?'Étape en cours':step.state==='stopped'?'Traitement interrompu':step.state==='skipped'?'Non requise dans ce circuit':step.state==='unknown'?'Historique incomplet':'Étape non atteinte'}/></small>{step.date&&<time dateTime={step.date}><DateValue iso={step.date} time/></time>}{step.note&&<small><T k={step.note}/></small>}</div></li>})}</ol></section>;
+}

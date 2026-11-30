@@ -1,3 +1,5 @@
+> Historique du premier lot local. Pour les résultats les plus récents, voir la section « Recette de finalisation » à la fin de ce fichier et `plan-et-audit.md`.
+
 # Recette locale — lot du 30 novembre 2026
 
 Branche : `ameliorations-sirh`. Référence antérieure : `2fcda13be2abf72379dc04d1f70a06aee9ddee10`.
@@ -23,3 +25,15 @@ La lecture seule empêche de valider un envoi complet de candidature avec dépô
 Les 1 005 portraits distincts, l’enrichissement des dossiers et les scénarios de planning sur 18 mois ne sont pas réalisés. Ces opérations restent séparées du présent lot et nécessitent une proposition révisable avant toute écriture en nombre.
 
 Aucune modification de la production ni aucun nouveau déploiement Vercel n’a été effectué pendant cette recette. Ce document décrit un lot local vérifié, pas la finalisation de l’ensemble du prompt.
+
+## Recette de finalisation
+
+Après les accords et les ajouts de données, la compilation finale optimisée passe avec TypeScript et 51 pages générées. Les 187 tests unitaires passent. La navigation complète rejouée couvre 123 GET autorisés, tous réussis (RH 49, Manager 44, Collaborateur 30).
+
+Les recettes dans Edge comprennent 34 contrôles généraux, six contrôles médicaux, trois contrôles de portraits et neuf contrôles de planning sur ordinateur/tablette. Les neuf derniers ont été rejoués sur la compilation finale. Les sept contrôles RLS médicaux et les six contrôles des périodes ont passé. Les quatre tables concernées par le correctif de performance sont également contrôlées directement sous les trois rôles et sans connexion : 16 combinaisons profil/table, sans fuite de périmètre et avec les quantités RH attendues.
+
+Les 27 contrôles SQL Formation passent dans une transaction annulée ; les 14 contrôles des procédures de candidature restent documentés au premier lot. Une recette PDF réelle, autorisée puis nettoyée, a complété les contrôles de transport et de pièces privées. Les preuves et le détail des limites restent dans les documents spécialisés.
+
+Ces parcours utilisent trois comptes de référence ; ils ne constituent pas une nouvelle connexion individuelle aux 1 005 comptes. Les essais UI locaux sont en lecture seule, à l’exception de la recette PDF explicitement approuvée. La configuration des droits d’écriture de la Preview partageable fait l’objet d’un accord distinct.
+
+Le vrai appel Groq, le microphone physique, la qualification médicale/contractuelle et une charge multi-utilisateur ne sont pas validés. Les mesures locales récentes sont dans `performances.md` et ne garantissent pas les performances Vercel.

@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {monthlyPayLabel} from '../src/lib/remuneration-label';
+test('Gratification et honoraires ne sont pas présentés comme un salaire',()=>{assert.equal(monthlyPayLabel('Stage'),'Gratification mensuelle');assert.equal(monthlyPayLabel('Freelance'),'Honoraires mensuels de référence');for(const c of ['CDI','CDD','Alternance'])assert.equal(monthlyPayLabel(c),'Rémunération brute mensuelle')});
