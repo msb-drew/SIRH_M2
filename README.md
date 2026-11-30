@@ -1,151 +1,255 @@
-# SIRH M2
+# Noria RH
 
-## Louisa — Preview du 29 novembre 2026
+## Projet universitaire de Master 2 RH
 
-**[Dernière version Louisa accessible aux collègues](https://sirh-m2-l402119fs-msb-drew-team.vercel.app/connexion)** — code `54be2e4`, branche `ameliorations-sirh`, connexion SIRH obligatoire, aucun compte Vercel nécessaire. CV et justificatifs persistants avec confirmation réelle, confidentialité du recrutement, séparation des demandes personnelles et du traitement RH, retrait de Fidélisation et nouvelle composition des Actualités.
+Noria RH est un SIRH pédagogique développé dans le cadre du projet de Gouvernance IT du Master 2 RH à la Sorbonne. L’application permet de travailler sur des parcours RH avec trois profils : administrateur RH, manager et collaborateur. Elle utilise exclusivement des données fictives.
 
-128 tests unitaires, 24 contrôles de workflow locaux et contrôles de lecture/sécurité réussis ; **39 contrôles HTTP/modules/PDF réussis sur cette Preview**, plus les trois connexions navigateur. Nettoyages précisément autorisés et sauvegardés, salariés/comptes conservés ; production inchangée. [Publication et limites](docs/lousia/preview.md), [bilan](docs/lousia/bilan-local.md), [matrice par profil](docs/lousia/matrice-recette.md), [journal](docs/lousia/journal-prompts.md). Les sections suivantes concernent des versions antérieures.
+Ce README constitue la documentation du livrable **L3 : application déployée, URL publique et README**, conformément au chapitre 12 du cahier des charges `CDC_SIRH_M2.docx`. Il décrit la version finale accessible, et non l’ensemble des fonctionnalités développées puis retirées au cours du projet.
 
-## ADP et général Mélina — 28 novembre 2026
+## 1. Version finale et accès
 
-Lot cumulatif sur `ameliorations-sirh` : organigramme progressif et panneau individuel sous RLS, accès rapides avant les échéances RH/Manager, cinq langues persistantes et adaptations mobiles. Les espaces Entretiens & performance, Applications RH et Santé au travail sont retirés de cette nouvelle interface ; leurs données historiques sont conservées. L'assistant existant reste accessible par le robot et `/assistant`. Les entretiens de recrutement et les visites médicales ADP sont conservés.
+**Application à utiliser pour la démonstration :**
 
-124 tests automatisés réussis et compilation optimisée vérifiée. [Compte rendu et limites](docs/adp-general/compte-rendu.md), [mesures avant/après](docs/adp-general/performances.md), [journal de prompts](docs/adp-general/journal-prompts.md). **La migration de correction des profils reste proposée, non appliquée avant accord sur la seule démonstration** : [détail des changements](docs/adp-general/profils-proposes.md). Aucun déploiement de production ni changement de mot de passe. Les liens ci-dessous documentent des livraisons précédentes et ne désignent pas automatiquement ce dernier lot.
+**https://sirh-m2-8705dvzev-msb-drew-team.vercel.app/connexion**
 
-[État de la publication](docs/adp-general/deploiement.md) : la [Preview ADP et général Mélina](https://sirh-m2-9xuewr0p2-msb-drew-team.vercel.app/connexion) est Ready, commit `5399581`, avec les trois connexions et quinze pages contrôlées en ligne. Son exception Vercel a ensuite été autorisée et appliquée ; cette ancienne Preview reste disponible, mais n’inclut pas Louisa.
+| Repère | Version présentée |
+|---|---|
+| Hébergement | Projet Vercel existant `sirh-m2`, environnement **Preview** |
+| Branche applicative | `ameliorations-sirh` |
+| Commit applicatif déployé | [`dc27a365993e3511988597362f23ea24df2113b8`](https://github.com/msb-drew/SIRH_M2/commit/dc27a365993e3511988597362f23ea24df2113b8) |
+| Déploiement | `HrvAix8A71cZyh5kPqV17VTv82kw`, état **Ready** vérifié |
+| Base utilisée | Environnement Supabase de démonstration, séparé de la base initiale |
+| Accès | Page de connexion publique ; authentification SIRH obligatoire |
 
-## Gouvernance IT — Preview du 25 novembre 2026
+Le 30 novembre 2026, un contrôle sans cookie a reçu une réponse HTTP 200 sur cette URL, avec la connexion SIRH et sans connexion Vercel. Le tableau de bord Vercel confirme le commit ci-dessus. Cette vérification d’accès ne remplace pas une recette complète des modules.
 
-La **[Preview entièrement vérifiée pour les collègues](https://sirh-m2-6ldtir8ab-msb-drew-team.vercel.app/connexion)** publie `390679f` sur `ameliorations-sirh`. Après le signalement persistant, les lectures médicales restantes dans les fiches et « Mes visites » ont été corrigées. **218 contrôles de pages et restrictions + 18 contrôles de sécurité et d’exports passent en ligne**, avec les trois profils. Les parcours navigateur RH, manager et collaborateur sont vérifiés. Connexion SIRH obligatoire ; aucun compte Vercel nécessaire. Identifiants et production conservés. [Diagnostic complet, preuves et limites](docs/gouvernance/verification-complete.md), [déploiement](docs/gouvernance/preview.md), [comparatif avant/après](Comparatif_Gouvernance_IT.html).
+Les commits de documentation postérieurs au commit applicatif ne changent pas automatiquement le déploiement. L’URL historique **https://sirh-m2.vercel.app** conserve l’application initiale et ne doit pas être utilisée pour évaluer la dernière version de Noria RH.
 
-79 tests automatisés réussis, compilation Next.js/TypeScript réussie, 40 contrôles navigateur documentés et 6 groupes HTTP réussis. Une demi-journée de congé a été créée depuis le navigateur, validée puis annulée avec restitution exacte du solde dans la démonstration. Le champ facultatif de publication des formations a été ajouté à cette seule base après accord explicite. La production et les droits restent préservés. La validation graphique finale, les dates historiques, le service IA et l’agenda SPST restent à traiter comme indiqué dans le compte rendu.
+### Se connecter
 
-## Correction visuelle Mélina — Preview accessible
+1. Ouvrir l’URL finale ci-dessus depuis un ordinateur ou une tablette connectés à Internet.
+2. Utiliser le compte SIRH de démonstration attribué individuellement par l’équipe projet, transmis par un canal privé.
+3. Si plusieurs profils sont attribués, choisir l’espace souhaité après la connexion.
+4. Naviguer depuis le menu latéral ; changer de profil depuis l’en-tête si le compte y est autorisé.
+5. Se déconnecter depuis le menu du compte à la fin des essais.
 
-La composition des écrans a été reprise sur `ameliorations-sirh`. **[Ouvrir la Preview corrigée](https://sirh-m2-6df1k2euo-msb-drew-team.vercel.app/connexion)** — code `f892db7`, connexion SIRH obligatoire, aucun compte Vercel nécessaire. [Déploiement et tests en ligne](docs/melina/preview-correction-visuelle.md), [dix comparaisons avant/après](Comparatif_visuel_Melina.html), [modifications et limites](docs/melina/correction-visuelle.md). La production et les anciennes Preview sont conservées. La validation tablette reste ouverte.
+Aucun compte Vercel n’est nécessaire pour cette URL précise. Le dépôt GitHub reste privé : son ouverture nécessite une autorisation GitHub distincte. Aucun mot de passe, compte nominatif de connexion, lien d’activation ou clé API n’est publié dans ce README.
 
-## Mission Mélina — 23 novembre 2026
+Les essais réalisés dans cette Preview peuvent modifier les **données de démonstration partagées**. Les anciennes Preview reliées à cette même base de test peuvent voir ces modifications. La production initiale est séparée.
 
-La nouvelle version est préparée sur `ameliorations-sirh`, avec 1 005 dossiers dans la base isolée de démonstration. Production conservée. [Synthèse et limites](docs/melina/livraison.md), [tableau complet A–L](docs/melina/matrice-exigences.md), [tests réels](docs/melina/resultats-techniques.json), [journal universitaire](docs/melina/journal-prompts.md), [comparatif autonome avant/après](Comparatif_Melina.html). La nouvelle Preview sera référencée dans le rapport de livraison une fois son déploiement vérifié.
+## 2. Modules réellement accessibles
 
-Les moteurs de génération/traduction et l’agenda SPST ne sont pas connectés ; leurs limites sont affichées. Les identifiants et mots de passe existants restent inchangés et hors du dépôt.
+Les entrées et actions affichées dépendent du profil actif et des autorisations vérifiées côté serveur et dans la base.
 
-Application RH pédagogique pour 100 collaborateurs fictifs : GTA, éléments variables de paie, Formation, Recrutement et Administration du personnel.
+| Espace | Fonctionnalités présentes dans la version finale |
+|---|---|
+| **Accueil** | Accès rapides, demandes récentes, échéances, notifications, formations et indicateurs adaptés au profil ; soldes CP et RTT collectifs distincts pour les RH |
+| **Administration du personnel** | Annuaire et dossiers autorisés, documents privés, modèles et PDF préparatoires, échéances contractuelles, organigramme, statistiques RH et suivi administratif des visites |
+| **Temps et activités** | Planning, demandes d’absence, compteurs CP/RTT, historique, calcul en jours ouvrés et demi-journées, validations/refus selon le rôle et tableau de bord manager |
+| **Formation** | Catalogue et sessions, demandes et inscriptions, circuit Manager → RH, motifs, capacité, annulation à J-7, historique, habilitations, alertes et bilan PDF |
+| **Recrutement** | Offres, candidatures personnelles et cooptations, Kanban, historique, CV privés, entretiens de recrutement, intégration, statistiques et exports selon les droits |
+| **Reporting RH** | Rapports filtrés, indicateurs et exports sur les catégories autorisées ; simulations fondées sur des hypothèses explicites |
+| **Demandes RH** | Transport, mobilités durables, acompte et arrêt de travail : dépôt, justificatifs privés, suivi, réponse RH, historique et notifications |
+| **Actualités RH** | Articles sourcés, catégories, recherche, filtres et chargement progressif ; 18 publications lors de la dernière recette |
+| **Assistance RH** | Tickets, échanges, pièces jointes privées, historique, statuts, notifications et traitement RH ; accès manager uniquement lorsqu’il est explicitement autorisé |
+| **Assistant Noria** | Conversation guidée, recherche d’informations autorisées et orientation vers les modules ; saisie textuelle et microphone sous réserve de compatibilité |
+| **Pilotage RH** | Import CSV contrôlé, accès collaborateurs, paramètres et audit pour les administrateurs habilités |
 
-## Finalisation du 18 novembre 2026
+### Fonctionnalités retirées ou indisponibles
 
-**Preview prête pour les tests : https://sirh-m2-f1jwltd50-msb-drew-team.vercel.app/connexion**. Connexion SIRH obligatoire ; aucun compte Vercel nécessaire. Cette démonstration contient 1 000 collaborateurs fictifs. [Livraison, version exacte et vérifications](docs/finalisation/livraison.md).
+La présence de code ancien dans le dépôt ne signifie pas qu’une fonction est accessible dans la version finale :
 
-La branche `ameliorations-sirh` reprend les ajouts V3 et ajoute les pages séparées, le menu coulissant, l’accueil personnel, les demandes RH privées et la saisie EVP par collaborateur. La base de démonstration est séparée de la production. [Parcours de test](docs/finalisation/guide-test.md), [recette réellement exécutée et limites](docs/finalisation/recette.md), [résultats techniques](docs/finalisation/resultats-techniques.json), [journal de prompts](docs/finalisation/journal-prompts.md).
+- Le module autonome **EVP / Éléments variables de paie** est désactivé dans cette version ; Noria RH ne produit pas de paie complète.
+- Les espaces **Entretiens et performance**, **Applications RH** et **Santé au travail / SPST** ont été retirés de l’interface et leurs routes dédiées sont bloquées.
+- La page **Fidélisation** est retirée.
+- Les **entretiens de recrutement** restent présents dans Recrutement.
+- Le **suivi administratif des visites médicales** reste présent dans l’ADP, sans accès manager.
+- La conversation Noria reste accessible ; aucun moteur d’IA générative externe n’est connecté.
 
-Les migrations des demandes RH ont été approuvées et appliquées au seul projet de démonstration. Ne pas les réappliquer à la production. Le nouvel environnement Vercel est limité à **Preview / ameliorations-sirh** ; l’application initiale n’est pas remplacée. L’interface reste à examiner par l’équipe.
+## 3. Les trois profils utilisateurs
 
-## Historique : refonte V2 du 16 novembre
+| Profil | Principaux droits et limites |
+|---|---|
+| **RH_ADMIN** | Consultation et gestion RH dans le périmètre autorisé, traitements des demandes, confirmations Formation, documents, import, reporting et pilotage |
+| **MANAGER** | Consultation de son périmètre d’équipe, décisions d’absence et première étape Formation ; recrutement selon ses responsabilités ; pas d’accès aux visites médicales, aux CV ou aux notes internes réservés aux RH |
+| **COLLABORATEUR** | Dossier personnel autorisé, soldes, demandes d’absence et demandes RH, formations, candidatures personnelles, tickets et suivi administratif médical personnel |
 
-La branche `ameliorations-sirh` contient la refonte du 16 novembre 2026. Elle n’est pas publiée en production et ne remplace pas la version initiale. [Guide de test](docs/modifications/tester-la-version.md), [cadrage et limites](docs/modifications/cadrage.md), [résultats de recette](docs/modifications/recette.md), [procédure sécurisée des comptes](docs/acces-collaborateurs.md).
+Un même compte peut disposer de plusieurs profils. Le service ou l’intitulé de poste ne suffit pas à déterminer les droits : le serveur et les procédures de session vérifient les profils attribués. Voir les limites concernant la revue des attributions en section 9.
 
-La reprise graphique guidée par les huit images de `Modification.docx` est décrite dans le [rapport visuel](docs/modifications/refonte-visuelle.md). Télécharger puis ouvrir [le comparatif autonome des cinq pages](Comparatif_design_SIRH.html) pour consulter les captures avant/après. Les déploiements Git automatiques sont désactivés pour cette branche dans `vercel.json` ; les publications manuelles ultérieurement autorisées sont limitées à Preview ; aucun déploiement de production sans accord.
+L’organigramme expose un répertoire professionnel minimal pour comprendre les rattachements. Voir une personne dans l’arbre ne donne pas accès à son dossier privé, à son salaire ou à ses documents.
 
-Pour tester sans modifier la base initiale : après le build, lancer `node scripts/start-preview.mjs`, puis ouvrir http://127.0.0.1:3001/connexion. Les écritures sont bloquées côté serveur en prévisualisation. Les comptes et mots de passe existants sont conservés. Le tag `version-initiale-avant-modifications` pointe vers `ac13cd42f39f270431b6df76fae12988e1e80a04`. Aucun merge ou déploiement de production sans accord.
+Un administrateur RH utilise son profil **COLLABORATEUR**, lorsqu’il lui est attribué, pour ses demandes RH personnelles. Le traitement RH est séparé de ce parcours personnel.
 
-## Accès et état
+## 4. Utiliser les principaux modules
 
-Le dépôt GitHub est privé : https://github.com/msb-drew/SIRH_M2. URL de production : https://sirh-m2.vercel.app. La vérification finale est consignée dans docs/livraison.md. Ne pas confondre un build réussi avec une recette complète.
+### Temps et activités
 
-Trois comptes de test sont préparés. Le compte RH porte le nom **Marie Suzanne**, avec l’identifiant de connexion Marie Suzanne (ou son alias email marie.suzanne@example.test). Le compte est rattaché au salarié fictif officiel 1012 : son identité source n’est pas modifiée. Deux comptes supplémentaires testent le manager 1006 et le collaborateur 1003. Les mots de passe sont conservés uniquement dans le fichier local ignoré private/access.json. Ils ne figurent ni dans le code, ni dans ce README. Les emails example.test sont fictifs : aucun message ne leur est envoyé.
+Ouvrir **Demandes** ou **Nouvelle absence**, choisir le type, les dates et les éventuelles demi-journées, puis contrôler le calcul avant de soumettre. Les règles prennent en compte les jours travaillés et le calendrier applicable. Suivre ensuite le statut dans les demandes et l’historique.
 
-## Démarrer en local
+Le manager traite les demandes de son équipe depuis son tableau de bord GTA ; les RH disposent des actions prévues pour leur périmètre. Les validations et annulations mettent à jour les mouvements de solde selon les règles métier. CP et RTT restent des compteurs distincts.
 
-Prérequis : Node.js 24 et pnpm 11.25.0. Les versions résolues sont figées dans pnpm-lock.yaml.
+### Formation
+
+Rechercher une formation dans le **Catalogue**, ouvrir sa fiche et choisir une session. Dans **Demandes et inscriptions**, utiliser les onglets, les compteurs filtrants, la recherche, les filtres et les vues liste/grille.
+
+Le manager examine la demande avant transmission aux RH ; les RH confirment ensuite l’inscription dans la limite des places disponibles. Un motif est demandé pour les décisions qui l’exigent. L’annulation ordinaire reste soumise à J-7. Consulter l’historique, les habilitations et le bilan ; les exports collectifs respectent les droits du profil.
+
+### Recrutement
+
+Consulter les offres et utiliser son espace personnel pour les candidatures ou cooptations. Les personnes habilitées suivent les candidatures dans le Kanban, consultent l’historique et organisent les entretiens.
+
+Les conflits de créneaux sont contrôlés. Les CV et notes internes sont réservés aux RH ; un manager conserve les entretiens autorisés sans obtenir automatiquement les pièces privées. Une analyse de CV constitue une aide explicable à la lecture, jamais une décision automatique d’embauche.
+
+### Administration du personnel
+
+Rechercher un collaborateur autorisé, ouvrir son dossier et ses onglets. Utiliser **Documents types** pour consulter les documents ou préparer un PDF, vérifier l’aperçu, puis confirmer l’archivage lorsque l’action est autorisée.
+
+Les documents préparatoires ne sont pas des contrats signés. L’organigramme permet de parcourir les responsables et sous-équipes, filtrer et consulter les détails autorisés. Les visites médicales présentent uniquement un suivi administratif existant, sans diagnostic.
+
+### Demandes RH et Assistance RH
+
+Les **Demandes RH** concernent les quatre démarches métier identifiées. Choisir la catégorie, renseigner les champs et ajouter le justificatif demandé avant soumission ; suivre la réponse et l’historique.
+
+L’**Assistance RH** traite les questions et incidents sous forme de tickets. Créer un ticket, consulter les échanges et les pièces autorisées, puis suivre son statut. Le périmètre des tickets est distinct de celui des demandes métier.
+
+### Reporting, Actualités et Noria
+
+Dans **Reporting RH**, choisir une catégorie, une période et les filtres disponibles. Les résultats suivent les définitions et le périmètre du rapport ; une simulation n’est pas une prévision certaine.
+
+Dans **Actualités RH**, utiliser recherche et catégories, puis ouvrir la publication et sa source. Les exemples d’accords d’entreprise sont identifiés comme pédagogiques ; aucun accord signé non fourni n’est prétendu.
+
+Ouvrir la bulle **Noria**, saisir une question ou utiliser une suggestion. Le microphone, lorsqu’il fonctionne dans le navigateur, prépare un brouillon à relire. Seul **Envoyer** déclenche la consultation. Les modifications métier passent par les formulaires et confirmations des modules.
+
+## 5. Architecture technique
+
+| Élément | Rôle |
+|---|---|
+| **Next.js 16 et React 19** | Pages web, rendu serveur, composants interactifs et routes applicatives |
+| **TypeScript et Zod** | Typage et validation des données transmises |
+| **Tailwind CSS 4, CSS et Lucide** | Habillage commun, composants visuels, icônes et adaptation aux écrans |
+| **Supabase PostgreSQL** | Persistance des données et transactions métier |
+| **Supabase Auth** | Authentification et sessions réelles |
+| **Supabase Storage** | Stockage privé des documents et pièces |
+| **GitHub** | Versionnement du code, de la documentation et des migrations |
+| **Vercel** | Hébergement de la version de démonstration en Preview |
+| **Papa Parse, pdf-lib et outils PDF** | Lecture du CSV, génération et analyse de documents selon les modules |
+
+Parcours simplifié : **navigateur → application Next.js → session et contrôles serveur → procédures SQL/RLS → PostgreSQL ou stockage privé**.
+
+Les composants interactifs gèrent les filtres, cartes et formulaires. Les contrôles du navigateur ne remplacent pas les contrôles serveur. Les procédures SQL vérifient les décisions sensibles et exécutent les changements liés dans une transaction.
+
+### Organisation du dépôt
+
+- `src/app/` : pages, routes, actions et styles.
+- `src/components/` : composants métier et interface.
+- `src/lib/` : règles, accès aux données, sécurité et traductions.
+- `supabase/migrations/` : évolutions SQL et règles d’accès.
+- `data/collaborateurs.csv` : copie du fichier pédagogique officiel.
+- `tests/` : tests automatiques.
+- `scripts/` : outils techniques ; certains écrivent des données et ne doivent pas être exécutés sans analyse.
+- `docs/` : comptes rendus, recettes, décisions et limites historiques.
+
+Le schéma comprend notamment les salariés, comptes et profils, absences et mouvements de soldes, formations/sessions/inscriptions, offres/candidatures/entretiens, documents, demandes RH, tickets et événements d’audit. Les migrations sont la référence du schéma exécuté ; certains documents anciens décrivent des versions antérieures.
+
+## 6. Provenance et statut des données
+
+Le **CSV officiel fourni par l’équipe pour le projet universitaire** est `collaborateurs.csv`, référencé dans le CDC. Sa copie dans le dépôt, `data/collaborateurs.csv`, contient **100 collaborateurs fictifs**. Ce n’est pas une extraction d’un SIRH d’entreprise réelle.
+
+Le contrôle du 30 novembre confirme que la copie du dépôt est identique octet pour octet au fichier fourni. Empreinte SHA-256 :
+
+`42696a010bd8b8e365482e48cdd05cdfe8c0d92226ea8c989039907de7006494`
+
+Le fichier est lu en Windows-1252, avec séparateur point-virgule et dates françaises. L’import applique une correspondance vers le modèle interne, contrôle les colonnes et les valeurs, et signale les erreurs compréhensibles. Des adresses partagées dans la source ont nécessité des adresses de connexion distinctes ; cela ne transforme pas ces alias techniques en données RH d’origine.
+
+| Population | Provenance |
+|---|---|
+| **100 collaborateurs d’origine** | CSV officiel pédagogique fourni ; matricules conservés |
+| **900 collaborateurs supplémentaires** | Génération synthétique pour les essais de volume, script `scripts/prepare-v3-demo.ts` |
+| **5 dossiers de scénario** | Ajouts pédagogiques autorisés pour tester des équipes, profils et créations manuelles |
+| **1 005 dossiers** | Total du dernier instantané de démonstration audité, le 29 novembre 2026 |
+
+Les noms, contrats, soldes, candidatures et autres scénarios supplémentaires sont fictifs. Les statistiques portent sur le périmètre de la base de démonstration et ne doivent pas être présentées comme des indicateurs d’une entreprise réelle ni comme les seules données du CSV officiel.
+
+Ces effectifs sont un état audité : les essais ultérieurs peuvent faire évoluer la démonstration. Le nombre de dossiers ne permet pas de déduire le nombre de comptes ou les droits de connexion.
+
+## 7. Sécurité et conservation
+
+- Authentification réelle ; contrôles de rôle et de périmètre côté serveur et dans PostgreSQL avec les règles **RLS**.
+- Profil actif vérifié dans les procédures de session ; pas d’attribution libre de droits depuis un formulaire.
+- Stockages privés et contrôle des accès documentaires.
+- Transactions et protections contre les doubles décisions pour les opérations métier concernées.
+- Historique des opérations importantes ; dates de source et de saisie distinguées lorsque nécessaire.
+- Secrets et fichiers privés exclus de Git ; aucune clé administrative dans le navigateur.
+- Évolutions de schéma de la démonstration approuvées séparément ; pas d’application automatique à la production.
+- Sauvegarde initiale du code : [`ac13cd42f39f270431b6df76fae12988e1e80a04`](https://github.com/msb-drew/SIRH_M2/commit/ac13cd42f39f270431b6df76fae12988e1e80a04), branche d’origine conservée.
+
+Ces protections ne constituent pas une certification RGPD ni un audit de sécurité indépendant. Noria RH est un démonstrateur universitaire, pas un produit autorisé à recevoir des données RH réelles.
+
+## 8. Vérifications disponibles
+
+La [recette finale du 29 novembre](docs/adp-formation-general/recette.md) et le [compte rendu de publication](docs/adp-formation-general/preview-et-acces.md) documentent :
+
+- **131 tests automatiques réussis** ;
+- **45 contrôles de lecture et de droits locaux réussis** ;
+- **45 contrôles en ligne réussis** sur la Preview finale ;
+- les connexions/déconnexions des trois profils dans le navigateur ;
+- des contrôles d’affichage sur ordinateur et aux dimensions tablette/mobile ;
+- l’accès à la page de connexion sans session Vercel.
+
+Ces chiffres désignent des contrôles historiques précis, pas autant de parcours métier complets ou d’appareils physiques. Ils ne sont pas additionnés en un indicateur de qualité. Les tests n’ont pas été relancés pour la rédaction de ce README.
+
+Le 30 novembre, le déploiement, l’accès public et les écrans illustrés ont été recontrôlés en lecture. Les essais de décision de Formation de bout en bout n’ont pas été rejoués dans le dernier lot du 29 novembre ; les [recettes Formation antérieures](docs/formation-msb/recette-et-modifications.md) les documentent séparément.
+
+## 9. Limites connues
+
+- **IA générative non connectée** : l’assistant fonctionne en mode guidé. Aucun modèle externe ne doit être annoncé comme opérationnel.
+- **Voix réelle non validée** : les contrôles logiciels du microphone ne prouvent pas qu’une phrase parlée a été transcrite. Le service dépend du navigateur, des permissions et éventuellement du fournisseur. Le repli écrit reste disponible.
+- **Suivi médical incomplet** : le dernier audit retrouve 16 visites pour huit salariés et 997 dossiers sans visite enregistrée. Aucune visite supplémentaire n’a été inventée ; une absence d’enregistrement ne signifie pas absence réelle de visite.
+- **Traductions à relire** : cinq langues sont proposées, mais certains textes libres restent dans leur langue d’origine. La terminologie métier et juridique demande une validation humaine.
+- **Profils à revoir** : une correction distincte de certaines attributions est [documentée mais non appliquée sans accord](docs/adp-general/profils-proposes.md). Les droits existants ne sont pas présentés comme une matrice métier définitivement validée.
+- **Données de recette visibles** : certains éléments techniques de démonstration peuvent rester dans les listes, notamment les tickets. Ils ne représentent pas des activités RH réelles.
+- **Documents préparatoires** : paramètres d’employeur, clauses, signatures et informations manquantes doivent être vérifiés ; un PDF généré ne vaut pas document contractuel signé.
+- **Calendrier et paie** : pas de moteur complet de paie ou de bulletin légal ; les calendriers particuliers et jours travaillés d’un temps partiel nécessitent un paramétrage adapté.
+- **Appareils et accessibilité** : des dimensions ont été simulées ; cela ne constitue pas une validation sur toutes les tablettes, tous les navigateurs ni un audit d’accessibilité complet.
+- **Disponibilité** : elle dépend de Vercel et Supabase ; l’accès doit être revérifié avant la soutenance. Aucun engagement de niveau de service n’est fourni.
+
+## 10. Exécution locale pour une personne technique
+
+Prérequis du projet : **Node.js 24**, **pnpm 11.25.0** et accès autorisé à l’environnement Supabase concerné. Les dépendances résolues sont conservées dans `pnpm-lock.yaml`.
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-Copier .env.example vers .env.local et renseigner l’URL Supabase du projet dédié et sa clé publique publishable. Ne pas placer de clé service-role dans l’application. Les deux variables sont publiques par conception ; les données sont protégées par les sessions Auth et les règles RLS, pas par la confidentialité de la clé publique.
+Avant le démarrage, copier `.env.example` vers un fichier local ignoré `.env.local` et renseigner les variables autorisées. Aucune valeur secrète ne doit être committée.
+
+La copie d’exemple désactive les extensions. La version finale dépend des drapeaux V3, demandes RH, ACTIF et support ainsi que des protections d’écriture de test. Le mode ACTIF est volontairement limité par le code au projet de démonstration prévu : une nouvelle base vide ou un simple lancement local ne reproduisent pas automatiquement la démonstration.
 
 ```sh
-pnpm dev
 pnpm test
 pnpm typecheck
 pnpm build
 pnpm start
 ```
 
-Le build utilise Webpack : Turbopack a rencontré un problème de sous-processus dans l’environnement Windows restreint. Le build Webpack a été testé. Aucun réglage de sécurité global n’est nécessaire.
+Le build configuré utilise Webpack. Les tests d’intégration et scripts de préparation susceptibles d’écrire ne doivent pas être exécutés sur la production ni relancés aveuglément. Les migrations ne doivent pas être appliquées en bloc à une base déjà existante ; préparer une sauvegarde et une validation adaptée avant toute évolution.
 
-## Base de données
+## 11. Documentation du projet
 
-Le projet Supabase dédié est SIRH_M2, région Paris. Les migrations s’exécutent dans l’ordre de leur nom. Elles ne doivent pas être rejouées aveuglément sur une base déjà initialisée. Toute suppression ou migration destructive demande une validation humaine.
+- [Recette finale et limites](docs/adp-formation-general/recette.md)
+- [Version exacte et accès à la Preview](docs/adp-formation-general/preview-et-acces.md)
+- [Fichiers du dernier lot](docs/adp-formation-general/fichiers-modifies.txt)
+- [Formation et bilan PDF](docs/formation-msb/recette-et-modifications.md)
+- [Recrutement et contrôles ATS](docs/ats/publication.md)
+- [Administration du personnel](docs/adp/bilan-conformite.md)
+- [Assistant Noria et limites vocales](docs/noria-conversation/livraison.md)
+- [Assistance RH et ticketing](docs/support/livraison.md)
+- [Principes du modèle de données historique](docs/modele-donnees.md)
+- [Historique des prompts du dernier lot](docs/adp-formation-general/journal-prompts.md)
 
-- supabase/migrations : tables, RLS, stockage privé et transactions métier.
-- data/collaborateurs.csv : copie inchangée du CSV fictif officiel, encodage Windows-1252, séparateur point-virgule.
-- scripts/prepare-seed.ts : préparation locale de l’import initial ; le résultat est privé et n’est pas publié dans Git.
-- scripts/prepare-bootstrap.mjs : outil d’initialisation des comptes, pas une route publique de l’application. La fonction distante temporaire utilisée a été remplacée après initialisation par une réponse fermée HTTP 410, sans privilèges.
+Les rapports historiques conservent les décisions, erreurs et corrections de leur époque ; ils ne désignent pas tous la version finale. Le journal L4 et le rapport L5 sont des livrables distincts de ce README.
 
-Les utilisateurs de l’application ne peuvent pas créer leur compte ni choisir leur rôle. Un administrateur de projet crée les futurs utilisateurs avec Supabase Auth et les rattache à accounts. Ne jamais autoriser une attribution de rôle sur la base d’une saisie libre du navigateur.
+---
 
-## Fonctionnalités
-
-- GTA : import contrôlé avec aperçu, annuaire filtré et paginé, fiches, jours fériés nationaux français, demi-journées, plannings individuels, demandes, décisions, soldes et historique.
-- EVP : périodes mensuelles, primes, heures, coefficient, jours non rémunérés, validation et verrouillage, rapprochement avec GTA et CSV.
-- Formation : catalogue, sessions et capacités, demandes, validation manager puis RH, annulations motivées, habilitations, alertes et bilan PDF.
-- Recrutement : offres, candidats et CV privés, pipeline avec boutons accessibles, historique et notes, entretiens, onboarding et rapports PDF.
-- Administration : dossiers, documents privés, modèles PDF archivés, liens hiérarchiques, indicateurs, échéances et visites médicales.
-
-## Sécurité
-
-Authentification Supabase réelle. Chaque traitement serveur vérifie l’identité. RLS est activée sur les tables applicatives. Les managers ont accès à leur équipe directe, même interservices. Un salarié ne lit que ses données autorisées. Les CV et notes sont limités au recrutement responsable. Les documents médicaux sont réservés aux RH et au salarié. Les liens de fichiers sont temporaires et le bucket n’est pas public.
-
-Les opérations de validation d’absence, de réservation de place et de clôture EVP sont transactionnelles. Le journal d’audit utilise les dates réelles. Les secrets, mots de passe, sessions de test et fichiers .env.local sont ignorés par Git. Les données du CSV et des scénarios ajoutés sont fictives.
-
-## Recette
-
-Les résultats réellement exécutés figurent dans docs/integration-results.json, docs/module-results.json et docs/browser-results.json. Les échecs initiaux et leurs corrections sont conservés lorsqu’ils ont été retestés. Les captures et les PDFs de contrôle sont locaux sous test-results, exclus du dépôt.
-
-Les scripts de recette des modules créent des scénarios persistants sur la base de démonstration. Ils ne constituent pas des tests de production et ne suppriment pas leurs données. Ne pas les relancer sur une base déjà préparée sans lire leurs dates et identifiants. Le test unitaire CSV s’appuie sur la copie officielle incluse sous data.
-
-## Limites pédagogiques
-
-La préparation EVP ne calcule pas de bulletin, de cotisations ou de net. Les paramètres contractuels et médicaux ne sont pas des règles réglementaires universelles. Les jours fériés couverts sont les fêtes nationales françaises, sans calendriers locaux spécifiques. Un temps partiel exige de préciser ses jours travaillés. Les comptes example.test ne reçoivent pas de récupération par email ; la gestion se fait par l’administratrice du projet. Supabase Free peut mettre le projet en pause après une période d’inactivité : contrôler sa disponibilité avant la soutenance.
-
-## Documentation
-
-- [Cadrage](docs/cadrage.md)
-- [Modèle de données](docs/modele-donnees.md)
-- [Décisions et hypothèses](docs/decisions.md)
-- [Guide utilisateur](docs/guide-utilisateur.md)
-- [Démonstration](docs/demonstration.md)
-- [Journal réel des prompts et itérations](docs/journal-prompts.md)
-- [Rapport de tests](docs/recette.md)
-
-Les documents n’attribuent aucune validation métier au groupe sans retour explicite des étudiantes.
-
-## Noria RH — version ACTIF
-
-La refonte est développée uniquement sur `ameliorations-sirh`, avec le nom provisoire Noria RH. Le [rapport ACTIF](docs/actif/rapport-final.md) détaille les réalisations, les tests exécutés et les limites. Le [journal des itérations](docs/actif/journal-prompts.md) et le [prompt source exact](docs/actif/prompt-source.txt) préparent le journal universitaire.
-
-Pour cette version, activer `SIRH_ACTIF_ENABLED=true` uniquement avec `NEXT_PUBLIC_SUPABASE_URL=https://edlhjlnxtmagrsogoppa.supabase.co`. Les autres paramètres V3, demandes RH et écritures de test restent nécessaires. Configurer les variables Vercel en **Preview**, pour `ameliorations-sirh` uniquement. Aucun secret administratif dans Next.js ou Git ; la clé de service de la fonction d’invitation reste dans Supabase. Un export ou une capture de données de recette ne doit pas contenir de mot de passe ni de lien d’activation public.
-
-Le compte fictif Alex Noria (99001) a trois profils ; les 1 000 comptes pédagogiques antérieurs restent inchangés. Les nouvelles invitations sont individuelles, sans mot de passe commun : leur destinataire choisit son mot de passe. Les fichiers de comptes et d’activation sont dans le dossier local `private`, exclu de Git.
-
-Le module EVP est masqué et ses actions bloquées dans ACTIF, tout en conservant son code et ses données pour une restauration. Aucun déploiement de production n’est autorisé par cette procédure. Conserver la branche d’origine et le commit initial avant tout retour de version ; un retour du code ne doit jamais déclencher une suppression des données de la démonstration.
-
-Preview ACTIF construite et testée : [ouvrir Noria RH](https://sirh-m2-i0668ppk3-msb-drew-team.vercel.app/connexion). Code publié : 2491db3, environnement Preview. L’exception limitée à ce domaine est autorisée et appliquée : accès vérifié sans compte Vercel, connexion SIRH obligatoire. La production et le partage V2 sont conservés.
-
-
-## Noria — conversation unifiée
-
-Version actuelle : [Preview Noria](https://sirh-m2-qt29w11qr-msb-drew-team.vercel.app/connexion), code `2eb3dac`, environnement Preview du projet existant. Accès sans compte Vercel autorisé pour ce seul domaine, connexion SIRH obligatoire ; production et anciens liens conservés.
-
-Les deux blocs d’accueil ont été retirés. La bulle flottante réunit les réponses RH et le microphone dans un seul formulaire : la voix prépare un brouillon modifiable et seul Envoyer consulte le serveur. Ticketing, comptes, mots de passe et base de démonstration inchangés. Aucun changement de schéma. Voir le [rapport détaillé et les fichiers modifiés](docs/noria-conversation/livraison.md) et le [journal de prompts](docs/noria-conversation/journal-prompts.md).
-
-Validation : build réussi, 68 tests unitaires, dix groupes HTTP en ligne sur trois profils et contrôles visuels ordinateur/tablette. La dictée réelle **n’est pas validée** : dans le navigateur intégré ChatGPT, la permission matérielle reste en attente. L’arrêt et la saisie textuelle fonctionnent. Tester une phrase parlée dans un onglet Chrome ou Edge à jour avant la soutenance ; aucun navigateur externe n’a été validé par cette recette.
-
-## Assistant guidé et assistance RH
-
-La première extension ajoutait sur l’accueil trois commandes personnelles (solde CP, formations Excel, bulletin mensuel). La correction suivante les centralise dans la bulle Noria, décrite ci-dessous. Aucun service d’IA payant ni enregistrement audio côté Noria.
-
-Le module Assistance RH propose une création guidée, conversations, pièces privées, historique, notifications, traitement RH, habilitation manager explicite et KPI exportables. Migration 202611220001_support_rh.sql approuvée et appliquée uniquement à edlhjlnxtmagrsogoppa. Activer SIRH_SUPPORT_ENABLED=true seulement dans la Preview de ameliorations-sirh, avec les drapeaux ACTIF/V3 existants et la connexion de démonstration. Ne jamais appliquer cette migration à la production ou y activer ce module sans accord.
-
-Voir le [rapport de recette et les limites](docs/support/livraison.md), le [journal des prompts et corrections](docs/support/journal-prompts.md) et le [détail de la migration](docs/support/migration-proposee.md). Aucun compte ni mot de passe n’est modifié par cette extension. Les identifiants et les sauvegardes restent dans private/, exclu de Git. La Preview ACTIF indiquée plus haut reste conservée. L’extension est publiée sur la [nouvelle Preview assistant et assistance RH](https://sirh-m2-oqshmtbjs-msb-drew-team.vercel.app/connexion), code 7a3146c, déploiement Ready en 51 secondes, accès sans compte Vercel autorisé pour ce seul domaine et connexion SIRH obligatoire. La base isolée de démonstration est conservée ; la production initiale n’est pas remplacée. La reconnaissance parlée reste à valider dans le navigateur de soutenance ; le repli textuel et le ticketing sont testés.
+**Révision documentaire : 30 novembre 2026.** La rédaction et la publication de ce README ne modifient ni le code applicatif, ni les données Supabase, ni le déploiement Vercel.
