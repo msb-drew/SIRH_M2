@@ -1,0 +1,607 @@
+/* Shared theme, matched to the user's violet reference of 30 November.
+   Business logic, routes, data and permissions stay in their owning modules. */
+@font-face {
+  font-family: 'Noria Nunito';
+  src: url('/fonts/NunitoSans-Variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --color-navy: #27216b;
+  --color-navy-light: #393299;
+  --color-primary: #6230e5;
+  --color-primary-light: #8c75f5;
+  --color-secondary: #8235ed;
+  --color-teal: #0891b2;
+  --color-background: #f1efff;
+  --color-surface: #fcfbff;
+  --color-surface-alt: #f3efff;
+  --color-border: #ded9fb;
+  --color-divider: #e7e1fb;
+  --color-text: #17124f;
+  --color-text-secondary: #514b78;
+  --color-text-muted: #6e668c;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --gradient-ground: linear-gradient(135deg, #f8f7ff 0%, #eeebff 58%, #f6f3ff 100%);
+  --gradient-header: linear-gradient(145deg, #27216b 0%, #393299 65%, #5740bd 100%);
+  /* Darker text-bearing stops keep white labels above 4.5:1. Sky and mint
+     accents remain available for decoration and non-text indicators. */
+  --gradient-primary: linear-gradient(135deg, #7438ed, #4e24cc);
+  --gradient-secondary: linear-gradient(135deg, #8935ef, #5626d3);
+  --gradient-active: linear-gradient(110deg, #ffffff, #e9e0ff 60%, #b4bbff);
+  --gradient-identity: linear-gradient(110deg, #6350ed, #5730d9);
+  --gradient-contract: linear-gradient(110deg, #7c3aed, #5b42c9 60%, #6757d8);
+  --gradient-training: linear-gradient(110deg, #6254f5, #592bdc);
+  --gradient-health: linear-gradient(110deg, #8137eb, #5928d2);
+  --gradient-alert: linear-gradient(110deg, #7739dd, #582cbb);
+  --gradient-administration: linear-gradient(110deg, #5044c4, #3e3198);
+  --gradient-surface: linear-gradient(145deg, #ffffff, #f5f2ff);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 24px;
+  --shadow-sm: 0 2px 7px rgb(71 45 150 / 7%);
+  --shadow-md: 0 7px 19px rgb(71 45 150 / 10%), 0 2px 5px rgb(71 45 150 / 5%);
+  --shadow-lg: 0 14px 32px rgb(71 45 150 / 16%);
+  --transition-ui: 180ms ease;
+}
+
+/* Map the shared tokens onto the existing component families. */
+html.melina {
+  --ink: var(--color-text);
+  --navy: var(--color-navy);
+  --blue: var(--color-primary);
+  --muted: var(--color-text-secondary);
+  --line: var(--color-border);
+  --noria-ink: var(--color-text);
+  --noria-muted: var(--color-text-secondary);
+  --noria-accent: var(--color-primary);
+  --noria-ground: var(--color-background);
+  --noria-line: var(--color-border);
+  --melina-ink: var(--color-text);
+  --melina-blue: var(--color-primary);
+  --melina-muted: var(--color-text-secondary);
+  --melina-line: var(--color-border);
+  --section-gradient: var(--gradient-primary);
+  --section-edge: #2558c7;
+}
+html.melina body,
+html.melina .refonte-shell,
+html.melina .refonte-frame {
+  color: var(--color-text);
+  background: var(--gradient-ground);
+}
+html.melina .refonte-shell .canvas { background: transparent; color: var(--color-text); }
+html.melina .refonte-shell .workspace,
+html.melina .refonte-content { background: transparent; }
+html.melina .refonte-shell {
+  --ink: var(--color-text);
+  --muted: var(--color-text-secondary);
+  --blue: var(--color-primary);
+  --line: var(--color-border);
+}
+html.melina .refonte-shell .canvas :is(h1,h2,h3) { color: var(--color-text); }
+html.melina .refonte-shell .canvas h1 { font-weight: 700; }
+html.melina :is(.muted,.footer),
+html.melina .refonte-shell .canvas :is(.definition dt,.adp-page small) { color: var(--color-text-secondary); }
+html.melina .refonte-shell .canvas :is(.definition dd,.adp-person h2) { color: var(--color-text); }
+html.melina .adp-page {
+  --adp-ink: var(--color-text);
+  --adp-muted: var(--color-text-secondary);
+  --adp-blue: var(--color-primary);
+  --adp-line: var(--color-border);
+}
+html.melina .adp-heading nav { color: var(--color-text-secondary); }
+html.melina .adp-heading nav a { color: #1d4ed8; }
+
+/* Same header, sidebar and menu positions; only their visual treatment changes. */
+html.melina .refonte-topbar,
+html.melina .melina-login .login-header {
+  background: var(--gradient-header);
+  color: #f8fafc;
+  border-color: #344f78;
+  box-shadow: 0 3px 14px rgb(16 37 75 / 16%);
+}
+html.melina .refonte-topbar :is(.brand,.refonte-menu-toggle,.refonte-bell,.refonte-scope),
+html.melina .refonte-topbar .refonte-scope .active-role,
+html.melina .melina-login .login-header :is(.brand,nav>a),
+html.melina .melina-login .login-header>span { color: #f8fafc; }
+html.melina .refonte-topbar .active-role-badge {
+  background: #243f6b;
+  border-color: #54739b;
+  color: #e8f0fc;
+}
+html.melina .refonte-topbar .refonte-global-search {
+  background: #28456f;
+  color: #e7eefb;
+  border-color: #6b85ab;
+  box-shadow: inset 0 0 0 1px #55719b;
+}
+html.melina .refonte-topbar .refonte-global-search :is(input,button) {
+  background: transparent;
+  color: #f8fafc;
+  border-color: transparent;
+}
+html.melina .refonte-topbar .refonte-global-search input::placeholder { color: #d6e1f2; opacity: 1; }
+html.melina .refonte-topbar .profile-switch {
+  background: var(--gradient-secondary);
+  color: #fff;
+  box-shadow: 0 2px 5px #091b3b33;
+}
+html.melina .refonte-topbar .refonte-bell>span { background: #c41e3a; color: #fff; }
+html.melina :is(.refonte-topbar,.melina-login .login-header) .language-selector>button {
+  background: #29456f;
+  color: #f8fafc;
+  border-color: #6581a9;
+}
+html.melina .refonte-sidebar {
+  background: linear-gradient(165deg, #142d55, #1c3565 75%, #182c54);
+  color: #edf3fc;
+  border-color: #344f78;
+  box-shadow: 3px 0 14px rgb(16 37 75 / 10%);
+}
+html.melina .refonte-sidebar :is(.refonte-nav-heading,.refonte-nav-heading button,.refonte-nav-footer,.refonte-nav-footer a,.refonte-group,.refonte-subnav a) {
+  color: #e2eaf7;
+}
+html.melina .refonte-sidebar .refonte-nav-footer label { color: #e2eaf7; }
+html.melina .refonte-sidebar .refonte-subnav { border-color: #637da1; }
+html.melina .refonte-nav-search { background: #28446c; border-color: #5d7ba5; color: #e6effb; }
+html.melina .refonte-nav-search input { background: transparent; color: #fff; }
+html.melina .refonte-nav-search input::placeholder { color: #d1dff0; opacity: 1; }
+html.melina .refonte-sidebar :is(.refonte-group,.refonte-subnav a):hover,
+html.melina .refonte-topbar :is(.refonte-menu-toggle,.refonte-bell):hover {
+  background: #34517f;
+  color: #fff;
+}
+html.melina .refonte-sidebar :is(.refonte-group[aria-current=page],.refonte-group[data-active=true],.refonte-subnav a[aria-current=page]) {
+  background: var(--gradient-active);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #8cabef70, var(--shadow-sm);
+}
+html.melina .refonte-account>div {
+  background: var(--gradient-header);
+  color: #f8fafc;
+  border-color: #53749f;
+  box-shadow: var(--shadow-lg);
+}
+html.melina .refonte-account>div :is(a,button) { background: transparent; color: #f8fafc; }
+html.melina .refonte-account>div :is(a,button):hover { background: #34517f; }
+html.melina .refonte-account>div form button { color: #fecdd3; }
+html.melina .refonte-topbar .refonte-account summary .v3-avatar { box-shadow: 0 0 0 2px #8fa9d5; }
+
+/* The module bar remains horizontal and left aligned at all existing widths. */
+html.melina .module-navigation {
+  background: linear-gradient(110deg, #1c3565, #253e6a);
+  border-color: #49628b;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+html.melina .module-navigation>span { color: #d7e4f7; }
+html.melina .module-navigation :is(a,summary) { color: #edf4ff; border-radius: 8px; }
+html.melina .module-navigation :is(a,summary):hover { background: #365785; color: #fff; }
+html.melina .module-navigation a[aria-current=page],
+html.melina .canvas:has(.adp-dossier) .module-navigation a[href="/collaborateurs"] {
+  background: var(--gradient-active);
+  color: #fff;
+  border-bottom-color: #a5c9ff;
+  box-shadow: var(--shadow-sm);
+}
+html.melina .module-navigation details>div { background: var(--color-surface); border-color: var(--color-border); box-shadow: var(--shadow-lg); }
+html.melina .module-navigation details>div a { color: var(--color-text); }
+html.melina .module-navigation details>div a:hover { color: #1d4ed8; background: #dfeafe; }
+
+/* Existing surfaces: retain all padding, dimensions and grid declarations. */
+html.melina .refonte-shell .canvas :is(.panel,.directory-panel,.info-card,.adp-filter-panel,.training-request,.training-empty,.course-card,.melina-job-card,.support-card,.adp-identity-band,.role-overview,.org-compact-person,.org-job-group,.org-mini-person,.melina-candidate-column article,.catalogue-cards article,.news-card) {
+  background: var(--gradient-surface);
+  border-color: var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+html.melina .refonte-shell .canvas :is(.metrics>div,.adp-kpi,.training-metric,.review-metric,.directory-summary>a,.stat-card) {
+  background: var(--gradient-surface);
+  border-color: var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+html.melina .refonte-shell .canvas :is(.metrics,.role-overview) strong { color: var(--color-text); font-variant-numeric: tabular-nums; }
+html.melina .refonte-shell .canvas .adp-kpi.green { background: #e0f2eb; }
+html.melina .refonte-shell .canvas :is(.adp-kpi.orange,.training-metric.metric-Manager) { background: #fff1db; }
+html.melina .refonte-shell .canvas :is(.adp-kpi.red,.training-metric.metric-Refusée) { background: #fdecec; }
+html.melina .refonte-shell .canvas .training-metric.metric-approved { background: #e3f2e9; }
+html.melina .refonte-shell .canvas :is(.adp-contract-facts,.definition-pair,.personal-row,.home-team-split) { border-color: var(--color-divider); }
+html.melina .refonte-shell .canvas .service-tag { background: #def1f5; color: #15576a; }
+html.melina .refonte-shell .canvas .adp-person .v3-avatar { box-shadow: 0 0 0 3px #c6d7f6; }
+html.melina .refonte-shell .canvas .adp-key-facts>div:nth-child(1) { background: linear-gradient(135deg,#dcfce7,#a7e2dc); border-radius: var(--radius-md); }
+html.melina .refonte-shell .canvas .adp-key-facts>div:nth-child(2) { background: linear-gradient(135deg,#e0edff,#b8d6fa); border-radius: var(--radius-md); }
+html.melina .refonte-shell .canvas .adp-key-facts>div:nth-child(3) { background: linear-gradient(135deg,#f0e7ff,#d3c4f5); border-radius: var(--radius-md); }
+html.melina .refonte-shell .canvas .adp-key-facts :is(strong,a,span) { color: var(--color-text); }
+html.melina .refonte-shell .canvas .adp-key-facts>div:nth-child(1)>svg { color: #126650; }
+html.melina .refonte-shell .canvas .adp-key-facts>div:nth-child(2)>svg { color: #1d4ed8; }
+html.melina .refonte-shell .canvas .adp-key-facts>div:nth-child(3)>svg { color: #6d28d9; }
+
+/* Colour existing section titles; paint-only halos do not move their contents. */
+html.melina :is(.training-workspace,.melina-catalogue,.training-requests) { --section-gradient: var(--gradient-training); --section-edge: #4d42b5; }
+html.melina :is(.adp-medical,.home-balances-card) { --section-gradient: var(--gradient-health); --section-edge: #126c5c; }
+html.melina :is(.adp-alerts,.home-follow-card) { --section-gradient: var(--gradient-alert); --section-edge: #995015; }
+html.melina .info-card:has(>h2>.lucide-user-round) { --section-gradient: var(--gradient-identity); --section-edge: #1c7182; }
+html.melina .info-card:has(>h2>.lucide-briefcase-business) { --section-gradient: var(--gradient-contract); --section-edge: #6542c8; }
+html.melina .info-card:has(>h2>.lucide-building2) { --section-gradient: var(--gradient-training); --section-edge: #4d42b5; }
+html.melina .info-card:has(>h2>.lucide-wallet) { --section-gradient: var(--gradient-health); --section-edge: #126c5c; }
+html.melina .info-card:has(>h2>.lucide-circle-help) { --section-gradient: var(--gradient-administration); --section-edge: #3c5272; }
+html.melina .refonte-shell .canvas .panel-heading:has(>h2),
+html.melina .refonte-shell .canvas .info-card>h2 {
+  background: var(--section-gradient);
+  color: #fff;
+  border-color: transparent;
+  border-radius: 8px;
+  box-shadow: 0 0 0 7px var(--section-edge);
+}
+html.melina .refonte-shell .canvas .panel-heading:has(>h2)>:is(h2,h3,a),
+html.melina .refonte-shell .canvas .panel-heading>h2 :is(svg,span),
+html.melina .refonte-shell .canvas .info-card>h2 :is(svg,a,span) { color: #fff; }
+html.melina .refonte-shell .canvas .panel-heading:has(>h2) a { text-decoration-color: #cbdcff; }
+html.melina .refonte-shell .canvas .panel-heading:has(>h2) button { background: #fff; color: #173d7a; border-color: #c8d8f1; }
+html.melina .refonte-shell .canvas .panel-heading .badge { background: #e3edff; color: #17335b; }
+html.melina .refonte-shell .canvas .info-card>h2 { box-shadow: none; }
+html.melina .refonte-shell .canvas .org-tree-canvas { background: #e6edf8; border-color: var(--color-border); }
+
+/* Existing greeting and shortcuts, no illustration, content or placement changes. */
+html.melina .personal-home .melina-home-greeting,
+html.melina .refonte-shell .canvas .personal-greeting {
+  background: linear-gradient(115deg,#d4e3f9,#e2dcf7 65%,#d4e8f4);
+  border-color: #bacceb;
+  box-shadow: var(--shadow-md);
+}
+html.melina .refonte-shell .canvas :is(.personal-greeting,.melina-home-greeting) :is(h1,p,span) { color: var(--color-text); }
+html.melina .refonte-shell .canvas .personal-actions .personal-action { background: var(--gradient-surface); border-color: var(--color-border); box-shadow: var(--shadow-sm); color: var(--color-text); }
+html.melina .refonte-shell .canvas .personal-action>svg:first-child { color: #4f46c7; }
+html.melina .refonte-shell .canvas .personal-action:hover { background: #e4ecfb; outline-color: #769be0; }
+
+/* Controls share colours and states without changing their actions or hit areas. */
+html.melina :is(button,a.button,summary,input,select,textarea) {
+  transition: background-color var(--transition-ui), color var(--transition-ui), border-color var(--transition-ui), box-shadow var(--transition-ui);
+}
+html.melina .refonte-shell .canvas :is(button,.button) { border-color: var(--color-border); border-radius: 9px; }
+html.melina .refonte-shell .canvas :is(button.primary,button[type=submit],a.button:not(.secondary),.submit-button),
+html.melina .melina-login form>button.primary {
+  background: var(--gradient-primary);
+  color: #fff;
+  border-color: #1e55c9;
+  box-shadow: var(--shadow-sm);
+}
+html.melina .refonte-shell .canvas :is(button.primary,button[type=submit],a.button:not(.secondary),.submit-button):hover,
+html.melina .melina-login form>button.primary:hover { background: linear-gradient(135deg,#1d4ed8,#1e40af); box-shadow: var(--shadow-md); }
+html.melina .refonte-shell .canvas .adp-actions>a[href*="editer="] { background: var(--gradient-secondary); border-color: #6d28d9; color: #fff; }
+html.melina .refonte-shell .canvas :is(.secondary,a.button.secondary,button.secondary) { background: var(--color-surface-alt); color: var(--color-text); border-color: #9badc7; box-shadow: var(--shadow-sm); }
+html.melina .refonte-shell .canvas :is(button.danger,a.button.danger,.destructive) { background: #b91c1c; color: #fff; border-color: #991b1b; }
+html.melina .refonte-shell .canvas :is(button,a.button)[aria-busy=true] { opacity: .8; cursor: progress; }
+html.melina .refonte-shell .canvas :is(button,input,select,textarea):disabled { background: #e3e9f3; color: #56667f; border-color: #b1bfd4; box-shadow: none; cursor: not-allowed; }
+html.melina .refonte-shell .canvas :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea),
+html.melina .melina-login .login-inner :is(input:not([type=checkbox]),select,textarea) {
+  background: #f8faff;
+  color: var(--color-text);
+  border-color: #9badc7;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 2px rgb(30 58 110 / 3%);
+}
+html.melina .refonte-shell .canvas :is(input,textarea)::placeholder { color: #5e6c82; opacity: 1; }
+html.melina .refonte-shell .canvas :is(input,textarea)[readonly] { background: #e8eef7; border-color: #aebdd2; }
+html.melina .refonte-shell .canvas :is(input,select,textarea)[aria-invalid=true] { border-color: #b91c1c; box-shadow: 0 0 0 1px #b91c1c; }
+html.melina :is(input[type=checkbox],input[type=radio],progress) { accent-color: var(--color-primary); }
+html.melina :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+html.melina :is(.refonte-sidebar,.refonte-topbar,.module-navigation,.login-header) :focus-visible { outline-color: #f3d07d; }
+
+/* Tabs keep their existing gaps, borders, orientation and source order. */
+html.melina .refonte-shell .canvas :is(.tabs,.actif-tabs,.hr-tabs,.dossier-tabs,.training-request-tabs) {
+  background: var(--color-surface-alt);
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+html.melina .refonte-shell .canvas :is(.tabs,.actif-tabs,.hr-tabs,.dossier-tabs) a { color: #334b70; border-radius: 8px; }
+html.melina .refonte-shell .canvas :is(.tabs,.actif-tabs,.hr-tabs,.dossier-tabs) a[aria-current=page],
+html.melina .refonte-shell .canvas .training-request-tabs button[aria-selected=true],
+html.melina .refonte-shell .canvas .training-request-tabs button[aria-current=page] {
+  background: var(--gradient-primary);
+  color: #fff;
+  border-color: #1d4ed8;
+  box-shadow: var(--shadow-sm);
+}
+html.melina .refonte-shell .canvas :is(.tabs,.actif-tabs,.hr-tabs,.dossier-tabs) a:not([aria-current=page]):hover { background: #dce7f8; color: #153c7d; }
+
+/* Preserve planning's categorical fills and sticky cell behaviours. */
+html.melina .refonte-shell .canvas .table-wrap { border-color: var(--color-border); border-radius: var(--radius-md); }
+html.melina .refonte-shell .canvas table { font-variant-numeric: tabular-nums; }
+html.melina .refonte-shell .canvas table thead th { background: #dce6f5; color: #294265; border-color: var(--color-divider); }
+html.melina .refonte-shell .canvas table:not(.planning-table) tbody tr { background: #f8faff; }
+html.melina .refonte-shell .canvas table:not(.planning-table) tbody tr:nth-child(even) { background: #eff3fb; }
+html.melina .refonte-shell .canvas table:not(.planning-table) tbody tr:hover { background: #e0ebfc; }
+html.melina .refonte-shell .canvas table:not(.planning-table) tbody tr:has(input[type=checkbox]:checked) { background: #d7e6ff; }
+html.melina .refonte-shell .canvas table tbody :is(td,th) { border-color: var(--color-divider); }
+html.melina .refonte-shell .canvas :is(.badge,.skill-tags>span) { background: #e2e8f3; color: #3b4c67; border-radius: var(--radius-sm); }
+html.melina .refonte-shell .canvas .adp-status.ahead { background: #d9f3e7; color: #166448; }
+html.melina .refonte-shell .canvas .adp-status.soon { background: #ffedce; color: #865200; }
+html.melina .refonte-shell .canvas :is(.adp-status.urgent,.adp-status.overdue) { background: #fde4e5; color: #991b1b; }
+
+/* Menus/dialogs remain in their existing stacking contexts and positions. */
+html.melina :is(.language-menu,.application-drawer,.training-cancel-dialog,dialog,.org-detail) {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-lg);
+}
+html.melina .language-menu button { color: var(--color-text); background: transparent; }
+html.melina .language-menu button:hover { background: #e0eafb; }
+html.melina .noria-assistant-launch { background: var(--gradient-secondary); box-shadow: var(--shadow-lg); }
+html.melina .noria-assistant-panel { background: var(--color-surface); border-color: var(--color-border); box-shadow: var(--shadow-lg); }
+html.melina .noria-assistant-panel header { background: var(--gradient-header); color: #fff; }
+html.melina .noria-assistant-panel header :is(small,button,h2,strong) { color: #fff; }
+html.melina .noria-assistant-panel header button { background: transparent; }
+
+/* Login uses the same tokens without replacing its layout or its illustration. */
+html.melina .melina-login { background: var(--gradient-ground); }
+html.melina .melina-login .login-card { background: transparent; }
+html.melina .melina-login .login-inner { background: var(--gradient-surface); border-color: var(--color-border); box-shadow: var(--shadow-lg); }
+html.melina .melina-login .login-inner :is(h1,label) { color: var(--color-text); }
+html.melina .melina-login .login-inner .muted { color: var(--color-text-secondary); }
+html.melina .melina-login .login-inner :is(.help,.login-options) { color: var(--color-text-secondary); }
+html.melina .melina-login .login-inner a { color: #1d4ed8; }
+html.melina .melina-login .login-inner .password-control button { background: transparent; color: #415779; box-shadow: none; }
+html.melina .public-form,
+html.melina .noria-profile-grid form>button {
+  background: var(--gradient-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+html.melina .noria-profile-page { background: var(--gradient-ground); }
+html.melina .noria-profile-page :is(h1,strong,.brand) { color: var(--color-text); }
+html.melina .noria-profile-grid form>button:hover { border-color: #608bd5; box-shadow: var(--shadow-lg); }
+
+/* Screenshot-led finish. These shared selectors cover the existing module
+   families, rather than giving only the home page a different skin. */
+html.melina body {
+  font-family: 'Noria Nunito', 'Segoe UI', Arial, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+html.melina :is(button,input,select,textarea) { font-family: inherit; }
+html.melina .refonte-shell .canvas :is(h1,h2,h3,strong) { font-weight: 750; }
+html.melina .refonte-shell .canvas h1 { letter-spacing: -.65px; }
+html.melina .refonte-shell .canvas :is(.muted,small,.definition dt) { color: var(--color-text-secondary); }
+
+/* The first 264px align with the existing sidebar; no navigation is moved. */
+html.melina .refonte-topbar {
+  background: linear-gradient(to right, #29216f 0, #29216f 264px, #fcfbff 264px, #fcfbff 100%);
+  color: var(--color-text);
+  border-color: #e7e0fb;
+  box-shadow: 0 5px 22px #49339d12;
+}
+html.melina .refonte-topbar :is(.brand,.refonte-menu-toggle) { color: #fff; }
+html.melina .refonte-topbar :is(.refonte-bell,.refonte-scope),
+html.melina .refonte-topbar .refonte-scope .active-role,
+html.melina .refonte-topbar .refonte-account summary { color: var(--color-text); }
+html.melina .refonte-topbar .refonte-global-search {
+  background: #f6f3ff;
+  color: #272064;
+  border-color: #dad1fd;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #e4dcff;
+}
+html.melina .refonte-topbar .refonte-global-search :is(input,button) { color: #272064; }
+html.melina .refonte-topbar .refonte-global-search input::placeholder { color: #4a3e80; }
+html.melina .refonte-frame .refonte-topbar .language-selector>button {
+  background: #f7f4ff;
+  color: #272064;
+  border-color: #ddd4fd;
+  border-radius: 999px;
+}
+html.melina .refonte-topbar :is(.active-role-badge,.profile-switch) {
+  background: var(--gradient-primary);
+  color: #fff;
+  border-color: #6733d5;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px #6131ce24;
+}
+html.melina .refonte-topbar .refonte-bell:hover { background: #ede6ff; color: #482399; }
+html.melina .refonte-topbar .refonte-account summary .v3-avatar { box-shadow: 0 0 0 2px #e4dbff; }
+/* The active role already has its own badge; avoid repeating it over the mark. */
+html.melina .refonte-topbar .refonte-scope { display: none; }
+html.melina .refonte-account>div {
+  background: #fcfbff;
+  color: var(--color-text);
+  border-color: #ded3fa;
+  border-radius: 16px;
+}
+html.melina .refonte-account>div :is(a,button) { color: var(--color-text); }
+html.melina .refonte-account>div :is(a,button):hover { background: #efe7ff; }
+html.melina .refonte-account>div form button { color: #a32951; }
+html.melina .refonte-sidebar {
+  background: url('/images/noria-reference-waves.svg') center bottom / auto 260px no-repeat, linear-gradient(155deg, #29216f 0%, #352b97 63%, #5540c0 100%);
+  border-color: #514394;
+  box-shadow: 4px 0 18px #4635a51a;
+}
+html.melina .refonte-sidebar :is(.refonte-nav-heading,.refonte-nav-heading button,.refonte-nav-footer,.refonte-nav-footer a,.refonte-nav-footer label,.refonte-group,.refonte-subnav a) { color: #faf8ff; }
+html.melina .refonte-sidebar .refonte-group { border-radius: 18px; font-weight: 650; }
+html.melina .refonte-nav-search {
+  background: #ffffff20;
+  border-color: #ffffff22;
+  border-radius: 17px;
+  color: #fff;
+}
+html.melina .refonte-nav-search input::placeholder { color: #f0eaff; }
+html.melina .refonte-sidebar .refonte-subnav { border-color: #ffffff35; }
+html.melina .refonte-sidebar :is(.refonte-group,.refonte-subnav a):hover { background: #ffffff1c; color: #fff; }
+html.melina .refonte-sidebar :is(.refonte-group[aria-current=page],.refonte-group[data-active=true],.refonte-subnav a[aria-current=page]) {
+  background: var(--gradient-active);
+  color: #271362;
+  box-shadow: inset 0 0 0 1px #ffffff70, 0 4px 12px #16084b25;
+}
+html.melina .refonte-sidebar input[type=checkbox] { accent-color: #c5b7ff; }
+
+html.melina .module-navigation {
+  background: #f9f6ff;
+  border-color: #ded4fa;
+  border-radius: 16px;
+}
+html.melina .module-navigation :is(a,summary),html.melina .module-navigation>span { color: #49397a; }
+html.melina .module-navigation :is(a,summary):hover { background: #eee6ff; color: #4f22af; }
+html.melina .module-navigation a[aria-current=page],
+html.melina .canvas:has(.adp-dossier) .module-navigation a[href="/collaborateurs"] {
+  background: var(--gradient-primary);
+  color: #fff;
+  border-color: #763fe5;
+  border-radius: 12px;
+}
+html.melina .module-navigation details>div a:hover { background: #eee6ff; color: #4f22af; }
+html.melina .preview-banner {
+  background: #ffffffb8;
+  color: #4f22bd;
+  border-color: #e2d9ff;
+  border-radius: 15px;
+}
+html.melina .personal-home .melina-home-greeting,
+html.melina .refonte-shell .canvas .personal-greeting {
+  background: url('/images/noria-reference-waves.svg') right bottom / cover no-repeat, linear-gradient(110deg, #fcfaff, #f1e4ff 60%, #c9c5ff);
+  border-color: #ddd1ff;
+  border-radius: 24px;
+}
+html.melina .personal-home .melina-home-greeting h1 { font-weight: 850; }
+html.melina .melina-home-greeting>div>p {
+  display: inline-flex;
+  background: #ffffff8c;
+  border: 1px solid #ded3ff;
+  border-radius: 999px;
+  padding: 5px 14px;
+  color: #302168;
+}
+html.melina .melina-home-greeting>div>a {
+  background: var(--gradient-primary);
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+html.melina .refonte-shell .canvas .personal-actions .personal-action {
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f4faff, #e2ecff);
+  border-color: #d7e3ff;
+  box-shadow: var(--shadow-sm);
+}
+html.melina .refonte-shell .canvas .personal-actions .personal-action:nth-child(2) { background: linear-gradient(135deg, #fcf8ff, #eee5ff); border-color: #e7d9ff; }
+html.melina .refonte-shell .canvas .personal-actions .personal-action:nth-child(3) { background: linear-gradient(135deg, #f1fffd, #dff7f5); border-color: #ccedea; }
+html.melina .refonte-shell .canvas .personal-actions .personal-action:nth-child(4) { background: linear-gradient(135deg, #fff8ff, #f9e6f7); border-color: #f0d9ee; }
+html.melina .refonte-shell .canvas .personal-action>svg:first-child { color: #0876dc; background: #dceeff; border-radius: 15px; padding: 9px; box-sizing: content-box; }
+html.melina .refonte-shell .canvas .personal-action:nth-child(2)>svg { color: #8734e8; }
+html.melina .refonte-shell .canvas .personal-action:nth-child(2)>svg:first-child { background: #eee2ff; }
+html.melina .refonte-shell .canvas .personal-action:nth-child(3)>svg { color: #00898d; }
+html.melina .refonte-shell .canvas .personal-action:nth-child(3)>svg:first-child { background: #d6f3ef; }
+html.melina .refonte-shell .canvas .personal-action:nth-child(4)>svg { color: #c92cbe; }
+html.melina .refonte-shell .canvas .personal-action:nth-child(4)>svg:first-child { background: #f9def5; }
+
+/* A single header language in every module: indigo/violet, soft pill edges. */
+html.melina .refonte-shell .canvas .panel-heading:has(>h2),
+html.melina .refonte-shell .canvas .info-card>h2 {
+  background: var(--section-gradient);
+  border-radius: 999px;
+  box-shadow: 0 4px 9px #6134c525;
+  padding: 8px 13px;
+}
+html.melina .refonte-shell .canvas .panel-heading:has(>h2)>:is(h2,h3,a) { color: #fff; }
+html.melina .refonte-shell .canvas .panel-heading:has(>h2) button { color: #492488; border-color: #dcccff; }
+html.melina .refonte-shell .canvas .panel-heading .badge { background: #f2ebff; color: #482387; }
+html.melina .melina-home-team { --section-gradient: linear-gradient(110deg, #3865ee, #303dc2); }
+html.melina :is(.home-balances-card,.personal-balance) { --section-gradient: linear-gradient(110deg, #8a2be2, #5925cd); }
+html.melina .melina-balance-total { border-color: #ddd1ff; color: #9633eb; }
+html.melina .melina-balance-total strong { color: var(--color-text); }
+html.melina .melina-balance-total { text-align: center; }
+html.melina .melina-balance-total>strong { align-self: center; }
+html.melina .melina-balance-display dl>div { border-color: #e6ddff; border-bottom-width: 1px; }
+html.melina .balance-dot { background: #8c35e9; }
+html.melina .balance-dot.rtt { background: #b13af4; }
+html.melina .melina-session-mark { background: #ede5ff; color: #7233d3; border-radius: 14px; }
+html.melina .refonte-shell .canvas :is(.health-hero,.applications-hero,.adp-identity-band,.melina-profile-header) { background: linear-gradient(125deg, #fff, #eee5ff); border-color: #e0d3fa; border-radius: 22px; }
+html.melina .refonte-shell .canvas :is(.health-hero,.applications-hero) :is(p,span) { color: var(--color-text-secondary); }
+html.melina .refonte-shell .canvas .org-tree-canvas { background: #f1edff; }
+html.melina .refonte-shell .canvas :is(.kanban section,.melina-candidate-column) { background: #f2ecff; border-radius: 18px; }
+html.melina .refonte-shell .canvas :is(.kanban article,.adp-document-card,.application-card,.review-card,.expand) { border-color: var(--color-border); border-radius: 16px; }
+
+html.melina .refonte-shell .canvas :is(button,.button) { border-radius: 999px; }
+html.melina .refonte-shell .canvas :is(button.primary,button[type=submit],a.button:not(.secondary),.submit-button) { border-color: #6430d3; }
+html.melina .refonte-shell .canvas :is(button.primary,button[type=submit],a.button:not(.secondary),.submit-button):hover,
+html.melina .melina-login form>button.primary:hover { background: linear-gradient(135deg, #652bd3, #431ba9); }
+html.melina .refonte-shell .canvas :is(.secondary,a.button.secondary,button.secondary) { background: #f8f4ff; border-color: #d8cbed; color: #40306d; }
+html.melina .refonte-shell .canvas :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea),
+html.melina .melina-login .login-inner :is(input:not([type=checkbox]),select,textarea) {
+  background: #fefcff;
+  border-color: #d8ceec;
+  border-radius: 13px;
+  box-shadow: inset 0 1px 2px #63309d05;
+}
+html.melina .refonte-shell .canvas :is(input,textarea)::placeholder { color: #756b90; }
+html.melina .refonte-shell .canvas :is(input,textarea)[readonly] { background: #f1ecf8; border-color: #d8cdeb; }
+html.melina .refonte-shell .canvas :is(input,select,textarea)[aria-invalid=true] { border-color: #b91c1c; }
+html.melina .refonte-shell .canvas :is(button,input,select,textarea):disabled { background: #ede8f5; color: #706480; border-color: #d4c9e1; }
+html.melina .refonte-shell .canvas :is(button.danger,a.button.danger,.destructive) { background: #b91c1c; color: #fff; border-color: #991b1b; }
+html.melina .refonte-shell .canvas :is(button.danger,a.button.danger,.destructive):hover { background: #991b1b; border-color: #7f1d1d; }
+html.melina .refonte-shell .canvas :is(.tabs,.actif-tabs,.hr-tabs,.dossier-tabs,.training-request-tabs) { background: #f6f1ff; }
+html.melina .refonte-shell .canvas :is(.tabs,.actif-tabs,.hr-tabs,.dossier-tabs) a { color: #58457e; border-radius: 12px; }
+html.melina .refonte-shell .canvas :is(.tabs,.actif-tabs,.hr-tabs,.dossier-tabs) a[aria-current=page],
+html.melina .refonte-shell .canvas .training-request-tabs button:is([aria-selected=true],[aria-current=page]) { border-color: #7438df; }
+html.melina .refonte-shell .canvas :is(.tabs,.actif-tabs,.hr-tabs,.dossier-tabs) a:not([aria-current=page]):hover { background: #eae0fc; color: #512799; }
+html.melina .refonte-shell .canvas table thead th { background: #efeafb; color: #50416f; }
+html.melina .refonte-shell .canvas table:not(.planning-table) tbody tr { background: #fefcff; }
+html.melina .refonte-shell .canvas table:not(.planning-table) tbody tr:nth-child(even) { background: #f8f5ff; }
+html.melina .refonte-shell .canvas table:not(.planning-table) tbody tr:hover { background: #eee5ff; }
+html.melina .refonte-shell .canvas table:not(.planning-table) tbody tr:has(input[type=checkbox]:checked) { background: #e8dbff; }
+html.melina .refonte-shell .canvas :is(.badge,.skill-tags>span) { background: #eee8fa; color: #594375; }
+html.melina .refonte-shell .canvas .service-tag { background: #e9e0fb; color: #5a318e; }
+html.melina .melina-login .login-header { background: #fcfbff; border-color: #e5ddfa; }
+html.melina .melina-login .login-header :is(.brand,nav>a),html.melina .melina-login .login-header>span { color: var(--color-text); }
+html.melina .melina-login .login-header .language-selector>button { background: #f4efff; border-color: #ded3f7; color: var(--color-text); }
+html.melina .melina-login .login-card {
+  background: var(--gradient-surface);
+  border-color: var(--color-border);
+  border-radius: 26px;
+  box-shadow: var(--shadow-md);
+}
+html.melina .melina-login .login-inner { background: transparent; border-radius: 0; box-shadow: none; }
+html.melina .melina-login .login-intro {
+  background: url('/images/noria-reference-waves.svg') right bottom / auto 45% no-repeat, linear-gradient(140deg, #f3edff, #e9e2ff);
+}
+html.melina .melina-login .login-intro :is(h2,p,small),
+html.melina .melina-login .login-features li { color: var(--color-text); }
+html.melina .melina-login .login-features svg { color: #7842d4; }
+html.melina .melina-login form>button.primary { border-radius: 999px; border-color: #6430d3; }
+html.melina .melina-login .login-inner a { color: #6430ce; }
+html.melina .noria-assistant-launch { border: 2px solid #fff; }
+html.melina .noria-assistant-panel { border-radius: 22px; }
+html.melina :focus-visible { outline-color: #7a35e6; }
+html.melina :is(.refonte-topbar,.module-navigation,.login-header) :focus-visible { outline-color: #7a35e6; }
+html.melina .refonte-sidebar :focus-visible { outline-color: #f3d8ff; }
+@media (max-width: 680px) {
+  html.melina .refonte-topbar { background: #fcfbff; }
+  html.melina .refonte-topbar :is(.brand,.refonte-menu-toggle) { color: var(--color-text); }
+  html.melina .refonte-shell .canvas .panel-heading:has(>h2) { border-radius: 16px; flex-wrap: wrap; }
+  html.melina .refonte-shell .canvas .personal-action>svg:first-child { padding: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.melina *, html.melina *::before, html.melina *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+@media (forced-colors: active) {
+  html.melina :is(.refonte-topbar,.refonte-sidebar,.module-navigation,.panel-heading,.info-card>h2),
+  html.melina .refonte-shell .canvas :is(.panel,.primary,.button) {
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  html.melina :is(a,button)[aria-current=page] { outline: 2px solid Highlight; }
+  html.melina :focus-visible { outline: 3px solid Highlight; }
+}
