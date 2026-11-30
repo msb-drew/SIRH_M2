@@ -34,6 +34,6 @@ Les recettes dans Edge comprennent 34 contrôles généraux, six contrôles méd
 
 Les 27 contrôles SQL Formation passent dans une transaction annulée ; les 14 contrôles des procédures de candidature restent documentés au premier lot. Une recette PDF réelle, autorisée puis nettoyée, a complété les contrôles de transport et de pièces privées. Les preuves et le détail des limites restent dans les documents spécialisés.
 
-Ces parcours utilisent trois comptes de référence ; ils ne constituent pas une nouvelle connexion individuelle aux 1 005 comptes. Les essais UI locaux sont en lecture seule, à l’exception de la recette PDF explicitement approuvée. La configuration des droits d’écriture de la Preview partageable fait l’objet d’un accord distinct.
+Ces parcours utilisent trois comptes de référence ; ils ne constituent pas une nouvelle connexion individuelle à chaque compte existant. Les essais UI locaux sont en lecture seule, à l’exception de la recette PDF explicitement approuvée. La configuration des droits d’écriture de la Preview partageable fait l’objet d’un accord distinct.
 
 Le vrai appel Groq, le microphone physique, la qualification médicale/contractuelle et une charge multi-utilisateur ne sont pas validés. Les mesures locales récentes sont dans `performances.md` et ne garantissent pas les performances Vercel.
