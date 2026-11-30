@@ -3,6 +3,7 @@ export type DataTable=typeof dataTables[number];
 const sections:Record<string,readonly DataTable[]>={
  accueil:['employees','absences','balance_movements','courses','sessions','enrollments','qualifications','employee_qualifications','documents','settings'],
  'gta-lists':['employees','absences','balance_movements','settings'],
+ 'gta-planning':['employees','absences','courses','sessions','enrollments','settings'],
  collaborateurs:['employees','balance_movements','settings'],
  gta:['employees','absences','balance_movements','enrollments','sessions','courses','pay_periods','pay_variables','documents','settings'],
  evp:['employees','pay_periods','pay_variables','absences','settings'],

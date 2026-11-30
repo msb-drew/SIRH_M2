@@ -1,5 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {privateFileType} from '@/lib/private-upload';
+import {isReadablePrivatePdf} from '@/lib/private-pdf';
 import {z} from 'zod';
 import {identity} from '@/lib/auth';
 import {actifEnabled} from '@/lib/actif';
@@ -20,6 +21,8 @@ export async function POST(req:NextRequest){
  const file=form.get('file'),kind=z.enum(['CV','Lettre de motivation']).safeParse(form.get('kind'));if(!kind.success||!(file instanceof File)||file.size===0||file.size>4194304)return fail('Choisissez un CV ou une lettre au format PDF, PNG ou JPEG de 4 Mo maximum.');
  const bytes=new Uint8Array(await file.arrayBuffer()),mime=privateFileType(bytes);
  if(!mime)return fail('Le contenu du fichier doit être un PDF, PNG ou JPEG.');
+ if(form.get('pdf_only')==='yes'&&mime!=='application/pdf')return fail('Ce parcours exige un fichier PDF. Le contenu du fichier reçu n’est pas un PDF.');
+ if(form.get('pdf_only')==='yes'&&!await isReadablePrivatePdf(bytes))return fail('Le PDF ne peut pas être lu. Choisissez un PDF valide, non protégé par mot de passe.');
 
  const prepared=await client.rpc('actif_prepare_recruitment_document',{p_request:id.data,p_kind:kind.data,p_name:file.name.slice(0,200),p_mime:mime,p_bytes:file.size});
  if(prepared.error)return fail('Dépôt refusé : ce dossier doit être votre propre brouillon.');

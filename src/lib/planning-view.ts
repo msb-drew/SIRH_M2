@@ -1,0 +1,6 @@
+import type {Employee} from './types';import {nameOf} from './types';
+import {calendarWindow} from './people-view';import {validDate} from './adp';
+export function planningPeriod(p:Record<string,string>,today:string){const mode=['semaine','mois','trimestre'].includes(p.mode)?p.mode:'semaine';return {...calendarWindow(validDate(p.date)?p.date:today,mode),mode};}
+export function planningPeople(employees:Employee[],p:Record<string,string>,individual?:number){const norm=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr');return employees.filter(e=>(!individual||e.id===individual)&&(!p.service||e.service===p.service)&&(!p.contrat||e.contrat===p.contrat)&&(!p.site||e.details.etablissement===p.site)&&(!p.manager||String(e.manager_id)===p.manager)&&(!p.collaborateur||e.id===Number(p.collaborateur))&&(!p.q||norm(nameOf(e)+' '+e.id+' '+e.poste).includes(norm(p.q))));}
+export function planningPage(people:Employee[],value?:string){const pages=Math.max(1,Math.ceil(people.length/8)),n=Number(value),page=Math.min(pages,Math.max(1,Number.isFinite(n)?Math.trunc(n)||1:1));return {pages,page,shown:people.slice((page-1)*8,page*8)};}
+export function planningVisibleKey(people:Employee[],p:Record<string,string>,selected:number){return [...new Set([...planningPage(people,p.page).shown.map(e=>e.id),selected])].join(',');}

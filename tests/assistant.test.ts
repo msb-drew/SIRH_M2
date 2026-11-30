@@ -1,6 +1,9 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {assistantIntent} from '../src/lib/assistant';
+import {assistantIntent,assistantFollowupTopic} from '../src/lib/assistant';
 test('La formulation abrégée CP consulte le solde, une demande de congé reste une demande',()=>{assert.equal(assistantIntent('Combien de CP me reste-t-il ?'),'solde');assert.equal(assistantIntent('Je veux demander un congé'),'absence')});
 test('Les questions dans les cinq langues convergent vers des intentions limitées',()=>{for(const q of ['Mon solde de congés','My leave balance','Mi saldo','ما هو رصيدي؟','查询余额'])assert.equal(assistantIntent(q),'solde');for(const q of ['Mes formations','My training','Mis cursos','التدريب','我的培训'])assert.equal(assistantIntent(q),'formation')});
 test('Une question ne fournit jamais un identifiant ou une requête à l’assistant',()=>{assert.equal(assistantIntent('SELECT * FROM employees WHERE id = 1012'),'aide');assert.equal(assistantIntent('Le solde de 1012'),'solde')});
 test('Les formulations naturelles et les signes arabes ne changent pas le périmètre de l’intention',()=>{for(const q of ['Combien de congés me reste-t-il ?','How many days off do I have?','¿Cuántos días de vacaciones me quedan?','كم يوم إجازة لدي؟','我还有多少天休假？'])assert.equal(assistantIntent(q),'solde');assert.equal(assistantIntent('أريد طلب إجازة'),'absence')});
+test('Une réponse de clarification ou et moi reprend uniquement un sujet serveur connu',()=>{assert.equal(assistantFollowupTopic('102','solde'),'solde');assert.equal(assistantFollowupTopic('Et moi ?','formation'),'formation');assert.equal(assistantFollowupTopic('102'),'aide');assert.equal(assistantFollowupTopic('Aide sur les documents','solde'),'documents')});
+
+test('Les visites et échéances médicales sont reconnues au singulier et au pluriel',()=>{for(const q of ['Ma visite médicale','Mes visites médicales','Les échéances médicales','Mon échéance médicale'])assert.equal(assistantIntent(q),'sante')});

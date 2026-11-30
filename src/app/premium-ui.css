@@ -579,9 +579,131 @@ html.melina .melina-login form>button.primary { border-radius: 999px; border-col
 html.melina .melina-login .login-inner a { color: #6430ce; }
 html.melina .noria-assistant-launch { border: 2px solid #fff; }
 html.melina .noria-assistant-panel { border-radius: 22px; }
+html.melina .noria-assistant-panel:not(.assistant-full-panel) { width: min(480px,calc(100vw - 24px)); }
+html.melina .noria-assistant-panel>header { background: linear-gradient(120deg,#17254b,#304a7b); }
+html.melina .noria-assistant-panel>header .assistant-header-actions button { min-width:40px;min-height:44px; }
+html.melina .noria-assistant-panel form textarea { flex:1;min-width:0;resize:vertical;min-height:56px;max-height:160px;border:1px solid var(--color-border);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.5;background:var(--color-surface);color:var(--color-text); }
+html.melina .noria-voice-status:empty { display:none; }
+html.melina .assistant-answer-table { max-width:100%;overflow:auto;margin-block:12px; }
+html.melina .assistant-answer-table table { width:100%;font-size:12px;border-collapse:collapse; }
+html.melina .assistant-answer-table :is(th,td) { text-align:start;padding:8px;border-bottom:1px solid var(--color-border); }
+html.melina .job-title-actions { display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap; }
+html.melina .job-title-actions h1 { flex:1;min-width:240px;margin:0; }
+html.melina .job-primary-actions { display:flex;gap:10px;flex-wrap:wrap; }
+html.melina .job-primary-actions>a { min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:14px;color:white;font-weight:650;text-decoration:none;box-shadow:var(--shadow-sm); }
+html.melina .job-apply-action { background:linear-gradient(115deg,#254acb,#2563eb); }
+html.melina .job-refer-action { background:linear-gradient(115deg,#6230ca,#7c3aed); }
+html.melina .application-compose { padding:0 22px 18px; }
+html.melina .application-drawer[open] { display:flex;flex-direction:column;overflow:hidden;padding:0; }
+html.melina .application-drawer>header { padding:20px 22px 14px;margin:0;flex:none; }
+html.melina .application-drawer>.actif-tabs { position:static;flex:none;margin:0 22px 12px; }
+html.melina .application-drawer-body { flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-top:8px; }
+html.melina .application-drawer>p:last-child { flex:none;margin:0;padding:12px 22px;border-top:1px solid var(--color-border);font-size:12px; }
+html.melina .application-info { display:flex;align-items:flex-start;gap:10px;padding:14px 16px;margin:6px 0 20px;background:#eef0ff;border:1px solid #dcdafa;border-radius:14px;color:#383a70; }
+html.melina .application-info svg { flex:none;margin-top:2px; }
+html.melina .application-info p { margin:0;line-height:1.65;font-size:13px; }
+html.melina .application-compose fieldset { border:0;padding:0;margin:0;display:grid;gap:17px;min-width:0; }
+html.melina .application-compose h3 { margin:6px 0 0;font-size:17px; }
+html.melina .application-prefilled { display:grid;gap:5px;background:var(--color-surface);border:1px solid var(--color-border);padding:14px;border-radius:12px;overflow-wrap:anywhere; }
+html.melina .application-identity-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+html.melina .application-identity-fields>label:last-child { grid-column:1/-1; }
+html.melina .application-file { padding:14px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface); }
+html.melina .application-file>label { display:grid;gap:8px; }
+html.melina .application-file>label>span:first-child { display:flex;align-items:center;gap:6px;font-weight:600; }
+html.melina .application-file-picker { position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:72px;border:1px dashed #aaa0d9;border-radius:10px;background:#f7f4ff;cursor:pointer; }
+html.melina .application-file-picker input { position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer; }
+html.melina .application-file-picker:focus-within { outline:3px solid var(--color-primary);outline-offset:3px; }
+html.melina .application-file-selected,html.melina .application-file-received { display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:13px;overflow-wrap:anywhere; }
+html.melina .application-file-selected>span { flex:1;min-width:0; }
+html.melina .application-file-selected button { min-width:44px;min-height:44px;display:grid;place-items:center; }
+html.melina .application-file-received { color:#215d43; }
+html.melina .application-consent { display:flex;align-items:flex-start;gap:10px;line-height:1.65;font-size:13px; }
+html.melina .application-consent input { width:18px;min-height:18px;margin-top:3px;flex:none; }
+html.melina .application-submit-actions { position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:10px;padding:16px 0 8px;background:var(--color-surface);border-top:1px solid var(--color-border); }
+html.melina .application-submit-actions button { min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px; }
+html.melina .application-success { display:grid;justify-items:center;text-align:center;gap:12px;padding:36px 24px; }
+html.melina .application-success>svg { color:#23814f; }
+html.melina .application-success h3,html.melina .application-success p { margin:0; }
+html.melina .gta-metric-filters { align-items:flex-end; }
+html.melina .gta-metric-search { flex:1;min-width:220px; }
+html.melina .gta-metric-search>span { display:flex;gap:6px;align-items:center; }
+html.melina .gta-metric-options { position:relative;border:1px solid var(--color-border);border-radius:12px;padding:10px 12px;background:var(--color-surface); }
+html.melina .gta-metric-options summary { display:flex;align-items:center;gap:6px;min-height:24px;cursor:pointer; }
+html.melina .gta-metric-options>div { position:absolute;z-index:12;top:100%;inset-inline-end:0;display:grid;gap:4px;min-width:220px;max-height:340px;overflow:auto;background:var(--color-surface);border:1px solid var(--color-border);padding:12px;border-radius:12px;box-shadow:var(--shadow-lg); }
+html.melina .gta-metric-options label { display:flex;align-items:center;gap:8px;padding:6px 0; }
+html.melina .gta-metric-options input[type=checkbox] { width:18px;min-height:18px; }
+html.melina .gta-metric-advanced { margin-block:16px; }
+html.melina .gta-metric-advanced>summary { display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;padding:10px 0; }
+html.melina .gta-metric-advanced .filters { align-items:flex-end; }
+html.melina .gta-metric-advanced label { flex:1;min-width:140px; }
+html.melina .gta-metric-chips { display:flex;gap:8px;flex-wrap:wrap;margin-block:14px; }
+html.melina .gta-metric-chips button { display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 10px;font-size:12px; }
+html.melina .gta-metric-totals { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-block:18px; }
+html.melina .gta-metric-totals>div { display:grid;gap:5px;background:#f0edff;border:1px solid var(--color-border);border-radius:14px;padding:14px;font-size:12px; }
+html.melina .gta-metric-totals strong { font-size:25px; }
+html.melina .absence-person-metrics .table-scroll { overflow:auto;border:1px solid var(--color-border);border-radius:14px;margin-block:14px; }
+html.melina .absence-person-metrics table { width:100%;border-collapse:collapse; }
+html.melina .absence-person-metrics :is(th,td) { padding:12px 14px;text-align:start;border-bottom:1px solid var(--color-border); }
+html.melina .absence-person-metrics th button { color:inherit;background:transparent;border:0;box-shadow:none;white-space:nowrap;text-align:start; }
+html.melina .absence-person-metrics tfoot { font-weight:650;background:#f0edff; }
+html.melina .gta-person-detail { display:grid;gap:4px;background:transparent;border:0;box-shadow:none;text-align:start;padding:0;color:var(--color-primary); }
+html.melina .gta-person-detail small { color:var(--color-text-secondary); }
+html.melina .gta-metric-detail { padding:18px;border:1px solid var(--color-border);border-radius:14px;background:#f7f4ff; }
+html.melina .gta-metric-detail dl { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+html.melina .gta-metric-detail dd { margin:4px 0;font-weight:650; }
+html.melina .home-validation-menu { position:relative;display:block;background:#f1eaff; }
+html.melina .home-validation-menu summary { display:flex;align-items:center;gap:12px;height:100%;list-style:none;cursor:pointer; }
+html.melina .home-validation-menu summary>span { display:grid;gap:4px;flex:1;min-width:0; }
+html.melina .home-validation-menu summary>svg { flex:none; }
+html.melina .home-validation-menu>div { position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:15;display:grid;gap:4px;padding:10px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:14px;box-shadow:var(--shadow-lg); }
+html.melina .home-validation-menu>div>a { padding:10px;min-height:44px;display:flex;align-items:center; }
+html.melina .training-record-facts { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-block:1px solid var(--color-border);padding-block:16px; }
+html.melina .training-record-facts h3 { font-size:13px; }
+html.melina .training-record-facts p { font-size:12px;line-height:1.65;margin:8px 0 0; }
+html.melina .planning-kind-filters { display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-block:16px; }
+html.melina .planning-kind-filters>strong { width:100%;font-size:13px;margin-bottom:3px; }
+html.melina .planning-kind-filters>a { display:flex;align-items:center;gap:5px;min-height:36px;padding:7px 10px;border:1px solid var(--color-border);border-radius:10px;font-size:12px; }
+html.melina .planning-kind-filters>a[aria-current=true] { background:#eee7ff;border-color:#b5a0ef;font-weight:600; }
+html.melina .planned-training { border-inline-start:3px solid #7c3aed; }
+html.melina .planned-training small { max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+@media(max-width:900px){html.melina .training-record-facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){html.melina .gta-metric-totals,html.melina .gta-metric-detail dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){html.melina .application-compose{padding-inline:16px}html.melina .application-identity-fields{grid-template-columns:minmax(0,1fr)}html.melina .application-submit-actions{flex-wrap:wrap}html.melina .application-submit-actions button{flex:1}html.melina .noria-assistant-panel form textarea{font-size:16px}}
 html.melina :focus-visible { outline-color: #7a35e6; }
 html.melina :is(.refonte-topbar,.module-navigation,.login-header) :focus-visible { outline-color: #7a35e6; }
 html.melina .refonte-sidebar :focus-visible { outline-color: #f3d8ff; }
+
+/* Final brief: balance rows by their content, without fixed card heights or
+   changing their order, column spans, destinations or figures. */
+html.melina .personal-home .personal-grid { align-items: stretch; }
+html.melina .personal-home .personal-grid>.panel {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+html.melina .personal-home .melina-home-team .home-team-split { margin-top: auto; }
+html.melina .personal-home .home-balances-card>p { margin-top: auto; }
+html.melina .personal-home .personal-actions { align-items: stretch; }
+html.melina .personal-home .personal-action { height: 100%; }
+html.melina .personal-home .personal-action>span { min-width: 0; }
+html.melina .personal-home .personal-action>svg:last-child { align-self: center; }
+html.melina .melina-balance-total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 8px;
+  padding: 12px;
+}
+html.melina .melina-balance-total>strong {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  line-height: 1.2;
+  overflow-wrap: normal;
+}
+html.melina .melina-balance-total>svg { flex-shrink: 0; margin: 0; }
 @media (max-width: 680px) {
   html.melina .refonte-topbar { background: #fcfbff; }
   html.melina .refonte-topbar :is(.brand,.refonte-menu-toggle) { color: var(--color-text); }
