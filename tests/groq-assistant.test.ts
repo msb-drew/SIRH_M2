@@ -2,6 +2,12 @@ import {test} from 'node:test';import assert from 'node:assert/strict';
 import {groqConfiguration,planWithGroq,validateAssistantPlan} from '../src/lib/groq-assistant';
 const env={NORIA_AI_PROVIDER:'groq',NORIA_GROQ_FREE_CONFIRMED:'true',NEXT_PUBLIC_SUPABASE_URL:'https://edlhjlnxtmagrsogoppa.supabase.co',GROQ_API_KEY:'test-only-not-a-real-key'};
 
+test('Les échéances collectives restent distinctes des habilitations personnelles',()=>{
+ const plan={topic:'habilitations',target:null,from:null,to:null,query:null};
+ assert.equal(validateAssistantPlan(plan,'Quelles habilitations arrivent bientôt à expiration ?')?.topic,'synthese');
+ assert.equal(validateAssistantPlan(plan,'Quand expirent mes habilitations ?')?.topic,'habilitations');
+});
+
 test('Les inscriptions à traiter rejoignent la file de validation, sans détourner les inscriptions personnelles',()=>{
  const plan={topic:'formation',target:null,from:null,to:null,query:null};
  assert.equal(validateAssistantPlan(plan,'Quelles inscriptions en formation dois-je traiter ?')?.topic,'validations');

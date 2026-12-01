@@ -18,6 +18,7 @@ export function validateAssistantPlan(value:unknown,question:string):AssistantPl
  // A work queue is distinct from the caller's own training registrations.
  // The data tool still checks the active role and authorized team.
  if(p.topic==='formation'&&/inscription|formation/.test(normalizePerson(question))&&/dois.je traiter|a traiter|a valider/.test(normalizePerson(question)))p.topic='validations';
+ if(p.topic==='habilitations'&&/expir|echeance/.test(normalizePerson(question))&&!/\b(mon|ma|mes)\b/.test(normalizePerson(question)))p.topic='synthese';
  return p;
 }
 /** Only the current question and a topic token leave the server. No database rows,
