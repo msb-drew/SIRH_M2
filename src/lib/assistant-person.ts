@@ -8,7 +8,7 @@ export type PersonResolution=
  |{kind:'unavailable'}
  |{kind:'group'};
 export const normalizePerson=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'\-]/g,' ').replace(/[^a-z0-9@. ]/g,' ').replace(/\s+/g,' ').trim();
-const self=/\b(moi|mon|mes|ma|me|my|mine|mi|mis)\b|رصيدي|لدي|我的/;
+const self=/\b(moi|mon|mes|ma|me|je|j|my|mine|mi|mis)\b|رصيدي|لدي|我的/;
 const contains=(q:string,value:string)=>!!value&&(' '+q+' ').includes(' '+value+' ');
 const unique=(rows:AssistantPerson[])=>[...new Map(rows.map(e=>[e.id,e])).values()];
 function decide(rows:AssistantPerson[]):PersonResolution{
@@ -40,7 +40,7 @@ export function resolveAssistantPerson(question:string,ownId:number,people:Assis
  // A remaining explicit person clause is unresolved, rather than a request about the actor.
  const personClause=/\b(?:pour|concernant|du salarie|du collaborateur|de la collaboratrice|de monsieur|de madame)\s+(.+)$/.exec(q);
  const deClauses=[...q.matchAll(/\b(?:de|d)\s+([a-z][a-z ]*)/g)];
- const resource=/^(conges?|cp|rtt|jours?|formation|paie|juin|juillet|janvier|fevrier|mars|avril|mai|aout|septembre|octobre|novembre|decembre|travail|demande|documents?|mon|ma|mes|mesure|solde|moi)\b/;
+ const resource=/^(conges?|cp|rtt|jours?|formation|paie|juin|juillet|janvier|fevrier|mars|avril|mai|aout|septembre|octobre|novembre|decembre|travail|demande|documents?|remboursement|transport|mobilite|ticket|support|validation|statut|inscription|session|mon|ma|mes|mesure|solde|moi)\b/;
  if(personClause&&!resource.test(personClause[1])||deClauses.some(m=>!resource.test(m[1])))return {kind:'unavailable'};
  const original=question.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g,'').toLowerCase();
  if(self.test(original)||!question.trim())return people.some(e=>e.id===ownId)?{kind:'person',id:ownId}:{kind:'unavailable'};

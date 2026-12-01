@@ -7,7 +7,7 @@ import {readPages,readRpcPages} from './read-pages';import {readMedicalVisits} f
 import {validDate} from './adp';import {shiftDay} from './people-view';import {qualificationExpiry} from './training-history';
 import {isolateRecruitmentRows} from './recruitment-isolation';
 type Auth=Awaited<ReturnType<typeof identity>>;
-export const personalAssistantTopics=['solde','absence','formation','documents','contrat','remuneration','planning','habilitations','sante'];
+export const personalAssistantTopics=['solde','absence','suivi-absences','tickets','demandes','formation','documents','contrat','remuneration','planning','habilitations','sante'];
 export async function assistantReadTool(auth:Auth,topic:AssistantTopic,targetId:number,period?:{from:string;to:string}):Promise<AssistantAnswer|null>{
  const {client,employee}=auth,asOf=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'}),own=targetId===employee.id;
  if(personalAssistantTopics.includes(topic)&&employee.role==='COLLABORATEUR'&&!own)return {message:'Ce dossier n’est pas accessible à votre profil actuel.',links:[]};

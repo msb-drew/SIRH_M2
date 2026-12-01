@@ -1,3 +1,5 @@
+import {allowAssistantInference} from '@/lib/assistant-budget';
+import {assistantDataTool,assistantCatalogSearch} from '@/lib/assistant-data-tools';
 import {NextRequest,NextResponse} from 'next/server';
 import {z} from 'zod';
 import {identity} from '@/lib/auth';
@@ -8,26 +10,27 @@ import {answerCommand} from '@/lib/assistant-commands';
 import {voiceCommand,isPayslipFor} from '@/lib/voice-assistant';
 import {readPages,readRpcPages} from '@/lib/read-pages';
 import {resolveAssistantPerson,type AssistantPerson} from '@/lib/assistant-person';
-import {planWithGroq,publicGroqStatus,containsAssistantSecret} from '@/lib/groq-assistant';
+import {planWithGroq,publicGroqStatus,probeGroq,containsAssistantSecret} from '@/lib/groq-assistant';
 import {assistantReadTool,personalAssistantTopics} from '@/lib/assistant-read-tools';
 import {assistantFollowupTopic,assistantTopics,type AssistantTopic,type AssistantAnswer} from '@/lib/assistant';
-const input=z.object({topic:z.enum(assistantTopics).optional(),question:z.string().trim().min(1).max(500).optional(),conversationId:z.uuid().optional()}).strict().refine(v=>v.topic||v.question);
+const input=z.object({topic:z.enum(assistantTopics).optional(),question:z.string().trim().min(1).max(500).optional(),conversationId:z.uuid().optional(),persist:z.boolean().optional(),previousTopic:z.enum(assistantTopics).optional()}).strict().refine(v=>v.topic||v.question);
 export async function POST(req:NextRequest){
  requireActif();if(!isSameRequestOrigin(req.headers.get('origin'),req.headers.get('host'),req.url))return new Response('Origine refusée',{status:403});
  if(Number(req.headers.get('content-length'))>4096)return new Response('Question trop longue',{status:413});
  const auth=await identity(),{client,employee,user}=auth;let raw:unknown;try{raw=await req.json()}catch{return new Response('Question invalide',{status:400})}const parsed=input.safeParse(raw);if(!parsed.success)return new Response('Question invalide',{status:400});
  if(containsAssistantSecret(parsed.data.question||''))return NextResponse.json({message:'Ce texte semble contenir un secret technique ou un mot de passe. Il n’a pas été transmis à un fournisseur IA ni enregistré dans l’historique. Retirez-le avant de poser votre question.',engine:{provider:'guided',state:'blocked'},links:[]},{headers:{'Cache-Control':'private, no-store'}});
- let previousIds:number[]=[],previousTopic:AssistantTopic|undefined;
+ let previousIds:number[]=[],previousTopic:AssistantTopic|undefined=parsed.data.previousTopic,previousSearch:string|undefined;
  if(parsed.data.conversationId){const c=await client.from('noria_conversations').select('id').eq('id',parsed.data.conversationId).eq('user_id',user.id).eq('active_role',employee.role).is('archived_at',null).maybeSingle();if(c.error)return NextResponse.json({error:'Historique indisponible.'},{status:503});if(!c.data)return NextResponse.json({error:'Conversation inaccessible.'},{status:404});
   const last=await client.from('noria_messages').select('answer').eq('conversation_id',c.data.id).order('created_at',{ascending:false}).order('id',{ascending:false}).limit(1).maybeSingle();if(last.error)return NextResponse.json({error:'Contexte indisponible.'},{status:503});
   const ids=last.data?.answer?.context?.personIds;if(Array.isArray(ids))previousIds=ids.filter((id:unknown):id is number=>typeof id==='number'&&Number.isSafeInteger(id));
+  const oldSearch=last.data?.answer?.context?.search;if(typeof oldSearch==='string')previousSearch=oldSearch.slice(0,80);
   const oldTopic=last.data?.answer?.context?.topic;if(assistantTopics.includes(oldTopic))previousTopic=oldTopic;
  }
- const interpreted=parsed.data.question&&!parsed.data.topic?await planWithGroq(parsed.data.question,new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'}),previousTopic):{plan:null,engine:publicGroqStatus()};
+ const interpreted=parsed.data.question&&!parsed.data.topic?(allowAssistantInference(user.id+':'+employee.role)?await planWithGroq(parsed.data.question,new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'}),previousTopic):{plan:null,engine:{provider:'guided' as const,state:'rate_limited' as const}}):{plan:null,engine:publicGroqStatus()};
  let targetIds:number[]=[];
  async function respond(answer:AssistantAnswer){
-  answer={...answer,engine:interpreted.engine,context:{personIds:targetIds,topic}};
-  if(isReadOnlyPreview())return NextResponse.json(answer,{headers:{'Cache-Control':'private, no-store'}});
+  answer={...answer,engine:interpreted.engine,context:{personIds:targetIds,topic,...(search?{search}:{})}};
+  if((parsed.success&&parsed.data.persist===false)||isReadOnlyPreview())return NextResponse.json(answer,{headers:{'Cache-Control':'private, no-store'}});
   let conversationId=parsed.success?parsed.data.conversationId:undefined;
   try{if(!conversationId){const created=await client.rpc('noria_conversation_manage',{p_action:'create'});if(created.error)throw Error();conversationId=created.data as string;}
    // A profile can change while this request is running. Never save an old-profile answer under a newly selected profile.
@@ -36,7 +39,7 @@ export async function POST(req:NextRequest){
    return NextResponse.json({...answer,conversationId},{headers:{'Cache-Control':'private, no-store'}});
   }catch{return NextResponse.json({...answer,historyWarning:'La réponse est disponible, mais son enregistrement dans l’historique a échoué.'},{headers:{'Cache-Control':'private, no-store'}})}
  }
- const command=voiceCommand(parsed.data.question??''),topic=command.kind==='payslip'?'documents':parsed.data.topic||interpreted.plan?.topic||assistantFollowupTopic(parsed.data.question!,previousTopic),own=employee.id;
+ const command=voiceCommand(parsed.data.question??''),topic=command.kind==='payslip'?'documents':parsed.data.topic||interpreted.plan?.topic||assistantFollowupTopic(parsed.data.question!,previousTopic),own=employee.id,search=topic==='catalogue'?assistantCatalogSearch(parsed.data.question||'',interpreted.plan?.query,previousSearch):'';
  try{
  let target=employee;
  if(personalAssistantTopics.includes(topic)){
@@ -58,10 +61,11 @@ export async function POST(req:NextRequest){
   target={...employee,id:found.id,nom:found.nom,prenom:found.prenom,cp_initial:found.cp_initial,rtt_initial:found.rtt_initial};targetIds=[target.id];
  }
  const personal=target.id===own,label=`${target.prenom} ${target.nom} (matricule ${target.id})`;
- if(personal&&(command.kind==='training'||command.kind==='payslip'||(command.kind==='leave'&&topic==='solde'))){
+ if(personal&&command.kind==='payslip'){
   try{return await respond(await answerCommand({client,employee},command))}
   catch{return NextResponse.json({message:'Votre espace ne peut pas être consulté pour le moment. Réessayez dans quelques instants.',links:[]},{status:503,headers:{'Cache-Control':'private, no-store'}})}
  }
+ const semantic=await assistantDataTool(auth,topic,target.id,parsed.data.question||'',search);if(semantic)return respond(semantic);
  const extended=await assistantReadTool(auth,topic,target.id,interpreted.plan?.from&&interpreted.plan?.to?{from:interpreted.plan.from,to:interpreted.plan.to}:undefined);if(extended)return respond(extended);
  let answer:AssistantAnswer={message:'Je peux vous guider sur vos congés, formations, documents et demandes RH. Choisissez un sujet ci-dessous.',links:[{label:'Aide et support',href:'/aide'}]};
  if(topic==='solde'){
@@ -88,4 +92,4 @@ export async function POST(req:NextRequest){
  return respond(answer);
  }catch{return NextResponse.json({message:'Les données demandées ne peuvent pas être consultées pour le moment. Aucun solde ni résultat n’est estimé. Réessayez dans quelques instants.',links:[]},{status:503,headers:{'Cache-Control':'private, no-store'}})}
 }
-export async function GET(){requireActif();await identity();return NextResponse.json(publicGroqStatus(),{headers:{'Cache-Control':'private, no-store'}});}
+export async function GET(req:NextRequest){requireActif();const {employee,user}=await identity();if(req.nextUrl.searchParams.get('probe')==='1'){if(employee.role!=='RH_ADMIN')return NextResponse.json({error:'Diagnostic réservé aux RH.'},{status:403});if(!allowAssistantInference('probe:'+user.id))return NextResponse.json({error:'Réessayez dans une minute.'},{status:429});return NextResponse.json(await probeGroq(),{headers:{'Cache-Control':'private, no-store'}})}return NextResponse.json(publicGroqStatus(),{headers:{'Cache-Control':'private, no-store'}});}
