@@ -15,6 +15,9 @@ export function validateAssistantPlan(value:unknown,question:string):AssistantPl
  if(p.target&&!['self','unknown'].includes(p.target)){const q=' '+normalizePerson(question)+' ',target=normalizePerson(p.target);if(!target||!q.includes(' '+target+' '))return null;}
  if(p.query&&!normalizePerson(question).includes(normalizePerson(p.query)))return null;
  if(p.from!==null||p.to!==null){if(!validDate(p.from??undefined)||!validDate(p.to??undefined)||p.from!>p.to!||(Date.parse(p.to!)-Date.parse(p.from!))/86400000>731)return null;}
+ // A work queue is distinct from the caller's own training registrations.
+ // The data tool still checks the active role and authorized team.
+ if(p.topic==='formation'&&/inscription|formation/.test(normalizePerson(question))&&/dois.je traiter|a traiter|a valider/.test(normalizePerson(question)))p.topic='validations';
  return p;
 }
 /** Only the current question and a topic token leave the server. No database rows,
