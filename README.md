@@ -16,12 +16,12 @@ Ce README constitue la documentation du livrable **L3 : application déployée, 
 |---|---|
 | Hébergement | Projet Vercel existant `sirh-m2`, environnement **Preview** |
 | Branche applicative | `ameliorations-sirh` |
-| Commit applicatif déployé | [`314472d3f55a62e26b0e227c0bec15b7416480be`](https://github.com/msb-drew/SIRH_M2/commit/314472d3f55a62e26b0e227c0bec15b7416480be) |
-| Déploiement | `dpl_3NDZBK6zQfUFTqWPWuKp6pFn1UsB`, état **Ready** vérifié |
+| Commit applicatif déployé | [`d045146c44907a294c30c2937081bb030cd239dd`](https://github.com/msb-drew/SIRH_M2/commit/d045146c44907a294c30c2937081bb030cd239dd) |
+| Déploiement | `dpl_7mUJ9t9qiSRMNC2QjUiQACj2EaLZ`, état **Ready** vérifié |
 | Base utilisée | Environnement Supabase de démonstration, séparé de la base initiale |
 | Accès | Page de connexion publique ; authentification SIRH obligatoire |
 
-Le 30 novembre 2026, un contrôle sans cookie a reçu une réponse HTTP 200 sur cette URL, avec la connexion SIRH et sans connexion Vercel. Le tableau de bord Vercel confirme le commit ci-dessus. Cette vérification d’accès ne remplace pas une recette complète des modules.
+Le 1er décembre 2026, un contrôle sans cookie a reçu une réponse HTTP 200 sur cette URL, avec la connexion SIRH et sans connexion Vercel. Le tableau de bord Vercel confirme le commit ci-dessus. Cette vérification d’accès ne remplace pas une recette complète des modules.
 
 Les commits de documentation postérieurs au commit applicatif ne changent pas automatiquement le déploiement. L’URL historique **https://sirh-m2.vercel.app** conserve l’application initiale et ne doit pas être utilisée pour évaluer la dernière version de Noria RH.
 
@@ -54,7 +54,7 @@ Les entrées et actions affichées dépendent du profil actif et des autorisatio
 | **Demandes RH** | Transport, mobilités durables, acompte et arrêt de travail : dépôt, justificatifs privés, suivi, réponse RH, historique et notifications |
 | **Actualités RH** | Articles sourcés, catégories, recherche, filtres et chargement progressif ; 18 publications lors de la dernière recette |
 | **Assistance RH** | Tickets, échanges, pièces jointes privées, historique, statuts, notifications et traitement RH ; accès manager uniquement lorsqu’il est explicitement autorisé |
-| **Assistant Noria** | Conversation guidée, recherche d’informations autorisées et orientation vers les modules ; saisie textuelle et microphone sous réserve de compatibilité |
+| **Assistant Noria** | Compréhension des questions par Groq Free, lectures autorisées et restitution factuelle côté serveur, repli guidé ; saisie textuelle et microphone sous réserve de compatibilité |
 | **Pilotage RH** | Import CSV contrôlé, accès collaborateurs, paramètres et audit pour les administrateurs habilités |
 
 ### Fonctionnalités retirées ou indisponibles
@@ -66,7 +66,7 @@ La présence de code ancien dans le dépôt ne signifie pas qu’une fonction es
 - La page **Fidélisation** est retirée.
 - Les **entretiens de recrutement** restent présents dans Recrutement.
 - Le **suivi administratif des visites médicales** reste présent dans l’ADP, sans accès manager.
-- La conversation Noria reste accessible ; aucun moteur d’IA générative externe n’est connecté.
+- La conversation Noria utilise réellement Groq Free côté serveur pour interpréter les questions. Les données consultées restent dans le SIRH ; aucun résultat de base n’est renvoyé au modèle. Le mode guidé reste disponible en cas de refus, de quota ou d’indisponibilité.
 
 ## 3. Les trois profils utilisateurs
 
@@ -120,7 +120,7 @@ Dans **Reporting RH**, choisir une catégorie, une période et les filtres dispo
 
 Dans **Actualités RH**, utiliser recherche et catégories, puis ouvrir la publication et sa source. Les exemples d’accords d’entreprise sont identifiés comme pédagogiques ; aucun accord signé non fourni n’est prétendu.
 
-Ouvrir la bulle **Noria**, saisir une question ou utiliser une suggestion. Le microphone, lorsqu’il fonctionne dans le navigateur, prépare un brouillon à relire. Seul **Envoyer** déclenche la consultation. Les modifications métier passent par les formulaires et confirmations des modules.
+Ouvrir la bulle **Noria**, saisir une question ou utiliser une suggestion. Le microphone, lorsqu’il fonctionne dans le navigateur, prépare un brouillon à relire. Seul **Envoyer** déclenche la consultation. Les soldes, statuts, places et listes proviennent des lectures autorisées ; Noria ne prend aucune décision RH. Le texte courant minimisé peut être transmis à Groq pour interprétation, sans historique complet ni résultat de base. Utiliser uniquement les données fictives de démonstration ; le filtre lexical ne garantit pas l’anonymisation de tout texte libre. Les modifications métier passent par les formulaires et confirmations des modules.
 
 ## 5. Architecture technique
 
@@ -191,6 +191,10 @@ Ces protections ne constituent pas une certification RGPD ni un audit de sécuri
 
 ## 8. Vérifications disponibles
 
+La livraison Noria du **1er décembre 2026** ajoute **193 tests unitaires réussis**, TypeScript sans erreur, 11 contrôles API locaux et 11 contrôles de lecture en ligne. Des appels réels Groq et la bulle ont été vérifiés avec les trois profils, sur ordinateur et à 820 px ; un suivi contextuel a également reçu une réponse réelle. Les tests de données personnelles ont été effectués sans les transmettre au fournisseur. Les empreintes de 19 tables métier et de conversation sont restées inchangées. Voir [le compte rendu et ses limites](docs/noria-ai/livraison.md). La compilation optimisée du premier commit d’intégration a réussi ; les correctifs suivants ont été compilés par Vercel.
+
+Les vérifications ci-dessous sont celles du lot précédent du 30 novembre, conservées comme historique ; elles n’ont pas toutes été rejouées après la connexion Groq.
+
 La finalisation du 30 novembre est décrite dans [le suivi vérifiable](docs/dernier-prompt-final/plan-et-audit.md) et [la recette locale](docs/dernier-prompt-final/recette-lot-local.md).
 
 - **187 tests unitaires réussis**, aucun échec ; compilation optimisée, TypeScript et génération des 51 pages réussis.
@@ -205,7 +209,7 @@ Les essais utilisent trois comptes de référence ; ils ne signifient pas que ch
 
 ## 9. Limites connues
 
-- **IA générative non validée en réel** : l’adaptateur Groq Free est codé et testé avec transport simulé ; aucun appel externe réel n’est validé. Le mode guidé reste disponible et l’activation du moteur est différée.
+- **IA à périmètre limité** : les appels Groq réels sont validés sur des questions génériques et le serveur contrôle les lectures. Noria ne décide ni ne modifie les dossiers. Les quotas Free et la disponibilité du fournisseur peuvent déclencher le mode guidé ; le budget mémoire par instance ne garantit pas un quota global distribué. Les formulations ambiguës et les textes libres demandent une validation humaine.
 - **Voix réelle non validée** : les contrôles logiciels du microphone ne prouvent pas qu’une phrase parlée a été transcrite. Le service dépend du navigateur, des permissions et éventuellement du fournisseur. Le repli écrit reste disponible.
 - **Suivi médical pédagogique** : les 16 visites historiques sont conservées ; les 1 005 suivis ajoutés sont identifiés comme scénarios. Ils ne constituent ni un agenda SPST connecté ni une validation réglementaire individuelle. Une date envisagée ne devient jamais automatiquement une visite réalisée.
 - **Traductions à relire** : cinq langues sont proposées, mais certains textes libres restent dans leur langue d’origine. La terminologie métier et juridique demande une validation humaine.
@@ -243,7 +247,9 @@ Le build configuré utilise Webpack. Les tests d’intégration et scripts de pr
 
 ## 11. Documentation du projet
 
-- [Dernière version, déploiement et recette](docs/dernier-prompt-final/deploiement-et-recette.md)
+- [Dernière livraison : connexion réelle Noria / Groq](docs/noria-ai/livraison.md)
+- [Architecture et confidentialité de Noria](docs/noria-ai/architecture-et-confidentialite.md)
+- [Lot précédent, déploiement et recette](docs/dernier-prompt-final/deploiement-et-recette.md)
 - [Suivi de la finalisation](docs/dernier-prompt-final/plan-et-audit.md)
 - [Recette historique du 29 novembre](docs/adp-formation-general/recette.md)
 - [Version exacte et accès à la Preview](docs/adp-formation-general/preview-et-acces.md)
@@ -260,4 +266,4 @@ Les rapports historiques conservent les décisions, erreurs et corrections de le
 
 ---
 
-**Révision documentaire : 30 novembre 2026.** La rédaction et la publication de ce README ne modifient ni le code applicatif, ni les données Supabase, ni le déploiement Vercel.
+**Révision documentaire : 1er décembre 2026.** La rédaction et la publication de ce README ne modifient ni le code applicatif, ni les données Supabase, ni le déploiement Vercel.

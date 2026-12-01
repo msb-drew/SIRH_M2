@@ -30,6 +30,6 @@ La clé est uniquement dans les variables sensibles Vercel, utilisée par la rou
 
 ## Validation et limites
 
-La compilation, TypeScript et 191 tests unitaires passent. Onze contrôles API locaux ont passé, sans clé locale : lectures comparées à la base, six refus RLS directs sur un dossier tiers, validation manager, synthèse RH, transport, donnée inexistante, contrôle d'origine et repli réel du budget local. Les erreurs fournisseur 429/503 et les réponses invalides sont testées avec un transport simulé, explicitement distinct d'un appel réel.
+La compilation, TypeScript et 193 tests unitaires passent. Onze contrôles API locaux ont passé, sans clé locale : lectures comparées à la base, six refus RLS directs sur un dossier tiers, validation manager, synthèse RH, transport, donnée inexistante, contrôle d'origine et repli réel du budget local. Les erreurs fournisseur 429/503 et les réponses invalides sont testées avec un transport simulé, explicitement distinct d'un appel réel.
 
 Le diagnostic RH `GET /api/assistant?probe=1` consulte uniquement la liste des modèles ; il ne divulgue aucune clé et reste interdit aux autres profils. La recette en ligne et le microphone physique ne sont pas déclarés validés dans ce document initial : leurs résultats réellement obtenus figurent dans `livraison.md` après vérification.
