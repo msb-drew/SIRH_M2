@@ -1,3 +1,5 @@
+import {tableReportPDF} from '@/lib/table-report-pdf';
+import {exportPresentation} from '@/lib/export-presentation';
 import {readMedicalFollowups,medicalFollowupsEnabled} from '@/lib/medical-followups';
 import {effectiveMedicalFollowups,filterMedicalFollowups} from '@/lib/medical-followup-view';
 import {readMedicalVisits} from '@/lib/medical-visits';
@@ -7,6 +9,6 @@ export async function GET(req:NextRequest){const {employee}=await identity();if(
  if(kind==='medical'){const rows=filterMedicalVisits(d.medical_visits,d.employees,{...p,horizon:p.horizon||'90'},d.today),csv=recruitmentCSV({key:'medical',name:'Visites à planifier',headers:['Matricule','Collaborateur','Service','Dernière visite renseignée','Type','Prochaine échéance'],rows:rows.map(v=>[v.employee_id,nameOf(d.by.get(v.employee_id)),d.by.get(v.employee_id)?.service,dateFR(v.date),v.kind,dateFR(v.next_date)])});return new Response(csv,{headers:{...headers,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="noria-visites-a-planifier.csv"'}});}
  if(kind!=='effectifs')return new Response('Export inconnu',{status:400});const a=adpAnalytics(d,p,await readAddresses()),tables=analyticsTables(a,d.today),format=p.format||'pdf';
  if(format==='csv'){const table=tables.find(t=>t.key===(p.table||'effectifs'));if(!table)return new Response('Tableau inconnu',{status:400});return new Response(recruitmentCSV(table),{headers:{...headers,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="noria-effectifs.csv"'}});}
- if(format==='xlsx')return new Response(Buffer.from(recruitmentWorkbook(tables)),{headers:{...headers,'Content-Type':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Content-Disposition':'attachment; filename="noria-effectifs.xlsx"'}});
- if(format!=='pdf')return new Response('Format inconnu',{status:400});const bytes=await adpReportPDF(a,d.today,d.rh?'Périmètre RH':'Équipe du manager connecté');return new Response(Buffer.from(bytes),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="noria-effectifs.pdf"'}});
+ if(format==='xlsx')return new Response(Buffer.from(recruitmentWorkbook(tables,exportPresentation(p.presentation))),{headers:{...headers,'Content-Type':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Content-Disposition':'attachment; filename="noria-effectifs.xlsx"'}});
+ if(format!=='pdf')return new Response('Format inconnu',{status:400});const bytes=exportPresentation(p.presentation)==='styled'?await adpReportPDF(a,d.today,d.rh?'Périmètre RH':'Équipe du manager connecté'):await tableReportPDF('Effectifs et RH Analytics',(d.rh?'Périmètre RH':'Équipe du manager connecté')+' · '+dateFR(d.today),tables,exportPresentation(p.presentation));return new Response(Buffer.from(bytes),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="noria-effectifs.pdf"'}});
 }

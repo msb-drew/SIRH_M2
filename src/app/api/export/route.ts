@@ -1,3 +1,4 @@
+import {exportPresentation} from '@/lib/export-presentation';
 import {GET as formationExport} from '../formation-export/route';
 import {POST as adpDocument} from '../adp-document/route';
 import {GET as adpExport} from '../adp-export/route';
@@ -24,7 +25,7 @@ async function generate(req:NextRequest){const d=await loadData();const p=req.ne
  default:return new Response('Export inconnu',{status:400});
  }
  if(p.get('format')!=='pdf'){const csv='\uFEFF'+rows.map(r=>r.map(csvValue).join(';')).join('\r\n');return new Response(csv,{headers:{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':`attachment; filename="sirh-${kind}.csv"`,'Cache-Control':'private, no-store'}})}
- const bytes=await reportPDF(title,`${d.settings[0]?.company??'Entreprise pedagogique'} - ${dateFR(d.today)}`,lines);
+ const bytes=await reportPDF(title,`${d.settings[0]?.company??'Entreprise pedagogique'} - ${dateFR(d.today)}`,lines,exportPresentation(p.get('presentation')));
  if(archive){const {client}=await identity();const id=crypto.randomUUID();const path=`employees/${archive}/${id}.pdf`;const {error}=await client.from('documents').insert({id,employee_id:archive,name:title,category:'Attestation',path});if(error)return new Response('Archivage impossible',{status:500});const upload=await client.storage.from('sirh-documents').upload(path,bytes,{contentType:'application/pdf',upsert:false});if(upload.error)return new Response('Archivage du PDF impossible : '+upload.error.message,{status:500});}
  return new Response(Buffer.from(bytes),{headers:{'Content-Type':'application/pdf','Content-Disposition':`attachment; filename="sirh-${kind}.pdf"`,'Cache-Control':'private, no-store'}});
 }

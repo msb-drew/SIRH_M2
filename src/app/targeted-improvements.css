@@ -1,0 +1,69 @@
+/* Six targeted improvements. Existing palette, typography and desktop shell retained. */
+html.melina .refonte-personal-spacer{flex:1;min-width:32px}
+html.melina .role-home .home-sessions-card{grid-column:1/-1}
+html.melina .planning-interaction{min-width:0}
+html.melina .planning-interaction-help{font-size:13px;padding:12px 16px;border-radius:12px;background:#eee8ff;color:#35206c}
+html.melina .planning-tool[draggable=true]{cursor:grab;min-height:44px;display:inline-flex;align-items:center}
+html.melina .planning-tool[aria-current=true]{background:var(--gradient-primary);color:white}
+html.melina [data-planning-cell][data-drop-target]{outline:3px dashed #7c3aed;outline-offset:-4px;background:#e8ddff}
+html.melina .planning-add{min-height:36px;display:flex;align-items:center;justify-content:center}
+html.melina :is(.planning-confirm-dialog,.noria-export-dialog){inset:0;margin:auto;width:min(920px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #d6c9f8;border-radius:22px;background:#fcfbff;color:#211651;padding:24px;box-shadow:0 24px 80px #25155740}
+html.melina :is(.planning-confirm-dialog,.noria-export-dialog)::backdrop{background:#1d124d75}
+html.melina .planning-confirm-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+html.melina .planning-confirm-dialog .absence-request-layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+html.melina .planning-confirm-dialog .absence-request-layout .panel{padding:16px}
+html.melina .planning-confirm-dialog .absence-request-layout>.panel,html.melina .planning-confirm-dialog .absence-request-layout>aside{grid-column:auto}
+html.melina .planning-confirm-dialog .absence-request-layout .hr-form{gap:14px}
+html.melina .planning-confirm-dialog .absence-request-layout textarea{min-height:80px}
+html.melina .planning-confirm-dialog .planning-cancel{margin-top:12px;min-height:44px}
+html.melina .noria-export-dialog{max-width:560px}
+html.melina .noria-export-dialog h2{font-size:23px;margin-bottom:12px}
+html.melina .noria-export-dialog fieldset{border:0;padding:0;margin:20px 0}
+html.melina .noria-export-dialog legend{font-weight:600;margin-bottom:12px}
+html.melina .noria-export-dialog label{display:flex;gap:12px;align-items:flex-start;padding:16px;margin-bottom:10px;border:1px solid #d7cdf2;border-radius:14px;cursor:pointer}
+html.melina .noria-export-dialog label.selected{background:#eee7ff;border-color:#8154d9}
+html.melina .noria-export-dialog input{width:20px;min-height:20px;flex:none;margin-top:3px;accent-color:#7534df}
+html.melina .noria-export-dialog small{margin-top:5px;font-weight:400}
+html.melina .noria-export-dialog footer{display:flex;justify-content:flex-end;gap:12px}
+html.melina .noria-export-dialog button{min-height:44px}
+html.melina :is(a.noria-export-button,a[href*="/api/"][href*="format=pdf"],a[href*="/api/"][href*="filetype=pdf"],a[href*="/api/"][href*="format=xlsx"],a[href*="/api/employee-export"]){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;gap:8px;border-radius:999px;color:#fff;background:var(--gradient-primary);border:1px solid #7739db;box-shadow:0 3px 8px #6131ce24;font-weight:600;font-size:13px;text-decoration:none}
+html.melina :is(a.noria-export-button,a[href*="/api/"][href*="format=pdf"],a[href*="/api/"][href*="filetype=pdf"],a[href*="/api/"][href*="format=xlsx"],a[href*="/api/employee-export"]):hover{filter:brightness(1.08);transform:translateY(-1px)}
+html.melina :is(a.noria-export-button,a[href*="/api/"][href*="format=pdf"],a[href*="/api/"][href*="filetype=pdf"],a[href*="/api/"][href*="format=xlsx"],a[href*="/api/employee-export"]):active{transform:translateY(0)}
+@media(max-width:1100px){html.melina .refonte-personal-spacer{min-width:0}}
+@media(max-width:768px){
+ html.melina .refonte-personal-spacer{display:none}
+ html.melina .refonte-topbar{flex-wrap:wrap;height:auto;min-height:68px;gap:8px;padding:10px 14px}
+ html.melina .refonte-topbar .brand{margin-inline-end:auto}
+ html.melina .refonte-topbar .active-role-badge{margin-inline-start:auto}
+ html.melina .refonte-topbar :is(button,.profile-switch,.refonte-bell){min-height:44px}
+ html.melina .refonte-account summary{min-width:44px}
+ html.melina .refonte-content{min-width:0}
+ html.melina .canvas :is(.panel-heading,.hr-heading,.adp-heading,.adp-actions,.page-heading){flex-wrap:wrap;gap:12px}
+ html.melina .canvas :is(.two-col,.dashboard-grid,.form-grid,.governance-chart-grid){grid-template-columns:minmax(0,1fr)}
+ html.melina .canvas :is(.two-col,.panel,.hr-form,.adp-page){min-width:0;max-width:100%}
+ html.melina .canvas :is(.two-col>table,.panel>table){display:block;max-width:100%;overflow-x:auto}
+ html.melina .canvas :is(input,select,textarea){min-width:0;max-width:100%;font-size:16px}
+ html.melina .canvas :is(.hr-form-pair,.training-record-facts){grid-template-columns:minmax(0,1fr)}
+ html.melina .planning-confirm-dialog .absence-request-layout{grid-template-columns:minmax(0,1fr)}
+ html.melina .planning-confirm-dialog{padding:16px}
+ html.melina .planning-kind-filters>a{min-height:44px}
+ html.melina .planning-person{min-width:150px;max-width:160px}
+ html.melina .noria-assistant-panel{max-width:calc(100vw - 24px);max-height:calc(100dvh - 100px)}
+}
+@media(max-width:480px){
+ html.melina .refonte-topbar .brand{font-size:18px}
+ html.melina .refonte-topbar .active-role-badge{font-size:11px}
+ html.melina .refonte-topbar .profile-switch{font-size:12px;padding:8px 12px}
+ html.melina .refonte-topbar .language-selector>button{padding:8px 10px}
+ html.melina .refonte-topbar .refonte-account{margin-inline-start:auto}
+ html.melina .canvas h1{font-size:23px;overflow-wrap:anywhere}
+ html.melina .canvas :is(.hr-filters,.filters){gap:12px}
+ html.melina .canvas :is(.hr-filters,.filters)>label{flex:1 1 100%;min-width:0}
+ html.melina .noria-export-dialog{padding:20px}
+ html.melina .noria-export-dialog footer{flex-wrap:wrap}
+}
+
+.noria-csv-notice{position:fixed;inset-inline:20px;bottom:20px;z-index:90;max-width:560px;background:#fcfbff;border:1px solid #d6c9f8;border-radius:14px;padding:14px 18px;box-shadow:0 10px 40px #25155725;display:flex;align-items:center;gap:12px}
+
+/* Keep the source motifs within reach when a destination needs scrolling. */
+@media(min-width:769px){html.melina .planning-interaction>.planning-motif-picker{position:sticky;top:80px;z-index:18;background:#fcfbff;box-shadow:0 6px 18px #3c247c12}}
