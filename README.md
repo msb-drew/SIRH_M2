@@ -16,8 +16,8 @@ Ce README constitue la documentation du livrable **L3 : application déployée, 
 |---|---|
 | Hébergement | Projet Vercel existant `sirh-m2`, environnement **Preview** |
 | Branche applicative | `ameliorations-sirh` |
-| Commit applicatif déployé | [`d045146c44907a294c30c2937081bb030cd239dd`](https://github.com/msb-drew/SIRH_M2/commit/d045146c44907a294c30c2937081bb030cd239dd) |
-| Déploiement | `dpl_7mUJ9t9qiSRMNC2QjUiQACj2EaLZ`, état **Ready** vérifié |
+| Commit applicatif déployé | [`051e45908947627172e2013be8d3dce974d645e3`](https://github.com/msb-drew/SIRH_M2/commit/051e45908947627172e2013be8d3dce974d645e3) |
+| Déploiement | `dpl_2QZaqiU5cyqBHjBbdYFeGmRe3y3G`, état **Ready** vérifié |
 | Base utilisée | Environnement Supabase de démonstration, séparé de la base initiale |
 | Accès | Page de connexion publique ; authentification SIRH obligatoire |
 
@@ -88,7 +88,7 @@ Un administrateur RH utilise son profil **COLLABORATEUR**, lorsqu’il lui est a
 
 Ouvrir **Demandes** ou **Nouvelle absence**, choisir le type, les dates et les éventuelles demi-journées, puis contrôler le calcul avant de soumettre. Les règles prennent en compte les jours travaillés et le calendrier applicable. Suivre ensuite le statut dans les demandes et l’historique.
 
-Le manager traite les demandes de son équipe depuis son tableau de bord GTA ; les RH disposent des actions prévues pour leur périmètre. Les validations et annulations mettent à jour les mouvements de solde selon les règles métier. CP et RTT restent des compteurs distincts.
+Le manager traite les demandes de son équipe depuis son tableau de bord GTA ; les RH disposent des actions prévues pour leur périmètre. Depuis le planning, sélectionner un motif puis utiliser **Ajouter**, ou le glisser sur une cellule autorisée. Une confirmation permet de choisir la période et les demi-journées ; CP/RTT suivent le circuit existant. Les filtres restent distincts des motifs. Le motif OFF n’est plus proposé et les jours non travaillés ordinaires sont distingués des week-ends/fêtes. Les validations et annulations mettent à jour les mouvements de solde selon les règles métier. CP et RTT restent des compteurs distincts.
 
 ### Formation
 
@@ -116,7 +116,7 @@ L’**Assistance RH** traite les questions et incidents sous forme de tickets. C
 
 ### Reporting, Actualités et Noria
 
-Dans **Reporting RH**, choisir une catégorie, une période et les filtres disponibles. Les résultats suivent les définitions et le périmètre du rapport ; une simulation n’est pas une prévision certaine.
+Dans **Reporting RH**, choisir une catégorie, une période et les filtres disponibles. Pour un export PDF ou Excel existant, choisir **Données brutes** ou **Rapport mis en forme** dans la fenêtre avant de télécharger. Le format initial reste conservé ; un CSV reste un CSV sans habillage visuel. Les mêmes données autorisées sont utilisées dans les deux présentations. Les résultats suivent les définitions et le périmètre du rapport ; une simulation n’est pas une prévision certaine.
 
 Dans **Actualités RH**, utiliser recherche et catégories, puis ouvrir la publication et sa source. Les exemples d’accords d’entreprise sont identifiés comme pédagogiques ; aucun accord signé non fourni n’est prétendu.
 
@@ -191,6 +191,10 @@ Ces protections ne constituent pas une certification RGPD ni un audit de sécuri
 
 ## 8. Vérifications disponibles
 
+La dernière livraison des **six améliorations ciblées** est détaillée dans [son compte rendu](docs/ameliorations-ciblees/livraison.md) : **198 tests automatiques réussis**, build optimisé et TypeScript réussis, **240 contrôles de largeur sur 48 pages/profils**, trois parcours interactifs de planning, 12 contrôles métier SQL dans une transaction entièrement annulée et 18 contrôles de choix/téléchargements PDF, Excel et CSV. Les PDF et XLSX comparés conservent les mêmes données entre les présentations. Les tests de navigateur, de procédures et de fichiers sont distingués ; appareils physiques et ouverture dans Excel de bureau restent à valider.
+
+Les vérifications suivantes concernent les lots antérieurs ; elles ne sont pas additionnées aux résultats de la dernière livraison.
+
 La livraison Noria du **1er décembre 2026** ajoute **193 tests unitaires réussis**, TypeScript sans erreur, 11 contrôles API locaux et 11 contrôles de lecture en ligne. Des appels réels Groq et la bulle ont été vérifiés avec les trois profils, sur ordinateur et à 820 px ; un suivi contextuel a également reçu une réponse réelle. Les tests de données personnelles ont été effectués sans les transmettre au fournisseur. Les empreintes de 19 tables métier et de conversation sont restées inchangées. Voir [le compte rendu et ses limites](docs/noria-ai/livraison.md). La compilation optimisée du premier commit d’intégration a réussi ; les correctifs suivants ont été compilés par Vercel.
 
 Les vérifications ci-dessous sont celles du lot précédent du 30 novembre, conservées comme historique ; elles n’ont pas toutes été rejouées après la connexion Groq.
@@ -247,7 +251,9 @@ Le build configuré utilise Webpack. Les tests d’intégration et scripts de pr
 
 ## 11. Documentation du projet
 
-- [Dernière livraison : connexion réelle Noria / Groq](docs/noria-ai/livraison.md)
+- [Dernière livraison : planning, exports et téléphone/tablette](docs/ameliorations-ciblees/livraison.md)
+- [Diagnostic et préservation des données](docs/ameliorations-ciblees/plan-et-audit.md)
+- [Lot précédent : connexion réelle Noria / Groq](docs/noria-ai/livraison.md)
 - [Architecture et confidentialité de Noria](docs/noria-ai/architecture-et-confidentialite.md)
 - [Lot précédent, déploiement et recette](docs/dernier-prompt-final/deploiement-et-recette.md)
 - [Suivi de la finalisation](docs/dernier-prompt-final/plan-et-audit.md)
